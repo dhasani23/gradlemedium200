@@ -1,0 +1,127 @@
+/*
+ * Product Catalog Module Build Configuration
+ *
+ * This module manages product listings, categories, inventory, and search functionality.
+ * It handles product metadata, pricing strategies, discount rules, inventory tracking,
+ * and product search capabilities. The module includes services for product recommendations,
+ * category management, and product review functionality.
+ */
+
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '2.5.6'
+    id 'io.spring.dependency-management' version '1.0.11.RELEASE'
+    id 'com.github.spotbugs' version '5.0.13'
+}
+
+description = 'Manages product listings, categories, inventory, and search functionality'
+
+group = 'com.gradlemedium200'
+version = '0.1.0-SNAPSHOT'
+sourceCompatibility = JavaVersion.VERSION_1_8
+targetCompatibility = JavaVersion.VERSION_1_8
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Core module dependency
+    implementation project(':core')
+    
+    // Spring Boot dependencies
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-cache'
+    
+    // Database
+    runtimeOnly 'com.h2database:h2'
+    
+    // Lombok for reducing boilerplate code
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+    
+    // Cache implementations
+    implementation 'org.ehcache:ehcache'
+    implementation 'javax.cache:cache-api'
+    
+    // MapStruct for object mapping
+    implementation 'org.mapstruct:mapstruct:1.5.3.Final'
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.3.Final'
+    
+    // Useful utilities
+    implementation 'org.apache.commons:commons-lang3:3.12.0'
+    implementation 'com.google.guava:guava:31.1-jre'
+    
+    // Actuator for monitoring and management
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    
+    // Development tools
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+    
+    // Test dependencies
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.junit.jupiter:junit-jupiter-api'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
+    testImplementation 'org.mockito:mockito-junit-jupiter'
+    testImplementation 'org.assertj:assertj-core'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+bootJar {
+    archiveFileName = "${project.name}.jar"
+    manifest {
+        attributes(
+            'Implementation-Title': project.name,
+            'Implementation-Version': project.version,
+            'Created-By': "${System.getProperty('java.version')} (${System.getProperty('java.vendor')})",
+            'Built-With': "gradle ${gradle.gradleVersion}",
+            'Build-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ss.SSSZ"),
+            'Main-Class': 'com.gradlemedium200.productcatalog.ProductCatalogApplication'
+        )
+    }
+}
+
+// Project-specific tasks
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xlint:unchecked', '-Xlint:deprecation']
+}
+
+// Tasks for source and javadoc JAR files
+task sourcesJar(type: Jar) {
+    archiveClassifier.set('sources')
+    from sourceSets.main.allSource
+}
+
+task javadocJar(type: Jar) {
+    archiveClassifier.set('javadoc')
+    from javadoc.destinationDir
+}
+
+javadoc {
+    options.addStringOption('Xdoclint:none', '-quiet')
+    options.addStringOption('encoding', 'UTF-8')
+}
+
+// Add sources and javadoc JARs to artifacts
+artifacts {
+    archives sourcesJar
+    archives javadocJar
+}
+
+// SpotBugs configuration
+spotbugs {
+    toolVersion = '4.5.3'
+    ignoreFailures = true
+    effort = 'max'
+    reportLevel = 'high'
+}
+
+// TODO: Configure integration tests with separate source set
+// TODO: Add performance test configuration when needed
+// FIXME: Handle circular dependencies between modules if they arise

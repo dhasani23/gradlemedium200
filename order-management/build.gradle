@@ -1,0 +1,112 @@
+/**
+ * Build file for the order-management module
+ * Responsible for order processing, shopping cart management, and checkout flows
+ */
+
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '2.5.6'  // Updated to match root project version
+    id 'io.spring.dependency-management' version '1.0.11.RELEASE'  // Updated to match root project version
+    id 'jacoco'
+}
+
+group = 'com.gradlemedium200'
+version = '0.1.0-SNAPSHOT'
+sourceCompatibility = JavaVersion.VERSION_1_8
+targetCompatibility = JavaVersion.VERSION_1_8
+
+description = 'Module for order processing, shopping cart management, and checkout flows'
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+// Make this a Spring Boot library that can be included in other modules
+bootJar {
+    enabled = false
+}
+
+jar {
+    enabled = true
+}
+
+dependencies {
+    // Project dependencies
+    implementation project(':core')
+    implementation project(':user-management')
+    implementation project(':product-catalog')
+    
+    // Spring Boot dependencies
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.retry:spring-retry'
+    
+    // Database
+    runtimeOnly 'com.h2database:h2'
+    runtimeOnly 'org.postgresql:postgresql'
+    
+    // Object mapping
+    implementation 'org.mapstruct:mapstruct:1.5.3.Final'
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.3.Final'
+    
+    // Utilities
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+    implementation 'org.apache.commons:commons-lang3:3.12.0'
+    
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.junit.jupiter:junit-jupiter-api'
+    testImplementation 'org.junit.jupiter:junit-jupiter-engine'
+    testImplementation 'org.mockito:mockito-core'
+    testImplementation 'org.mockito:mockito-junit-jupiter'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    finalizedBy jacocoTestReport
+}
+
+// Code quality configurations
+jacocoTestReport {
+    dependsOn test
+    // Fix the JaCoCo configuration
+    reports {
+        xml.required = true
+        html.required = true
+    }
+}
+
+// Ensure proper source code layout
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src/main/java']
+        }
+        resources {
+            srcDirs = ['src/main/resources']
+        }
+    }
+    test {
+        java {
+            srcDirs = ['src/test/java']
+        }
+        resources {
+            srcDirs = ['src/test/resources']
+        }
+    }
+}
+
+// TODO: Configure additional tasks for code quality checks
+// TODO: Add tasks for database migrations if needed
+// FIXME: Ensure proper handling of circular dependencies between modules

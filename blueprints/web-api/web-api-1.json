@@ -1,0 +1,753 @@
+[
+  {
+    "name": "ApiExceptionHandler",
+    "package": "com.gradlemedium200.webapi.exception",
+    "type": "exception-handler",
+    "description": "Global exception handler for the API to ensure consistent error responses across all endpoints",
+    "dependencies": ["org.springframework.web.bind.annotation.ControllerAdvice", "org.springframework.http.ResponseEntity"],
+    "implements": [],
+    "extends": null,
+    "fields": [
+      {
+        "name": "logger",
+        "type": "org.slf4j.Logger",
+        "description": "Logger for exception handling"
+      }
+    ],
+    "methods": [
+      {
+        "name": "handleNotFoundException",
+        "returnType": "ResponseEntity<ErrorResponse>",
+        "parameters": [
+          {
+            "name": "ex",
+            "type": "org.springframework.web.server.ResponseStatusException"
+          },
+          {
+            "name": "request",
+            "type": "HttpServletRequest"
+          }
+        ],
+        "description": "Handle not found exceptions"
+      },
+      {
+        "name": "handleAuthenticationException",
+        "returnType": "ResponseEntity<ErrorResponse>",
+        "parameters": [
+          {
+            "name": "ex",
+            "type": "org.springframework.security.core.AuthenticationException"
+          },
+          {
+            "name": "request",
+            "type": "HttpServletRequest"
+          }
+        ],
+        "description": "Handle authentication exceptions"
+      },
+      {
+        "name": "handleAccessDeniedException",
+        "returnType": "ResponseEntity<ErrorResponse>",
+        "parameters": [
+          {
+            "name": "ex",
+            "type": "org.springframework.security.access.AccessDeniedException"
+          },
+          {
+            "name": "request",
+            "type": "HttpServletRequest"
+          }
+        ],
+        "description": "Handle access denied exceptions"
+      },
+      {
+        "name": "handleMethodArgumentNotValidException",
+        "returnType": "ResponseEntity<ErrorResponse>",
+        "parameters": [
+          {
+            "name": "ex",
+            "type": "org.springframework.web.bind.MethodArgumentNotValidException"
+          },
+          {
+            "name": "request",
+            "type": "HttpServletRequest"
+          }
+        ],
+        "description": "Handle validation exceptions"
+      },
+      {
+        "name": "handleGeneralException",
+        "returnType": "ResponseEntity<ErrorResponse>",
+        "parameters": [
+          {
+            "name": "ex",
+            "type": "Exception"
+          },
+          {
+            "name": "request",
+            "type": "HttpServletRequest"
+          }
+        ],
+        "description": "Handle general exceptions"
+      },
+      {
+        "name": "buildErrorResponse",
+        "returnType": "ErrorResponse",
+        "parameters": [
+          {
+            "name": "status",
+            "type": "int"
+          },
+          {
+            "name": "error",
+            "type": "String"
+          },
+          {
+            "name": "message",
+            "type": "String"
+          },
+          {
+            "name": "path",
+            "type": "String"
+          }
+        ],
+        "description": "Build standard error response"
+      }
+    ]
+  },
+  {
+    "name": "UserController",
+    "package": "com.gradlemedium200.webapi.controller",
+    "type": "controller",
+    "description": "REST controller for user-related endpoints, handling user authentication, registration, and profile management",
+    "dependencies": [
+      "com.gradlemedium200.usermanagement.service.UserService", 
+      "org.springframework.web.bind.annotation.RestController",
+      "com.gradlemedium200.webapi.model.ApiResponse",
+      "com.gradlemedium200.webapi.security.ApiSecurityService"
+    ],
+    "implements": ["com.gradlemedium200.webapi.controller.ApiController"],
+    "extends": null,
+    "fields": [
+      {
+        "name": "userService",
+        "type": "com.gradlemedium200.usermanagement.service.UserService",
+        "description": "Service for user operations"
+      },
+      {
+        "name": "apiSecurityService",
+        "type": "com.gradlemedium200.webapi.security.ApiSecurityService",
+        "description": "Service for API security operations"
+      }
+    ],
+    "methods": [
+      {
+        "name": "UserController",
+        "returnType": null,
+        "parameters": [
+          {
+            "name": "userService",
+            "type": "com.gradlemedium200.usermanagement.service.UserService"
+          },
+          {
+            "name": "apiSecurityService",
+            "type": "com.gradlemedium200.webapi.security.ApiSecurityService"
+          }
+        ],
+        "description": "Constructor with user service and API security service"
+      },
+      {
+        "name": "getApiVersion",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the API version supported by this controller"
+      },
+      {
+        "name": "getBasePath",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the base request path for this controller"
+      },
+      {
+        "name": "login",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "loginRequest",
+            "type": "LoginRequest"
+          }
+        ],
+        "description": "Authenticate user and return token"
+      },
+      {
+        "name": "register",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "registerRequest",
+            "type": "RegisterRequest"
+          }
+        ],
+        "description": "Register new user"
+      },
+      {
+        "name": "getUserProfile",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          }
+        ],
+        "description": "Get user profile information"
+      },
+      {
+        "name": "updateUserProfile",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          },
+          {
+            "name": "profileRequest",
+            "type": "ProfileRequest"
+          }
+        ],
+        "description": "Update user profile information"
+      },
+      {
+        "name": "changePassword",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "passwordRequest",
+            "type": "PasswordChangeRequest"
+          }
+        ],
+        "description": "Change user password"
+      }
+    ]
+  },
+  {
+    "name": "ProductController",
+    "package": "com.gradlemedium200.webapi.controller",
+    "type": "controller",
+    "description": "REST controller for product-related endpoints, handling product listings, details, and search functionality",
+    "dependencies": [
+      "com.gradlemedium200.productcatalog.service.ProductService", 
+      "org.springframework.web.bind.annotation.RestController",
+      "com.gradlemedium200.webapi.model.ApiResponse"
+    ],
+    "implements": ["com.gradlemedium200.webapi.controller.ApiController"],
+    "extends": null,
+    "fields": [
+      {
+        "name": "productService",
+        "type": "com.gradlemedium200.productcatalog.service.ProductService",
+        "description": "Service for product operations"
+      }
+    ],
+    "methods": [
+      {
+        "name": "ProductController",
+        "returnType": null,
+        "parameters": [
+          {
+            "name": "productService",
+            "type": "com.gradlemedium200.productcatalog.service.ProductService"
+          }
+        ],
+        "description": "Constructor with product service"
+      },
+      {
+        "name": "getApiVersion",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the API version supported by this controller"
+      },
+      {
+        "name": "getBasePath",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the base request path for this controller"
+      },
+      {
+        "name": "getAllProducts",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "page",
+            "type": "int"
+          },
+          {
+            "name": "size",
+            "type": "int"
+          }
+        ],
+        "description": "Get paginated list of products"
+      },
+      {
+        "name": "getProductById",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "productId",
+            "type": "Long"
+          }
+        ],
+        "description": "Get product details by ID"
+      },
+      {
+        "name": "searchProducts",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "query",
+            "type": "String"
+          },
+          {
+            "name": "page",
+            "type": "int"
+          },
+          {
+            "name": "size",
+            "type": "int"
+          }
+        ],
+        "description": "Search products by query string"
+      },
+      {
+        "name": "getProductsByCategory",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "categoryId",
+            "type": "Long"
+          },
+          {
+            "name": "page",
+            "type": "int"
+          },
+          {
+            "name": "size",
+            "type": "int"
+          }
+        ],
+        "description": "Get products by category"
+      },
+      {
+        "name": "createProduct",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "productRequest",
+            "type": "ProductRequest"
+          }
+        ],
+        "description": "Create new product"
+      },
+      {
+        "name": "updateProduct",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "productId",
+            "type": "Long"
+          },
+          {
+            "name": "productRequest",
+            "type": "ProductRequest"
+          }
+        ],
+        "description": "Update existing product"
+      },
+      {
+        "name": "deleteProduct",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "productId",
+            "type": "Long"
+          }
+        ],
+        "description": "Delete product"
+      }
+    ]
+  },
+  {
+    "name": "OrderController",
+    "package": "com.gradlemedium200.webapi.controller",
+    "type": "controller",
+    "description": "REST controller for order-related endpoints, handling order creation, tracking, and management",
+    "dependencies": [
+      "com.gradlemedium200.ordermanagement.service.OrderService", 
+      "org.springframework.web.bind.annotation.RestController",
+      "com.gradlemedium200.webapi.model.ApiResponse"
+    ],
+    "implements": ["com.gradlemedium200.webapi.controller.ApiController"],
+    "extends": null,
+    "fields": [
+      {
+        "name": "orderService",
+        "type": "com.gradlemedium200.ordermanagement.service.OrderService",
+        "description": "Service for order operations"
+      }
+    ],
+    "methods": [
+      {
+        "name": "OrderController",
+        "returnType": null,
+        "parameters": [
+          {
+            "name": "orderService",
+            "type": "com.gradlemedium200.ordermanagement.service.OrderService"
+          }
+        ],
+        "description": "Constructor with order service"
+      },
+      {
+        "name": "getApiVersion",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the API version supported by this controller"
+      },
+      {
+        "name": "getBasePath",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the base request path for this controller"
+      },
+      {
+        "name": "createOrder",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "orderRequest",
+            "type": "OrderRequest"
+          }
+        ],
+        "description": "Create a new order"
+      },
+      {
+        "name": "getOrderById",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "orderId",
+            "type": "Long"
+          }
+        ],
+        "description": "Get order details by ID"
+      },
+      {
+        "name": "getUserOrders",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          },
+          {
+            "name": "page",
+            "type": "int"
+          },
+          {
+            "name": "size",
+            "type": "int"
+          }
+        ],
+        "description": "Get orders for a specific user"
+      },
+      {
+        "name": "cancelOrder",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "orderId",
+            "type": "Long"
+          }
+        ],
+        "description": "Cancel an order"
+      },
+      {
+        "name": "updateOrderStatus",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "orderId",
+            "type": "Long"
+          },
+          {
+            "name": "statusRequest",
+            "type": "OrderStatusRequest"
+          }
+        ],
+        "description": "Update order status"
+      }
+    ]
+  },
+  {
+    "name": "PaymentController",
+    "package": "com.gradlemedium200.webapi.controller",
+    "type": "controller",
+    "description": "REST controller for payment-related endpoints, handling payment processing, verification, and refunds",
+    "dependencies": [
+      "com.gradlemedium200.paymentservice.service.PaymentService", 
+      "org.springframework.web.bind.annotation.RestController",
+      "com.gradlemedium200.webapi.model.ApiResponse"
+    ],
+    "implements": ["com.gradlemedium200.webapi.controller.ApiController"],
+    "extends": null,
+    "fields": [
+      {
+        "name": "paymentService",
+        "type": "com.gradlemedium200.paymentservice.service.PaymentService",
+        "description": "Service for payment operations"
+      }
+    ],
+    "methods": [
+      {
+        "name": "PaymentController",
+        "returnType": null,
+        "parameters": [
+          {
+            "name": "paymentService",
+            "type": "com.gradlemedium200.paymentservice.service.PaymentService"
+          }
+        ],
+        "description": "Constructor with payment service"
+      },
+      {
+        "name": "getApiVersion",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the API version supported by this controller"
+      },
+      {
+        "name": "getBasePath",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the base request path for this controller"
+      },
+      {
+        "name": "processPayment",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "paymentRequest",
+            "type": "PaymentRequest"
+          }
+        ],
+        "description": "Process a payment"
+      },
+      {
+        "name": "getPaymentDetails",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "paymentId",
+            "type": "String"
+          }
+        ],
+        "description": "Get payment details by ID"
+      },
+      {
+        "name": "refundPayment",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "refundRequest",
+            "type": "RefundRequest"
+          }
+        ],
+        "description": "Process a refund"
+      },
+      {
+        "name": "verifyPayment",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "verificationRequest",
+            "type": "PaymentVerificationRequest"
+          }
+        ],
+        "description": "Verify payment status"
+      },
+      {
+        "name": "getPaymentMethods",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          }
+        ],
+        "description": "Get available payment methods for user"
+      }
+    ]
+  },
+  {
+    "name": "NotificationController",
+    "package": "com.gradlemedium200.webapi.controller",
+    "type": "controller",
+    "description": "REST controller for notification-related endpoints, handling notification management and delivery",
+    "dependencies": [
+      "com.gradlemedium200.notificationservice.service.NotificationService", 
+      "org.springframework.web.bind.annotation.RestController",
+      "com.gradlemedium200.webapi.model.ApiResponse"
+    ],
+    "implements": ["com.gradlemedium200.webapi.controller.ApiController"],
+    "extends": null,
+    "fields": [
+      {
+        "name": "notificationService",
+        "type": "com.gradlemedium200.notificationservice.service.NotificationService",
+        "description": "Service for notification operations"
+      }
+    ],
+    "methods": [
+      {
+        "name": "NotificationController",
+        "returnType": null,
+        "parameters": [
+          {
+            "name": "notificationService",
+            "type": "com.gradlemedium200.notificationservice.service.NotificationService"
+          }
+        ],
+        "description": "Constructor with notification service"
+      },
+      {
+        "name": "getApiVersion",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the API version supported by this controller"
+      },
+      {
+        "name": "getBasePath",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the base request path for this controller"
+      },
+      {
+        "name": "getUserNotifications",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          },
+          {
+            "name": "page",
+            "type": "int"
+          },
+          {
+            "name": "size",
+            "type": "int"
+          }
+        ],
+        "description": "Get notifications for user"
+      },
+      {
+        "name": "markAsRead",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "notificationId",
+            "type": "Long"
+          }
+        ],
+        "description": "Mark notification as read"
+      },
+      {
+        "name": "markAllAsRead",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          }
+        ],
+        "description": "Mark all notifications as read for user"
+      },
+      {
+        "name": "deleteNotification",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "notificationId",
+            "type": "Long"
+          }
+        ],
+        "description": "Delete notification"
+      },
+      {
+        "name": "sendNotification",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "notificationRequest",
+            "type": "NotificationRequest"
+          }
+        ],
+        "description": "Send notification to user"
+      },
+      {
+        "name": "updateNotificationPreferences",
+        "returnType": "ResponseEntity<ApiResponse>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          },
+          {
+            "name": "preferencesRequest",
+            "type": "NotificationPreferencesRequest"
+          }
+        ],
+        "description": "Update notification preferences for user"
+      }
+    ]
+  },
+  {
+    "name": "WebApiApplication",
+    "package": "com.gradlemedium200.webapi",
+    "type": "application",
+    "description": "Main Spring Boot application class that bootstraps the web API module and configures the application",
+    "dependencies": ["org.springframework.boot.SpringApplication"],
+    "implements": [],
+    "extends": null,
+    "fields": [
+      {
+        "name": "logger",
+        "type": "org.slf4j.Logger",
+        "description": "Logger for the application"
+      }
+    ],
+    "methods": [
+      {
+        "name": "main",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "args",
+            "type": "String[]"
+          }
+        ],
+        "description": "Main method to start the application"
+      },
+      {
+        "name": "onApplicationEvent",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "event",
+            "type": "org.springframework.boot.context.event.ApplicationReadyEvent"
+          }
+        ],
+        "description": "Handle application ready event"
+      }
+    ]
+  }
+]

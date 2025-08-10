@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sms-template>
+    <name>welcome-notification</name>
+    <description>Welcome message sent to new users after registration</description>
+    <version>1.0</version>
+    <content>Welcome to GradleMedium200, ${userName}! Your account has been successfully created. Reply HELP for assistance or STOP to unsubscribe.</content>
+    <placeholders>
+        <placeholder name="userName" required="true" description="User's first name or username"/>
+    </placeholders>
+    <metadata>
+        <priority>MEDIUM</priority>
+        <category>ONBOARDING</category>
+        <max-length>160</max-length>
+        <!-- SMS templates should respect standard 160 character limit -->
+    </metadata>
+</sms-template>

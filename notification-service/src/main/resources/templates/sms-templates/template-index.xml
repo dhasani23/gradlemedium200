@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    SMS Template Index
+    
+    This file contains a registry of all available SMS templates in the system.
+    It is used for documentation and validation purposes.
+-->
+<sms-templates>
+    <template-group name="account">
+        <template path="welcome-notification.xml" 
+                 description="Welcome message for new users" 
+                 default-priority="MEDIUM"/>
+        <template path="password-reset.xml" 
+                 description="Password reset verification code" 
+                 default-priority="HIGH"/>
+    </template-group>
+    
+    <template-group name="orders">
+        <template path="order-confirmation.xml" 
+                 description="Order confirmation after purchase" 
+                 default-priority="MEDIUM"/>
+        <template path="delivery-notification.xml" 
+                 description="Notification when order is out for delivery" 
+                 default-priority="MEDIUM"/>
+    </template-group>
+    
+    <template-group name="payments">
+        <template path="payment-reminder.xml" 
+                 description="Payment due date reminder" 
+                 default-priority="HIGH"/>
+        <!-- TODO: Add payment-confirmed.xml template -->
+        <!-- FIXME: Ensure all payment templates handle international currency formats -->
+    </template-group>
+    
+    <!-- 
+        Configuration properties for SMS templates
+        These settings apply globally to all templates unless overridden
+    -->
+    <configuration>
+        <max-sms-length>160</max-sms-length>
+        <template-version-control>true</template-version-control>
+        <default-retry-attempts>3</default-retry-attempts>
+        <placeholder-delimiter>${}</placeholder-delimiter>
+        <template-engine>velocity</template-engine>
+    </configuration>
+</sms-templates>

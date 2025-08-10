@@ -1,0 +1,818 @@
+[
+  {
+    "name": "SearchResultDTO",
+    "package": "com.gradlemedium200.productcatalog.dto",
+    "type": "dto",
+    "description": "Data Transfer Object for product search results",
+    "dependencies": [
+      "lombok.Data",
+      "java.util.List",
+      "com.gradlemedium200.productcatalog.dto.ProductDTO"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "products",
+        "type": "List<ProductDTO>",
+        "description": "List of products matching the search criteria"
+      },
+      {
+        "name": "totalItems",
+        "type": "long",
+        "description": "Total number of items matching the search criteria"
+      },
+      {
+        "name": "totalPages",
+        "type": "int",
+        "description": "Total number of pages"
+      },
+      {
+        "name": "currentPage",
+        "type": "int",
+        "description": "Current page number"
+      },
+      {
+        "name": "facets",
+        "type": "Map<String, List<String>>",
+        "description": "Available facets for further filtering"
+      },
+      {
+        "name": "categories",
+        "type": "List<CategoryDTO>",
+        "description": "Categories matching the search criteria"
+      },
+      {
+        "name": "query",
+        "type": "String",
+        "description": "The search query that was executed"
+      },
+      {
+        "name": "executionTimeMs",
+        "type": "long",
+        "description": "Search execution time in milliseconds"
+      }
+    ],
+    "methods": []
+  },
+  {
+    "name": "ProductReviewDTO",
+    "package": "com.gradlemedium200.productcatalog.dto",
+    "type": "dto",
+    "description": "Data Transfer Object for ProductReview entities",
+    "dependencies": [
+      "lombok.Data",
+      "java.time.LocalDateTime"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "id",
+        "type": "Long",
+        "description": "ID of the review"
+      },
+      {
+        "name": "productId",
+        "type": "Long",
+        "description": "ID of the reviewed product"
+      },
+      {
+        "name": "productName",
+        "type": "String",
+        "description": "Name of the reviewed product"
+      },
+      {
+        "name": "userId",
+        "type": "Long",
+        "description": "ID of the user who wrote the review"
+      },
+      {
+        "name": "userName",
+        "type": "String",
+        "description": "Name of the user who wrote the review"
+      },
+      {
+        "name": "rating",
+        "type": "int",
+        "description": "Rating given to the product (typically 1-5)"
+      },
+      {
+        "name": "title",
+        "type": "String",
+        "description": "Title of the review"
+      },
+      {
+        "name": "content",
+        "type": "String",
+        "description": "Content of the review"
+      },
+      {
+        "name": "reviewDate",
+        "type": "LocalDateTime",
+        "description": "Date and time when the review was submitted"
+      },
+      {
+        "name": "verified",
+        "type": "boolean",
+        "description": "Flag indicating if this is a verified purchase review"
+      },
+      {
+        "name": "helpfulVotes",
+        "type": "int",
+        "description": "Number of users who found this review helpful"
+      },
+      {
+        "name": "approved",
+        "type": "boolean",
+        "description": "Flag indicating if the review has been approved by moderators"
+      }
+    ],
+    "methods": []
+  },
+  {
+    "name": "ProductMapper",
+    "package": "com.gradlemedium200.productcatalog.mapper",
+    "type": "mapper",
+    "description": "Mapper for converting between Product entities and DTOs",
+    "dependencies": [
+      "org.springframework.stereotype.Component",
+      "com.gradlemedium200.productcatalog.model.Product",
+      "com.gradlemedium200.productcatalog.dto.ProductDTO",
+      "com.gradlemedium200.productcatalog.service.InventoryService",
+      "org.springframework.beans.factory.annotation.Autowired",
+      "java.util.List",
+      "java.util.stream.Collectors"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "inventoryService",
+        "type": "InventoryService",
+        "description": "Service for checking product inventory"
+      }
+    ],
+    "methods": [
+      {
+        "name": "toDTO",
+        "returnType": "ProductDTO",
+        "parameters": [
+          {
+            "name": "product",
+            "type": "Product"
+          }
+        ],
+        "description": "Converts a Product entity to a ProductDTO"
+      },
+      {
+        "name": "toDTOList",
+        "returnType": "List<ProductDTO>",
+        "parameters": [
+          {
+            "name": "products",
+            "type": "List<Product>"
+          }
+        ],
+        "description": "Converts a list of Product entities to a list of ProductDTOs"
+      },
+      {
+        "name": "toEntity",
+        "returnType": "Product",
+        "parameters": [
+          {
+            "name": "productDTO",
+            "type": "ProductDTO"
+          }
+        ],
+        "description": "Converts a ProductDTO to a Product entity"
+      },
+      {
+        "name": "updateEntityFromDTO",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "productDTO",
+            "type": "ProductDTO"
+          },
+          {
+            "name": "product",
+            "type": "Product"
+          }
+        ],
+        "description": "Updates a Product entity with values from a ProductDTO"
+      }
+    ]
+  },
+  {
+    "name": "CategoryMapper",
+    "package": "com.gradlemedium200.productcatalog.mapper",
+    "type": "mapper",
+    "description": "Mapper for converting between Category entities and DTOs",
+    "dependencies": [
+      "org.springframework.stereotype.Component",
+      "com.gradlemedium200.productcatalog.model.Category",
+      "com.gradlemedium200.productcatalog.dto.CategoryDTO",
+      "org.springframework.beans.factory.annotation.Autowired",
+      "java.util.List",
+      "java.util.stream.Collectors"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "toDTO",
+        "returnType": "CategoryDTO",
+        "parameters": [
+          {
+            "name": "category",
+            "type": "Category"
+          }
+        ],
+        "description": "Converts a Category entity to a CategoryDTO"
+      },
+      {
+        "name": "toDTO",
+        "returnType": "CategoryDTO",
+        "parameters": [
+          {
+            "name": "category",
+            "type": "Category"
+          },
+          {
+            "name": "includeSubcategories",
+            "type": "boolean"
+          }
+        ],
+        "description": "Converts a Category entity to a CategoryDTO with option to include subcategories"
+      },
+      {
+        "name": "toDTOList",
+        "returnType": "List<CategoryDTO>",
+        "parameters": [
+          {
+            "name": "categories",
+            "type": "List<Category>"
+          }
+        ],
+        "description": "Converts a list of Category entities to a list of CategoryDTOs"
+      },
+      {
+        "name": "toEntity",
+        "returnType": "Category",
+        "parameters": [
+          {
+            "name": "categoryDTO",
+            "type": "CategoryDTO"
+          }
+        ],
+        "description": "Converts a CategoryDTO to a Category entity"
+      },
+      {
+        "name": "updateEntityFromDTO",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "categoryDTO",
+            "type": "CategoryDTO"
+          },
+          {
+            "name": "category",
+            "type": "Category"
+          }
+        ],
+        "description": "Updates a Category entity with values from a CategoryDTO"
+      }
+    ]
+  },
+  {
+    "name": "InventoryMapper",
+    "package": "com.gradlemedium200.productcatalog.mapper",
+    "type": "mapper",
+    "description": "Mapper for converting between Inventory entities and DTOs",
+    "dependencies": [
+      "org.springframework.stereotype.Component",
+      "com.gradlemedium200.productcatalog.model.Inventory",
+      "com.gradlemedium200.productcatalog.dto.InventoryDTO",
+      "com.gradlemedium200.productcatalog.repository.ProductRepository",
+      "org.springframework.beans.factory.annotation.Autowired",
+      "java.util.List",
+      "java.util.stream.Collectors"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "productRepository",
+        "type": "ProductRepository",
+        "description": "Repository for Product entities"
+      }
+    ],
+    "methods": [
+      {
+        "name": "toDTO",
+        "returnType": "InventoryDTO",
+        "parameters": [
+          {
+            "name": "inventory",
+            "type": "Inventory"
+          }
+        ],
+        "description": "Converts an Inventory entity to an InventoryDTO"
+      },
+      {
+        "name": "toDTOList",
+        "returnType": "List<InventoryDTO>",
+        "parameters": [
+          {
+            "name": "inventories",
+            "type": "List<Inventory>"
+          }
+        ],
+        "description": "Converts a list of Inventory entities to a list of InventoryDTOs"
+      },
+      {
+        "name": "toEntity",
+        "returnType": "Inventory",
+        "parameters": [
+          {
+            "name": "inventoryDTO",
+            "type": "InventoryDTO"
+          }
+        ],
+        "description": "Converts an InventoryDTO to an Inventory entity"
+      },
+      {
+        "name": "updateEntityFromDTO",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "inventoryDTO",
+            "type": "InventoryDTO"
+          },
+          {
+            "name": "inventory",
+            "type": "Inventory"
+          }
+        ],
+        "description": "Updates an Inventory entity with values from an InventoryDTO"
+      }
+    ]
+  },
+  {
+    "name": "ProductReviewMapper",
+    "package": "com.gradlemedium200.productcatalog.mapper",
+    "type": "mapper",
+    "description": "Mapper for converting between ProductReview entities and DTOs",
+    "dependencies": [
+      "org.springframework.stereotype.Component",
+      "com.gradlemedium200.productcatalog.model.ProductReview",
+      "com.gradlemedium200.productcatalog.dto.ProductReviewDTO",
+      "com.gradlemedium200.productcatalog.repository.ProductRepository",
+      "org.springframework.beans.factory.annotation.Autowired",
+      "java.util.List",
+      "java.util.stream.Collectors"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "productRepository",
+        "type": "ProductRepository",
+        "description": "Repository for Product entities"
+      }
+    ],
+    "methods": [
+      {
+        "name": "toDTO",
+        "returnType": "ProductReviewDTO",
+        "parameters": [
+          {
+            "name": "productReview",
+            "type": "ProductReview"
+          }
+        ],
+        "description": "Converts a ProductReview entity to a ProductReviewDTO"
+      },
+      {
+        "name": "toDTOList",
+        "returnType": "List<ProductReviewDTO>",
+        "parameters": [
+          {
+            "name": "productReviews",
+            "type": "List<ProductReview>"
+          }
+        ],
+        "description": "Converts a list of ProductReview entities to a list of ProductReviewDTOs"
+      },
+      {
+        "name": "toEntity",
+        "returnType": "ProductReview",
+        "parameters": [
+          {
+            "name": "productReviewDTO",
+            "type": "ProductReviewDTO"
+          }
+        ],
+        "description": "Converts a ProductReviewDTO to a ProductReview entity"
+      },
+      {
+        "name": "updateEntityFromDTO",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "productReviewDTO",
+            "type": "ProductReviewDTO"
+          },
+          {
+            "name": "productReview",
+            "type": "ProductReview"
+          }
+        ],
+        "description": "Updates a ProductReview entity with values from a ProductReviewDTO"
+      }
+    ]
+  },
+  {
+    "name": "ProductRepository",
+    "package": "com.gradlemedium200.productcatalog.repository",
+    "type": "repository",
+    "description": "Repository interface for Product entities",
+    "dependencies": [
+      "org.springframework.data.jpa.repository.JpaRepository",
+      "org.springframework.data.jpa.repository.JpaSpecificationExecutor",
+      "org.springframework.data.jpa.repository.Query",
+      "org.springframework.stereotype.Repository",
+      "com.gradlemedium200.productcatalog.model.Product",
+      "com.gradlemedium200.productcatalog.model.Category",
+      "java.util.List",
+      "java.util.Optional"
+    ],
+    "implements": [],
+    "extends": "org.springframework.data.jpa.repository.JpaRepository<Product, Long>, org.springframework.data.jpa.repository.JpaSpecificationExecutor<Product>",
+    "fields": [],
+    "methods": [
+      {
+        "name": "findBySku",
+        "returnType": "Optional<Product>",
+        "parameters": [
+          {
+            "name": "sku",
+            "type": "String"
+          }
+        ],
+        "description": "Finds a product by its SKU"
+      },
+      {
+        "name": "findByNameContainingIgnoreCase",
+        "returnType": "List<Product>",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "String"
+          }
+        ],
+        "description": "Finds products by name using a case-insensitive partial match"
+      },
+      {
+        "name": "findByCategory",
+        "returnType": "List<Product>",
+        "parameters": [
+          {
+            "name": "category",
+            "type": "Category"
+          }
+        ],
+        "description": "Finds all products in a specific category"
+      },
+      {
+        "name": "findByActive",
+        "returnType": "List<Product>",
+        "parameters": [
+          {
+            "name": "active",
+            "type": "boolean"
+          }
+        ],
+        "description": "Finds all active or inactive products"
+      },
+      {
+        "name": "countByCategory",
+        "returnType": "int",
+        "parameters": [
+          {
+            "name": "category",
+            "type": "Category"
+          }
+        ],
+        "description": "Counts the number of products in a specific category"
+      },
+      {
+        "name": "findByCategoryAndActive",
+        "returnType": "List<Product>",
+        "parameters": [
+          {
+            "name": "category",
+            "type": "Category"
+          },
+          {
+            "name": "active",
+            "type": "boolean"
+          }
+        ],
+        "description": "Finds all active or inactive products in a specific category"
+      },
+      {
+        "name": "findTopSellingProducts",
+        "returnType": "List<Product>",
+        "parameters": [
+          {
+            "name": "limit",
+            "type": "int"
+          }
+        ],
+        "description": "Finds the top selling products"
+      },
+      {
+        "name": "findNewArrivals",
+        "returnType": "List<Product>",
+        "parameters": [
+          {
+            "name": "limit",
+            "type": "int"
+          }
+        ],
+        "description": "Finds newly added products"
+      }
+    ]
+  },
+  {
+    "name": "CategoryRepository",
+    "package": "com.gradlemedium200.productcatalog.repository",
+    "type": "repository",
+    "description": "Repository interface for Category entities",
+    "dependencies": [
+      "org.springframework.data.jpa.repository.JpaRepository",
+      "org.springframework.stereotype.Repository",
+      "com.gradlemedium200.productcatalog.model.Category",
+      "java.util.List",
+      "java.util.Optional"
+    ],
+    "implements": [],
+    "extends": "org.springframework.data.jpa.repository.JpaRepository<Category, Long>",
+    "fields": [],
+    "methods": [
+      {
+        "name": "findByName",
+        "returnType": "Optional<Category>",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "String"
+          }
+        ],
+        "description": "Finds a category by its name"
+      },
+      {
+        "name": "findByNameContainingIgnoreCase",
+        "returnType": "List<Category>",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "String"
+          }
+        ],
+        "description": "Finds categories by name using a case-insensitive partial match"
+      },
+      {
+        "name": "findByParentCategoryIsNull",
+        "returnType": "List<Category>",
+        "parameters": [],
+        "description": "Finds all top-level categories (no parent category)"
+      },
+      {
+        "name": "findByParentCategory",
+        "returnType": "List<Category>",
+        "parameters": [
+          {
+            "name": "parentCategory",
+            "type": "Category"
+          }
+        ],
+        "description": "Finds all sub-categories of a given parent category"
+      },
+      {
+        "name": "findByActive",
+        "returnType": "List<Category>",
+        "parameters": [
+          {
+            "name": "active",
+            "type": "boolean"
+          }
+        ],
+        "description": "Finds all active or inactive categories"
+      },
+      {
+        "name": "findByParentCategoryAndActive",
+        "returnType": "List<Category>",
+        "parameters": [
+          {
+            "name": "parentCategory",
+            "type": "Category"
+          },
+          {
+            "name": "active",
+            "type": "boolean"
+          }
+        ],
+        "description": "Finds all active or inactive sub-categories of a given parent category"
+      }
+    ]
+  },
+  {
+    "name": "InventoryRepository",
+    "package": "com.gradlemedium200.productcatalog.repository",
+    "type": "repository",
+    "description": "Repository interface for Inventory entities",
+    "dependencies": [
+      "org.springframework.data.jpa.repository.JpaRepository",
+      "org.springframework.stereotype.Repository",
+      "com.gradlemedium200.productcatalog.model.Inventory",
+      "com.gradlemedium200.productcatalog.model.Product",
+      "java.util.List",
+      "java.util.Optional"
+    ],
+    "implements": [],
+    "extends": "org.springframework.data.jpa.repository.JpaRepository<Inventory, Long>",
+    "fields": [],
+    "methods": [
+      {
+        "name": "findByProduct",
+        "returnType": "Optional<Inventory>",
+        "parameters": [
+          {
+            "name": "product",
+            "type": "Product"
+          }
+        ],
+        "description": "Finds inventory for a specific product"
+      },
+      {
+        "name": "findByQuantityAvailableLessThanEqual",
+        "returnType": "List<Inventory>",
+        "parameters": [
+          {
+            "name": "threshold",
+            "type": "int"
+          }
+        ],
+        "description": "Finds inventories with available quantity below or equal to a threshold"
+      },
+      {
+        "name": "findByQuantityAvailableGreaterThan",
+        "returnType": "List<Inventory>",
+        "parameters": [
+          {
+            "name": "threshold",
+            "type": "int"
+          }
+        ],
+        "description": "Finds inventories with available quantity above a threshold"
+      },
+      {
+        "name": "findByLocationCode",
+        "returnType": "List<Inventory>",
+        "parameters": [
+          {
+            "name": "locationCode",
+            "type": "String"
+          }
+        ],
+        "description": "Finds inventories by location code"
+      },
+      {
+        "name": "findByQuantityAvailableLessThanEqualAndReorderPointGreaterThan",
+        "returnType": "List<Inventory>",
+        "parameters": [
+          {
+            "name": "quantity",
+            "type": "int"
+          },
+          {
+            "name": "reorderPoint",
+            "type": "int"
+          }
+        ],
+        "description": "Finds inventories that need to be reordered"
+      }
+    ]
+  },
+  {
+    "name": "ProductReviewRepository",
+    "package": "com.gradlemedium200.productcatalog.repository",
+    "type": "repository",
+    "description": "Repository interface for ProductReview entities",
+    "dependencies": [
+      "org.springframework.data.jpa.repository.JpaRepository",
+      "org.springframework.stereotype.Repository",
+      "com.gradlemedium200.productcatalog.model.ProductReview",
+      "com.gradlemedium200.productcatalog.model.Product",
+      "java.util.List"
+    ],
+    "implements": [],
+    "extends": "org.springframework.data.jpa.repository.JpaRepository<ProductReview, Long>",
+    "fields": [],
+    "methods": [
+      {
+        "name": "findByProduct",
+        "returnType": "List<ProductReview>",
+        "parameters": [
+          {
+            "name": "product",
+            "type": "Product"
+          }
+        ],
+        "description": "Finds reviews for a specific product"
+      },
+      {
+        "name": "findByProductAndApproved",
+        "returnType": "List<ProductReview>",
+        "parameters": [
+          {
+            "name": "product",
+            "type": "Product"
+          },
+          {
+            "name": "approved",
+            "type": "boolean"
+          }
+        ],
+        "description": "Finds approved or unapproved reviews for a specific product"
+      },
+      {
+        "name": "findByUserId",
+        "returnType": "List<ProductReview>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          }
+        ],
+        "description": "Finds reviews written by a specific user"
+      },
+      {
+        "name": "countByProduct",
+        "returnType": "int",
+        "parameters": [
+          {
+            "name": "product",
+            "type": "Product"
+          }
+        ],
+        "description": "Counts the number of reviews for a specific product"
+      },
+      {
+        "name": "countByProductAndApproved",
+        "returnType": "int",
+        "parameters": [
+          {
+            "name": "product",
+            "type": "Product"
+          },
+          {
+            "name": "approved",
+            "type": "boolean"
+          }
+        ],
+        "description": "Counts the number of approved or unapproved reviews for a specific product"
+      },
+      {
+        "name": "findByProductAndRatingGreaterThanEqual",
+        "returnType": "List<ProductReview>",
+        "parameters": [
+          {
+            "name": "product",
+            "type": "Product"
+          },
+          {
+            "name": "rating",
+            "type": "int"
+          }
+        ],
+        "description": "Finds reviews for a specific product with a rating greater than or equal to the specified value"
+      },
+      {
+        "name": "findByApproved",
+        "returnType": "List<ProductReview>",
+        "parameters": [
+          {
+            "name": "approved",
+            "type": "boolean"
+          }
+        ],
+        "description": "Finds all approved or unapproved reviews"
+      }
+    ]
+  }
+]

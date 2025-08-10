@@ -1,0 +1,481 @@
+[
+  {
+    "name": "ProductSearchSpecification",
+    "package": "com.gradlemedium200.productcatalog.specification",
+    "type": "specification",
+    "description": "JPA Specification for dynamic product searching",
+    "dependencies": [
+      "org.springframework.data.jpa.domain.Specification",
+      "com.gradlemedium200.productcatalog.model.Product",
+      "com.gradlemedium200.productcatalog.dto.SearchRequestDTO",
+      "javax.persistence.criteria.Predicate",
+      "java.math.BigDecimal",
+      "java.util.ArrayList",
+      "java.util.List"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "buildSpecification",
+        "returnType": "Specification<Product>",
+        "parameters": [
+          {
+            "name": "searchRequest",
+            "type": "SearchRequestDTO"
+          }
+        ],
+        "description": "Builds a JPA specification from the search request"
+      },
+      {
+        "name": "hasName",
+        "returnType": "Specification<Product>",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "String"
+          }
+        ],
+        "description": "Creates a specification for filtering products by name"
+      },
+      {
+        "name": "hasCategory",
+        "returnType": "Specification<Product>",
+        "parameters": [
+          {
+            "name": "categoryId",
+            "type": "Long"
+          }
+        ],
+        "description": "Creates a specification for filtering products by category"
+      },
+      {
+        "name": "hasPriceBetween",
+        "returnType": "Specification<Product>",
+        "parameters": [
+          {
+            "name": "minPrice",
+            "type": "BigDecimal"
+          },
+          {
+            "name": "maxPrice",
+            "type": "BigDecimal"
+          }
+        ],
+        "description": "Creates a specification for filtering products by price range"
+      },
+      {
+        "name": "isActive",
+        "returnType": "Specification<Product>",
+        "parameters": [
+          {
+            "name": "active",
+            "type": "boolean"
+          }
+        ],
+        "description": "Creates a specification for filtering active or inactive products"
+      },
+      {
+        "name": "containsTextInFields",
+        "returnType": "Specification<Product>",
+        "parameters": [
+          {
+            "name": "text",
+            "type": "String"
+          },
+          {
+            "name": "fields",
+            "type": "String[]"
+          }
+        ],
+        "description": "Creates a specification for filtering products by text in multiple fields"
+      }
+    ]
+  },
+  {
+    "name": "ProductController",
+    "package": "com.gradlemedium200.productcatalog.controller",
+    "type": "controller",
+    "description": "REST controller for managing product endpoints",
+    "dependencies": [
+      "org.springframework.web.bind.annotation.RestController",
+      "org.springframework.web.bind.annotation.RequestMapping",
+      "org.springframework.web.bind.annotation.GetMapping",
+      "org.springframework.web.bind.annotation.PostMapping",
+      "org.springframework.web.bind.annotation.PutMapping",
+      "org.springframework.web.bind.annotation.DeleteMapping",
+      "org.springframework.web.bind.annotation.PathVariable",
+      "org.springframework.web.bind.annotation.RequestBody",
+      "org.springframework.web.bind.annotation.RequestParam",
+      "org.springframework.http.ResponseEntity",
+      "org.springframework.http.HttpStatus",
+      "org.springframework.beans.factory.annotation.Autowired",
+      "com.gradlemedium200.productcatalog.service.ProductService",
+      "com.gradlemedium200.productcatalog.dto.ProductDTO",
+      "com.gradlemedium200.productcatalog.exception.ProductNotFoundException",
+      "javax.validation.Valid",
+      "java.util.List"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "productService",
+        "type": "ProductService",
+        "description": "Service for product operations"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getAllProducts",
+        "returnType": "ResponseEntity<List<ProductDTO>>",
+        "parameters": [],
+        "description": "GET endpoint to retrieve all products"
+      },
+      {
+        "name": "getProductById",
+        "returnType": "ResponseEntity<ProductDTO>",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "Long"
+          }
+        ],
+        "description": "GET endpoint to retrieve a product by ID"
+      },
+      {
+        "name": "getProductBySku",
+        "returnType": "ResponseEntity<ProductDTO>",
+        "parameters": [
+          {
+            "name": "sku",
+            "type": "String"
+          }
+        ],
+        "description": "GET endpoint to retrieve a product by SKU"
+      },
+      {
+        "name": "createProduct",
+        "returnType": "ResponseEntity<ProductDTO>",
+        "parameters": [
+          {
+            "name": "productDTO",
+            "type": "ProductDTO"
+          }
+        ],
+        "description": "POST endpoint to create a new product"
+      },
+      {
+        "name": "updateProduct",
+        "returnType": "ResponseEntity<ProductDTO>",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "Long"
+          },
+          {
+            "name": "productDTO",
+            "type": "ProductDTO"
+          }
+        ],
+        "description": "PUT endpoint to update an existing product"
+      },
+      {
+        "name": "deleteProduct",
+        "returnType": "ResponseEntity<Void>",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "Long"
+          }
+        ],
+        "description": "DELETE endpoint to delete a product"
+      },
+      {
+        "name": "getProductsByCategory",
+        "returnType": "ResponseEntity<List<ProductDTO>>",
+        "parameters": [
+          {
+            "name": "categoryId",
+            "type": "Long"
+          }
+        ],
+        "description": "GET endpoint to retrieve products by category"
+      },
+      {
+        "name": "getProductsByName",
+        "returnType": "ResponseEntity<List<ProductDTO>>",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "String"
+          }
+        ],
+        "description": "GET endpoint to retrieve products by name"
+      },
+      {
+        "name": "getActiveProducts",
+        "returnType": "ResponseEntity<List<ProductDTO>>",
+        "parameters": [],
+        "description": "GET endpoint to retrieve all active products"
+      },
+      {
+        "name": "getTopSellingProducts",
+        "returnType": "ResponseEntity<List<ProductDTO>>",
+        "parameters": [
+          {
+            "name": "limit",
+            "type": "int"
+          }
+        ],
+        "description": "GET endpoint to retrieve top selling products"
+      },
+      {
+        "name": "getNewArrivals",
+        "returnType": "ResponseEntity<List<ProductDTO>>",
+        "parameters": [
+          {
+            "name": "limit",
+            "type": "int"
+          }
+        ],
+        "description": "GET endpoint to retrieve newly added products"
+      }
+    ]
+  },
+  {
+    "name": "CategoryController",
+    "package": "com.gradlemedium200.productcatalog.controller",
+    "type": "controller",
+    "description": "REST controller for managing category endpoints",
+    "dependencies": [
+      "org.springframework.web.bind.annotation.RestController",
+      "org.springframework.web.bind.annotation.RequestMapping",
+      "org.springframework.web.bind.annotation.GetMapping",
+      "org.springframework.web.bind.annotation.PostMapping",
+      "org.springframework.web.bind.annotation.PutMapping",
+      "org.springframework.web.bind.annotation.DeleteMapping",
+      "org.springframework.web.bind.annotation.PathVariable",
+      "org.springframework.web.bind.annotation.RequestBody",
+      "org.springframework.http.ResponseEntity",
+      "org.springframework.http.HttpStatus",
+      "org.springframework.beans.factory.annotation.Autowired",
+      "com.gradlemedium200.productcatalog.service.CategoryService",
+      "com.gradlemedium200.productcatalog.dto.CategoryDTO",
+      "com.gradlemedium200.productcatalog.exception.CategoryNotFoundException",
+      "javax.validation.Valid",
+      "java.util.List"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "categoryService",
+        "type": "CategoryService",
+        "description": "Service for category operations"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getAllCategories",
+        "returnType": "ResponseEntity<List<CategoryDTO>>",
+        "parameters": [],
+        "description": "GET endpoint to retrieve all categories"
+      },
+      {
+        "name": "getCategoryById",
+        "returnType": "ResponseEntity<CategoryDTO>",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "Long"
+          }
+        ],
+        "description": "GET endpoint to retrieve a category by ID"
+      },
+      {
+        "name": "createCategory",
+        "returnType": "ResponseEntity<CategoryDTO>",
+        "parameters": [
+          {
+            "name": "categoryDTO",
+            "type": "CategoryDTO"
+          }
+        ],
+        "description": "POST endpoint to create a new category"
+      },
+      {
+        "name": "updateCategory",
+        "returnType": "ResponseEntity<CategoryDTO>",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "Long"
+          },
+          {
+            "name": "categoryDTO",
+            "type": "CategoryDTO"
+          }
+        ],
+        "description": "PUT endpoint to update an existing category"
+      },
+      {
+        "name": "deleteCategory",
+        "returnType": "ResponseEntity<Void>",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "Long"
+          }
+        ],
+        "description": "DELETE endpoint to delete a category"
+      },
+      {
+        "name": "getTopLevelCategories",
+        "returnType": "ResponseEntity<List<CategoryDTO>>",
+        "parameters": [],
+        "description": "GET endpoint to retrieve all top-level categories"
+      },
+      {
+        "name": "getSubcategories",
+        "returnType": "ResponseEntity<List<CategoryDTO>>",
+        "parameters": [
+          {
+            "name": "parentId",
+            "type": "Long"
+          }
+        ],
+        "description": "GET endpoint to retrieve subcategories for a given parent category"
+      },
+      {
+        "name": "getCategoryHierarchy",
+        "returnType": "ResponseEntity<List<CategoryDTO>>",
+        "parameters": [],
+        "description": "GET endpoint to retrieve the complete category hierarchy"
+      }
+    ]
+  },
+  {
+    "name": "ProductCatalogConfig",
+    "package": "com.gradlemedium200.productcatalog.config",
+    "type": "configuration",
+    "description": "Configuration class for the product catalog module",
+    "dependencies": [
+      "org.springframework.context.annotation.Configuration",
+      "org.springframework.context.annotation.Bean",
+      "org.springframework.cache.annotation.EnableCaching",
+      "org.springframework.boot.autoconfigure.domain.EntityScan",
+      "org.springframework.data.jpa.repository.config.EnableJpaRepositories",
+      "org.springframework.cache.CacheManager",
+      "org.springframework.cache.concurrent.ConcurrentMapCacheManager"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "cacheManager",
+        "returnType": "CacheManager",
+        "parameters": [],
+        "description": "Configures the cache manager for the product catalog"
+      }
+    ]
+  },
+  {
+    "name": "SearchController",
+    "package": "com.gradlemedium200.productcatalog.controller",
+    "type": "controller",
+    "description": "REST controller for handling product search functionality",
+    "dependencies": [
+      "org.springframework.web.bind.annotation.RestController",
+      "org.springframework.web.bind.annotation.RequestMapping",
+      "org.springframework.web.bind.annotation.GetMapping",
+      "org.springframework.web.bind.annotation.PostMapping",
+      "org.springframework.web.bind.annotation.RequestBody",
+      "org.springframework.web.bind.annotation.RequestParam",
+      "org.springframework.http.ResponseEntity",
+      "org.springframework.beans.factory.annotation.Autowired",
+      "com.gradlemedium200.productcatalog.service.SearchService",
+      "com.gradlemedium200.productcatalog.dto.SearchRequestDTO",
+      "com.gradlemedium200.productcatalog.dto.SearchResultDTO",
+      "javax.validation.Valid",
+      "java.util.List"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "searchService",
+        "type": "SearchService",
+        "description": "Service for search operations"
+      }
+    ],
+    "methods": [
+      {
+        "name": "search",
+        "returnType": "ResponseEntity<SearchResultDTO>",
+        "parameters": [
+          {
+            "name": "searchRequest",
+            "type": "SearchRequestDTO"
+          }
+        ],
+        "description": "POST endpoint for advanced product search"
+      },
+      {
+        "name": "quickSearch",
+        "returnType": "ResponseEntity<SearchResultDTO>",
+        "parameters": [
+          {
+            "name": "query",
+            "type": "String"
+          },
+          {
+            "name": "page",
+            "type": "Integer"
+          },
+          {
+            "name": "size",
+            "type": "Integer"
+          }
+        ],
+        "description": "GET endpoint for quick product search by query"
+      },
+      {
+        "name": "searchByCategory",
+        "returnType": "ResponseEntity<SearchResultDTO>",
+        "parameters": [
+          {
+            "name": "categoryId",
+            "type": "Long"
+          },
+          {
+            "name": "page",
+            "type": "Integer"
+          },
+          {
+            "name": "size",
+            "type": "Integer"
+          }
+        ],
+        "description": "GET endpoint for searching products by category"
+      },
+      {
+        "name": "getAutocompleteSuggestions",
+        "returnType": "ResponseEntity<List<String>>",
+        "parameters": [
+          {
+            "name": "query",
+            "type": "String"
+          },
+          {
+            "name": "limit",
+            "type": "Integer"
+          }
+        ],
+        "description": "GET endpoint for search autocomplete suggestions"
+      }
+    ]
+  }
+]

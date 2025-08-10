@@ -1,0 +1,93 @@
+/*
+ * Web API Module Build File
+ * 
+ * This module exposes RESTful APIs for client applications to interact with the system.
+ * It defines API endpoints, handles request/response formats, implements API versioning,
+ * and manages cross-origin resource sharing (CORS).
+ */
+
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '2.5.6'
+    id 'io.spring.dependency-management' version '1.0.11.RELEASE'
+}
+
+group = 'com.gradlemedium200'
+version = '0.1.0-SNAPSHOT'
+sourceCompatibility = '1.8'
+targetCompatibility = '1.8'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Project module dependencies
+    implementation project(':core')
+    implementation project(':user-management')
+    implementation project(':product-catalog')
+    implementation project(':order-management')
+    implementation project(':payment-service')
+    implementation project(':notification-service')
+    
+    // Spring Boot
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    
+    // JWT Authentication
+    implementation 'io.jsonwebtoken:jjwt-api:0.11.2'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.11.2'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.11.2'
+    
+    // API Documentation
+    implementation 'org.springdoc:springdoc-openapi-ui:1.5.12'
+    implementation 'org.springdoc:springdoc-openapi-security:1.5.12'
+    
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+    testImplementation 'org.mockito:mockito-junit-jupiter:3.12.4'
+    
+    // Logging
+    implementation 'org.slf4j:slf4j-api:1.7.32'
+    implementation 'ch.qos.logback:logback-classic:1.2.6'
+    
+    // Utilities
+    compileOnly 'org.projectlombok:lombok:1.18.22'
+    annotationProcessor 'org.projectlombok:lombok:1.18.22'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.12.5'
+    implementation 'commons-io:commons-io:2.11.0'
+    
+    // Development tools
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+}
+
+bootJar {
+    archiveFileName = 'web-api.jar'
+    mainClass = 'com.gradlemedium200.webapi.WebApiApplication'
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events "passed", "skipped", "failed"
+    }
+}
+
+// Enable taking version information from git
+if (project.hasProperty('release')) {
+    version = project.findProperty('release')
+}
+
+// Task for running API health checks
+task apiHealthCheck(type: JavaExec) {
+    group = 'verification'
+    description = 'Runs API health check against deployment'
+    classpath = sourceSets.test.runtimeClasspath
+    main = 'com.gradlemedium200.webapi.health.HealthCheckRunner'
+}
+
+// FIXME: Add custom task to validate API endpoint coverage
+// TODO: Integrate with API documentation generation

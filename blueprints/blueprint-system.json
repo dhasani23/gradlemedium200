@@ -1,0 +1,83 @@
+{
+  "project": "gradlemedium200",
+  "build_system": "gradle",
+  "multi_module": true,
+  "total_files": 200,
+  "description": "A medium-complexity e-commerce platform built with Spring Boot that allows users to browse products, manage shopping carts, process orders, and handle payments. The system includes user authentication, product catalog management, order processing, payment integration, notification services, and an admin dashboard. It leverages Spring Boot's capabilities for building robust web applications with clean separation of concerns across multiple modules.",
+  "modules": [
+    {
+      "name": "core",
+      "blueprint_file": "blueprint-core.json",
+      "module_path": "core",
+      "file_count": 45,
+      "path": "core",
+      "description": "Contains core domain models, data transfer objects (DTOs), common utilities, and base abstractions that are shared across other modules. This module defines the foundational entities like Product, User, Order, and common exception handlers. It includes base repository interfaces, core business interfaces, validation utilities, and other shared components that other modules depend on."
+    },
+    {
+      "name": "user-management",
+      "blueprint_file": "blueprint-user-management.json",
+      "module_path": "user-management",
+      "file_count": 30,
+      "path": "user-management",
+      "description": "Handles user registration, authentication, authorization, and profile management. This module implements Spring Security for authentication flows, user roles and permissions management, JWT token handling, password encryption, and user profile CRUD operations. It depends on the core module for basic user entity definitions and repository interfaces."
+    },
+    {
+      "name": "product-catalog",
+      "blueprint_file": "blueprint-product-catalog.json",
+      "module_path": "product-catalog",
+      "file_count": 35,
+      "path": "product-catalog",
+      "description": "Manages product listings, categories, inventory, and search functionality. This module handles product metadata, pricing strategies, discount rules, inventory tracking, and product search capabilities. It includes services for product recommendations, category management, and product review functionality. It depends on the core module for basic product entity definitions."
+    },
+    {
+      "name": "order-management",
+      "blueprint_file": "blueprint-order-management.json",
+      "module_path": "order-management",
+      "file_count": 35,
+      "path": "order-management",
+      "description": "Responsible for order processing, shopping cart management, and checkout flows. This module manages the entire lifecycle of an order including cart operations, order creation, order status tracking, and order history. It implements various checkout workflows, handles shipping options, and calculates order totals including taxes and discounts. It depends on core, user-management, and product-catalog modules."
+    },
+    {
+      "name": "payment-service",
+      "blueprint_file": "blueprint-payment-service.json",
+      "module_path": "payment-service",
+      "file_count": 25,
+      "path": "payment-service",
+      "description": "Handles payment processing, integrations with payment gateways, and transaction records. This module provides abstractions for different payment methods, implements payment gateway adapters, manages payment transactions, and handles payment verification. It includes strategies for handling payment failures and retries. It depends on core and order-management modules."
+    },
+    {
+      "name": "notification-service",
+      "blueprint_file": "blueprint-notification-service.json",
+      "module_path": "notification-service",
+      "file_count": 15,
+      "path": "notification-service",
+      "description": "Manages notifications through various channels like email, SMS, and in-app messages. This module implements templates for different types of notifications, notification delivery strategies, and notification preferences. It integrates with third-party notification services and implements queueing mechanisms for reliable delivery. It depends on the core and user-management modules."
+    },
+    {
+      "name": "web-api",
+      "blueprint_file": "blueprint-web-api.json",
+      "module_path": "web-api",
+      "file_count": 15,
+      "path": "web-api",
+      "description": "Exposes RESTful APIs for client applications to interact with the system. This module defines API endpoints, handles request/response formats, implements API versioning, and manages cross-origin resource sharing (CORS). It orchestrates calls to services from other modules and handles API security aspects. It depends on all other modules except the parent."
+    },
+    {
+      "name": "gradlemedium200-parent",
+      "blueprint_file": "blueprint-gradlemedium200-parent.json",
+      "module_path": ".",
+      "file_count": 0,
+      "path": ".",
+      "description": "The parent module that orchestrates the build process for all sub-modules. It defines common dependencies, plugins, and build configurations that apply to all modules. This module doesn't contain source code but manages the project structure, dependency versions, and build lifecycle. It includes the root build.gradle, settings.gradle, and other configuration files."
+    }
+  ],
+  "generation_order": [
+    "core", 
+    "user-management", 
+    "product-catalog", 
+    "notification-service", 
+    "order-management", 
+    "payment-service", 
+    "web-api", 
+    "gradlemedium200-parent"
+  ]
+}

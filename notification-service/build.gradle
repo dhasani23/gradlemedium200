@@ -1,0 +1,134 @@
+/*
+ * Notification Service Module Build Configuration
+ *
+ * Manages notifications through various channels like email, SMS, and in-app messages.
+ * This module implements templates for different types of notifications, notification 
+ * delivery strategies, and notification preferences. It integrates with third-party 
+ * notification services and implements queueing mechanisms for reliable delivery.
+ */
+
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '2.5.6'  // Updated to match root project version
+    id 'io.spring.dependency-management' version '1.0.11.RELEASE'  // Updated to match root project version
+}
+
+description = 'Manages notifications through various channels like email, SMS, and in-app messages'
+
+group = 'com.gradlemedium200'
+version = '0.1.0-SNAPSHOT'
+sourceCompatibility = JavaVersion.VERSION_1_8
+targetCompatibility = JavaVersion.VERSION_1_8
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Project dependencies
+    implementation project(':core')
+    implementation project(':user-management')
+    
+    // Spring Boot Dependencies
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-mail'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    
+    // Email templating with Thymeleaf
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+    
+    // Added Apache Velocity for template processing
+    implementation 'org.apache.velocity:velocity-engine-core:2.3'
+    
+    // Message queue dependencies for notification queueing
+    implementation 'org.springframework.boot:spring-boot-starter-amqp'
+    
+    // For SMS notification services
+    implementation 'com.twilio.sdk:twilio:9.2.0'
+    
+    // For caching notification templates
+    implementation 'org.springframework.boot:spring-boot-starter-cache'
+    implementation 'org.ehcache:ehcache'
+    implementation 'javax.cache:cache-api'
+    
+    // Lombok for reducing boilerplate code
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+    
+    // Utilities
+    implementation 'org.apache.commons:commons-lang3:3.12.0'
+    implementation 'org.apache.commons:commons-text:1.10.0'
+    implementation 'org.slf4j:slf4j-api:1.7.36'
+    implementation 'com.google.guava:guava:31.1-jre'
+    
+    // Database
+    runtimeOnly 'com.h2database:h2'
+    
+    // Development tools
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+    
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.junit.jupiter:junit-jupiter-api'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
+    testImplementation 'org.mockito:mockito-junit-jupiter'
+    testImplementation 'org.assertj:assertj-core'
+    
+    // Add error prone annotation
+    implementation 'com.google.errorprone:error_prone_annotations:2.10.0'
+}
+
+bootJar {
+    archiveBaseName.set('notification-service')
+    archiveVersion.set('0.1.0')
+    
+    manifest {
+        attributes(
+            'Implementation-Title': project.name,
+            'Implementation-Version': project.version,
+            'Created-By': "${System.getProperty('java.version')} (${System.getProperty('java.vendor')})",
+            'Built-With': "gradle ${gradle.gradleVersion}",
+            'Build-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ss.SSSZ"),
+            'Main-Class': 'com.gradlemedium200.notification.NotificationServiceApplication'
+        )
+    }
+}
+
+tasks.withType(JavaCompile) {
+    options.compilerArgs << '-Xlint:unchecked' << '-Xlint:deprecation' << '-Xdiags:verbose'
+    options.encoding = 'UTF-8'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+// Tasks for source and javadoc JAR files
+task sourcesJar(type: Jar) {
+    archiveClassifier.set('sources')
+    from sourceSets.main.allSource
+}
+
+task javadocJar(type: Jar) {
+    archiveClassifier.set('javadoc')
+    from javadoc.destinationDir
+}
+
+javadoc {
+    options.addStringOption('Xdoclint:none', '-quiet')
+    options.addStringOption('encoding', 'UTF-8')
+}
+
+// Add sources and javadoc JARs to artifacts
+artifacts {
+    archives sourcesJar
+    archives javadocJar
+}
+
+// Configuration for packages to export
+java {
+    withJavadocJar()
+    withSourcesJar()
+}

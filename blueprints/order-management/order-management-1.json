@@ -1,0 +1,603 @@
+[
+  {
+    "name": "OrderNotFoundException",
+    "package": "com.gradlemedium200.ordermanagement.exception",
+    "type": "exception",
+    "description": "Exception thrown when an order cannot be found",
+    "dependencies": [],
+    "implements": [],
+    "extends": "com.gradlemedium200.ordermanagement.exception.OrderManagementException",
+    "fields": [],
+    "methods": [
+      {
+        "name": "OrderNotFoundException",
+        "returnType": "",
+        "parameters": [
+          {
+            "name": "orderId",
+            "type": "String"
+          }
+        ],
+        "description": "Constructor with order ID parameter"
+      },
+      {
+        "name": "OrderNotFoundException",
+        "returnType": "",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "String"
+          }
+        ],
+        "description": "Constructor with message parameter"
+      }
+    ]
+  },
+  {
+    "name": "EmptyCartException",
+    "package": "com.gradlemedium200.ordermanagement.exception",
+    "type": "exception",
+    "description": "Exception thrown when trying to checkout with an empty cart",
+    "dependencies": [],
+    "implements": [],
+    "extends": "com.gradlemedium200.ordermanagement.exception.OrderManagementException",
+    "fields": [],
+    "methods": [
+      {
+        "name": "EmptyCartException",
+        "returnType": "",
+        "parameters": [],
+        "description": "Default constructor"
+      },
+      {
+        "name": "EmptyCartException",
+        "returnType": "",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "String"
+          }
+        ],
+        "description": "Constructor with message parameter"
+      }
+    ]
+  },
+  {
+    "name": "OrderDTO",
+    "package": "com.gradlemedium200.ordermanagement.dto",
+    "type": "dto",
+    "description": "Data Transfer Object representing an order with all its details for API responses and requests",
+    "dependencies": [
+      "com.gradlemedium200.ordermanagement.dto.OrderItemDTO",
+      "com.gradlemedium200.ordermanagement.dto.ShippingInfoDTO",
+      "com.gradlemedium200.ordermanagement.model.enums.OrderStatus"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "orderId",
+        "type": "String",
+        "description": "Unique identifier for the order"
+      },
+      {
+        "name": "userId",
+        "type": "Long",
+        "description": "ID of the user who placed the order"
+      },
+      {
+        "name": "orderDate",
+        "type": "java.time.LocalDateTime",
+        "description": "Date and time when the order was placed"
+      },
+      {
+        "name": "orderStatus",
+        "type": "OrderStatus",
+        "description": "Current status of the order"
+      },
+      {
+        "name": "orderItems",
+        "type": "List<OrderItemDTO>",
+        "description": "List of items included in the order"
+      },
+      {
+        "name": "shippingInfo",
+        "type": "ShippingInfoDTO",
+        "description": "Shipping information for the order"
+      },
+      {
+        "name": "subtotal",
+        "type": "BigDecimal",
+        "description": "Subtotal of all items before tax and shipping"
+      },
+      {
+        "name": "tax",
+        "type": "BigDecimal",
+        "description": "Tax amount applied to the order"
+      },
+      {
+        "name": "shippingCost",
+        "type": "BigDecimal",
+        "description": "Cost of shipping for the order"
+      },
+      {
+        "name": "discount",
+        "type": "BigDecimal",
+        "description": "Discount amount applied to the order"
+      },
+      {
+        "name": "totalAmount",
+        "type": "BigDecimal",
+        "description": "Total amount of the order including all costs and discounts"
+      }
+    ],
+    "methods": []
+  },
+  {
+    "name": "OrderItemDTO",
+    "package": "com.gradlemedium200.ordermanagement.dto",
+    "type": "dto",
+    "description": "Data Transfer Object representing an order item for API responses and requests",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "id",
+        "type": "Long",
+        "description": "Identifier for the order item"
+      },
+      {
+        "name": "productId",
+        "type": "Long",
+        "description": "ID of the product"
+      },
+      {
+        "name": "productName",
+        "type": "String",
+        "description": "Name of the product"
+      },
+      {
+        "name": "quantity",
+        "type": "int",
+        "description": "Quantity of the product ordered"
+      },
+      {
+        "name": "pricePerUnit",
+        "type": "BigDecimal",
+        "description": "Price per unit of the product"
+      },
+      {
+        "name": "totalPrice",
+        "type": "BigDecimal",
+        "description": "Total price for this item (quantity * pricePerUnit)"
+      }
+    ],
+    "methods": []
+  },
+  {
+    "name": "ShoppingCartDTO",
+    "package": "com.gradlemedium200.ordermanagement.dto",
+    "type": "dto",
+    "description": "Data Transfer Object representing a shopping cart for API responses and requests",
+    "dependencies": ["com.gradlemedium200.ordermanagement.dto.CartItemDTO"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "id",
+        "type": "Long",
+        "description": "ID of the shopping cart"
+      },
+      {
+        "name": "userId",
+        "type": "Long",
+        "description": "ID of the user who owns the cart"
+      },
+      {
+        "name": "cartItems",
+        "type": "List<CartItemDTO>",
+        "description": "List of items in the cart"
+      },
+      {
+        "name": "lastUpdated",
+        "type": "java.time.LocalDateTime",
+        "description": "When the cart was last updated"
+      },
+      {
+        "name": "totalItems",
+        "type": "int",
+        "description": "Total count of items in the cart"
+      },
+      {
+        "name": "totalAmount",
+        "type": "BigDecimal",
+        "description": "Total amount of all items in the cart"
+      }
+    ],
+    "methods": []
+  },
+  {
+    "name": "CartItemDTO",
+    "package": "com.gradlemedium200.ordermanagement.dto",
+    "type": "dto",
+    "description": "Data Transfer Object representing a shopping cart item for API responses and requests",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "id",
+        "type": "Long",
+        "description": "ID of the cart item"
+      },
+      {
+        "name": "productId",
+        "type": "Long",
+        "description": "ID of the product"
+      },
+      {
+        "name": "productName",
+        "type": "String",
+        "description": "Name of the product"
+      },
+      {
+        "name": "quantity",
+        "type": "int",
+        "description": "Quantity of the product in the cart"
+      },
+      {
+        "name": "price",
+        "type": "BigDecimal",
+        "description": "Price per unit of the product"
+      },
+      {
+        "name": "totalPrice",
+        "type": "BigDecimal",
+        "description": "Total price for this cart item (quantity * price)"
+      }
+    ],
+    "methods": []
+  },
+  {
+    "name": "ShippingInfoDTO",
+    "package": "com.gradlemedium200.ordermanagement.dto",
+    "type": "dto",
+    "description": "Data Transfer Object representing shipping information for API responses and requests",
+    "dependencies": ["com.gradlemedium200.ordermanagement.model.enums.ShippingMethod"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "id",
+        "type": "Long",
+        "description": "ID of the shipping information"
+      },
+      {
+        "name": "recipientName",
+        "type": "String",
+        "description": "Name of the recipient"
+      },
+      {
+        "name": "addressLine1",
+        "type": "String",
+        "description": "First line of the shipping address"
+      },
+      {
+        "name": "addressLine2",
+        "type": "String",
+        "description": "Second line of the shipping address (optional)"
+      },
+      {
+        "name": "city",
+        "type": "String",
+        "description": "City for the shipping address"
+      },
+      {
+        "name": "state",
+        "type": "String",
+        "description": "State or province for the shipping address"
+      },
+      {
+        "name": "postalCode",
+        "type": "String",
+        "description": "Postal code for the shipping address"
+      },
+      {
+        "name": "country",
+        "type": "String",
+        "description": "Country for the shipping address"
+      },
+      {
+        "name": "phoneNumber",
+        "type": "String",
+        "description": "Contact phone number for shipping"
+      },
+      {
+        "name": "shippingMethod",
+        "type": "ShippingMethod",
+        "description": "Method of shipping selected for the order"
+      },
+      {
+        "name": "trackingNumber",
+        "type": "String",
+        "description": "Tracking number for the shipment"
+      },
+      {
+        "name": "estimatedDeliveryDate",
+        "type": "java.time.LocalDate",
+        "description": "Estimated date of delivery"
+      }
+    ],
+    "methods": []
+  },
+  {
+    "name": "CheckoutRequestDTO",
+    "package": "com.gradlemedium200.ordermanagement.dto",
+    "type": "dto",
+    "description": "Data Transfer Object containing all information required for the checkout process",
+    "dependencies": ["com.gradlemedium200.ordermanagement.dto.ShippingInfoDTO"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "userId",
+        "type": "Long",
+        "description": "ID of the user making the checkout"
+      },
+      {
+        "name": "cartId",
+        "type": "Long",
+        "description": "ID of the shopping cart to be checked out"
+      },
+      {
+        "name": "shippingInfo",
+        "type": "ShippingInfoDTO",
+        "description": "Shipping information for the order"
+      },
+      {
+        "name": "paymentMethodId",
+        "type": "String",
+        "description": "ID of the payment method to be used"
+      },
+      {
+        "name": "discountCode",
+        "type": "String",
+        "description": "Discount code to be applied to the order (optional)"
+      }
+    ],
+    "methods": []
+  },
+  {
+    "name": "OrderService",
+    "package": "com.gradlemedium200.ordermanagement.service",
+    "type": "interface",
+    "description": "Service interface for order-related operations",
+    "dependencies": [
+      "com.gradlemedium200.ordermanagement.model.Order",
+      "com.gradlemedium200.ordermanagement.model.OrderItem",
+      "com.gradlemedium200.ordermanagement.model.enums.OrderStatus"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "createOrder",
+        "returnType": "Order",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          },
+          {
+            "name": "shoppingCartId",
+            "type": "Long"
+          }
+        ],
+        "description": "Creates a new order for the user based on their shopping cart"
+      },
+      {
+        "name": "getOrderById",
+        "returnType": "Order",
+        "parameters": [
+          {
+            "name": "orderId",
+            "type": "String"
+          }
+        ],
+        "description": "Retrieves an order by its ID"
+      },
+      {
+        "name": "getOrdersByUserId",
+        "returnType": "List<Order>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          }
+        ],
+        "description": "Retrieves all orders for a specific user"
+      },
+      {
+        "name": "updateOrderStatus",
+        "returnType": "Order",
+        "parameters": [
+          {
+            "name": "orderId",
+            "type": "String"
+          },
+          {
+            "name": "status",
+            "type": "OrderStatus"
+          }
+        ],
+        "description": "Updates the status of an order"
+      },
+      {
+        "name": "cancelOrder",
+        "returnType": "Order",
+        "parameters": [
+          {
+            "name": "orderId",
+            "type": "String"
+          }
+        ],
+        "description": "Cancels an order"
+      },
+      {
+        "name": "addItemToOrder",
+        "returnType": "OrderItem",
+        "parameters": [
+          {
+            "name": "orderId",
+            "type": "String"
+          },
+          {
+            "name": "productId",
+            "type": "Long"
+          },
+          {
+            "name": "quantity",
+            "type": "int"
+          }
+        ],
+        "description": "Adds a new item to an existing order"
+      },
+      {
+        "name": "removeItemFromOrder",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "orderId",
+            "type": "String"
+          },
+          {
+            "name": "orderItemId",
+            "type": "Long"
+          }
+        ],
+        "description": "Removes an item from an existing order"
+      },
+      {
+        "name": "calculateOrderTotal",
+        "returnType": "BigDecimal",
+        "parameters": [
+          {
+            "name": "orderId",
+            "type": "String"
+          }
+        ],
+        "description": "Calculates the total amount for an order"
+      }
+    ]
+  },
+  {
+    "name": "ShoppingCartService",
+    "package": "com.gradlemedium200.ordermanagement.service",
+    "type": "interface",
+    "description": "Service interface for shopping cart operations",
+    "dependencies": [
+      "com.gradlemedium200.ordermanagement.model.ShoppingCart",
+      "com.gradlemedium200.ordermanagement.model.CartItem"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "createCart",
+        "returnType": "ShoppingCart",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          }
+        ],
+        "description": "Creates a new shopping cart for the user"
+      },
+      {
+        "name": "getCartByUserId",
+        "returnType": "ShoppingCart",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          }
+        ],
+        "description": "Retrieves the shopping cart for a user"
+      },
+      {
+        "name": "addItemToCart",
+        "returnType": "CartItem",
+        "parameters": [
+          {
+            "name": "cartId",
+            "type": "Long"
+          },
+          {
+            "name": "productId",
+            "type": "Long"
+          },
+          {
+            "name": "quantity",
+            "type": "int"
+          }
+        ],
+        "description": "Adds an item to the shopping cart"
+      },
+      {
+        "name": "updateCartItemQuantity",
+        "returnType": "CartItem",
+        "parameters": [
+          {
+            "name": "cartItemId",
+            "type": "Long"
+          },
+          {
+            "name": "quantity",
+            "type": "int"
+          }
+        ],
+        "description": "Updates the quantity of an item in the cart"
+      },
+      {
+        "name": "removeItemFromCart",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "cartItemId",
+            "type": "Long"
+          }
+        ],
+        "description": "Removes an item from the shopping cart"
+      },
+      {
+        "name": "clearCart",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "cartId",
+            "type": "Long"
+          }
+        ],
+        "description": "Removes all items from the shopping cart"
+      },
+      {
+        "name": "mergeAnonymousCartWithUserCart",
+        "returnType": "ShoppingCart",
+        "parameters": [
+          {
+            "name": "anonymousCartId",
+            "type": "Long"
+          },
+          {
+            "name": "userId",
+            "type": "Long"
+          }
+        ],
+        "description": "Merges an anonymous cart with a user's cart after login"
+      }
+    ]
+  }
+]

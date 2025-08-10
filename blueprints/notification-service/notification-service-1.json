@@ -1,0 +1,828 @@
+[
+  {
+    "name": "InAppNotificationChannel",
+    "package": "com.gradlemedium200.notification.channel.impl",
+    "type": "service",
+    "description": "In-app notification channel implementation that sends notifications to user's app inbox",
+    "dependencies": ["com.gradlemedium200.notification.repository.NotificationRepository", "com.gradlemedium200.notification.model.NotificationMessage"],
+    "implements": ["com.gradlemedium200.notification.channel.NotificationChannel"],
+    "fields": [
+      {
+        "name": "notificationRepository",
+        "type": "NotificationRepository",
+        "description": "Repository for persisting in-app notifications"
+      }
+    ],
+    "methods": [
+      {
+        "name": "send",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "NotificationMessage"
+          }
+        ],
+        "description": "Saves the notification as an in-app message"
+      },
+      {
+        "name": "getChannelType",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Returns 'IN_APP' as the channel type"
+      },
+      {
+        "name": "supportsMessage",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "NotificationMessage"
+          }
+        ],
+        "description": "Checks if the message is intended for in-app channel"
+      },
+      {
+        "name": "formatMessage",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "NotificationMessage"
+          }
+        ],
+        "description": "Formats the notification message for in-app display"
+      },
+      {
+        "name": "markAsRead",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "notificationId",
+            "type": "Long"
+          }
+        ],
+        "description": "Marks an in-app notification as read"
+      }
+    ]
+  },
+  {
+    "name": "TemplateEngine",
+    "package": "com.gradlemedium200.notification.template",
+    "type": "interface",
+    "description": "Interface for processing notification templates",
+    "dependencies": ["com.gradlemedium200.notification.model.NotificationTemplate"],
+    "fields": [],
+    "methods": [
+      {
+        "name": "processTemplate",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "templateName",
+            "type": "String"
+          },
+          {
+            "name": "variables",
+            "type": "Map<String, Object>"
+          },
+          {
+            "name": "channelType",
+            "type": "String"
+          }
+        ],
+        "description": "Processes a template with the provided variables for a specific channel"
+      },
+      {
+        "name": "getTemplate",
+        "returnType": "NotificationTemplate",
+        "parameters": [
+          {
+            "name": "templateName",
+            "type": "String"
+          }
+        ],
+        "description": "Gets an active template by name"
+      },
+      {
+        "name": "validateTemplateVariables",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "templateName",
+            "type": "String"
+          },
+          {
+            "name": "variables",
+            "type": "Map<String, Object>"
+          }
+        ],
+        "description": "Validates if the provided variables satisfy template requirements"
+      }
+    ]
+  },
+  {
+    "name": "NotificationTemplateEngineImpl",
+    "package": "com.gradlemedium200.notification.template",
+    "type": "service",
+    "description": "Service that processes templates with dynamic content for notifications",
+    "dependencies": ["com.gradlemedium200.notification.template.TemplateRepository", "com.gradlemedium200.notification.model.NotificationTemplate"],
+    "implements": ["com.gradlemedium200.notification.template.TemplateEngine"],
+    "fields": [
+      {
+        "name": "templateRepository",
+        "type": "TemplateRepository",
+        "description": "Repository for retrieving templates"
+      },
+      {
+        "name": "velocityEngine",
+        "type": "VelocityEngine",
+        "description": "Engine for processing Velocity templates"
+      }
+    ],
+    "methods": [
+      {
+        "name": "processTemplate",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "templateName",
+            "type": "String"
+          },
+          {
+            "name": "variables",
+            "type": "Map<String, Object>"
+          },
+          {
+            "name": "channelType",
+            "type": "String"
+          }
+        ],
+        "description": "Processes a template with the provided variables for a specific channel"
+      },
+      {
+        "name": "getTemplate",
+        "returnType": "NotificationTemplate",
+        "parameters": [
+          {
+            "name": "templateName",
+            "type": "String"
+          }
+        ],
+        "description": "Gets an active template by name"
+      },
+      {
+        "name": "validateTemplateVariables",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "templateName",
+            "type": "String"
+          },
+          {
+            "name": "variables",
+            "type": "Map<String, Object>"
+          }
+        ],
+        "description": "Validates if the provided variables satisfy template requirements"
+      },
+      {
+        "name": "processVelocityTemplate",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "templateContent",
+            "type": "String"
+          },
+          {
+            "name": "variables",
+            "type": "Map<String, Object>"
+          }
+        ],
+        "description": "Processes a Velocity template string with the provided variables"
+      }
+    ]
+  },
+  {
+    "name": "NotificationQueue",
+    "package": "com.gradlemedium200.notification.queue",
+    "type": "interface",
+    "description": "Interface for notification queuing mechanism",
+    "dependencies": ["com.gradlemedium200.notification.model.NotificationMessage"],
+    "fields": [],
+    "methods": [
+      {
+        "name": "enqueue",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "notification",
+            "type": "NotificationMessage"
+          }
+        ],
+        "description": "Adds a notification to the queue for processing"
+      },
+      {
+        "name": "dequeue",
+        "returnType": "NotificationMessage",
+        "parameters": [],
+        "description": "Removes and returns the next notification from the queue"
+      },
+      {
+        "name": "peek",
+        "returnType": "NotificationMessage",
+        "parameters": [],
+        "description": "Returns but does not remove the next notification from the queue"
+      },
+      {
+        "name": "getQueueSize",
+        "returnType": "int",
+        "parameters": [],
+        "description": "Returns the current size of the queue"
+      },
+      {
+        "name": "retryFailedNotifications",
+        "returnType": "int",
+        "parameters": [],
+        "description": "Requeues failed notifications for retry and returns the count of requeued items"
+      }
+    ]
+  },
+  {
+    "name": "NotificationQueueServiceImpl",
+    "package": "com.gradlemedium200.notification.queue",
+    "type": "service",
+    "description": "Service that handles queuing of notifications for reliable delivery and retry logic",
+    "dependencies": ["com.gradlemedium200.notification.model.NotificationMessage", "com.gradlemedium200.notification.repository.NotificationRepository"],
+    "implements": ["com.gradlemedium200.notification.queue.NotificationQueue"],
+    "fields": [
+      {
+        "name": "notificationQueue",
+        "type": "Queue<NotificationMessage>",
+        "description": "Queue for holding notifications pending delivery"
+      },
+      {
+        "name": "notificationRepository",
+        "type": "NotificationRepository",
+        "description": "Repository for persisting notification status"
+      },
+      {
+        "name": "maxRetries",
+        "type": "int",
+        "description": "Maximum number of retry attempts for failed notifications"
+      },
+      {
+        "name": "retryDelayMillis",
+        "type": "long",
+        "description": "Delay between retry attempts in milliseconds"
+      }
+    ],
+    "methods": [
+      {
+        "name": "enqueue",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "notification",
+            "type": "NotificationMessage"
+          }
+        ],
+        "description": "Adds a notification to the queue for processing"
+      },
+      {
+        "name": "dequeue",
+        "returnType": "NotificationMessage",
+        "parameters": [],
+        "description": "Removes and returns the next notification from the queue"
+      },
+      {
+        "name": "peek",
+        "returnType": "NotificationMessage",
+        "parameters": [],
+        "description": "Returns but does not remove the next notification from the queue"
+      },
+      {
+        "name": "getQueueSize",
+        "returnType": "int",
+        "parameters": [],
+        "description": "Returns the current size of the queue"
+      },
+      {
+        "name": "retryFailedNotifications",
+        "returnType": "int",
+        "parameters": [],
+        "description": "Requeues failed notifications for retry and returns the count of requeued items"
+      },
+      {
+        "name": "processQueue",
+        "returnType": "void",
+        "parameters": [],
+        "description": "Scheduled method that processes notifications in the queue"
+      },
+      {
+        "name": "shouldRetry",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "notification",
+            "type": "NotificationMessage"
+          }
+        ],
+        "description": "Determines if a failed notification should be retried"
+      }
+    ]
+  },
+  {
+    "name": "NotificationPreferenceService",
+    "package": "com.gradlemedium200.notification.service",
+    "type": "service",
+    "description": "Service for managing user notification preferences",
+    "dependencies": ["com.gradlemedium200.notification.model.NotificationPreference", "com.gradlemedium200.user.service.UserService"],
+    "fields": [
+      {
+        "name": "notificationPreferenceRepository",
+        "type": "JpaRepository<NotificationPreference, Long>",
+        "description": "Repository for notification preferences"
+      },
+      {
+        "name": "userService",
+        "type": "UserService",
+        "description": "Service for user-related operations"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getPreferences",
+        "returnType": "NotificationPreference",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          }
+        ],
+        "description": "Gets notification preferences for a user"
+      },
+      {
+        "name": "savePreferences",
+        "returnType": "NotificationPreference",
+        "parameters": [
+          {
+            "name": "preferences",
+            "type": "NotificationPreference"
+          }
+        ],
+        "description": "Saves updated notification preferences for a user"
+      },
+      {
+        "name": "enableChannel",
+        "returnType": "NotificationPreference",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          },
+          {
+            "name": "channel",
+            "type": "String"
+          }
+        ],
+        "description": "Enables a specific notification channel for a user"
+      },
+      {
+        "name": "disableChannel",
+        "returnType": "NotificationPreference",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          },
+          {
+            "name": "channel",
+            "type": "String"
+          }
+        ],
+        "description": "Disables a specific notification channel for a user"
+      },
+      {
+        "name": "setDoNotDisturbPeriod",
+        "returnType": "NotificationPreference",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          },
+          {
+            "name": "startTime",
+            "type": "LocalTime"
+          },
+          {
+            "name": "endTime",
+            "type": "LocalTime"
+          }
+        ],
+        "description": "Sets the do-not-disturb period for a user"
+      },
+      {
+        "name": "setNotificationFrequency",
+        "returnType": "NotificationPreference",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          },
+          {
+            "name": "frequency",
+            "type": "NotificationFrequency"
+          }
+        ],
+        "description": "Sets the notification frequency preference for a user"
+      },
+      {
+        "name": "createDefaultPreferences",
+        "returnType": "NotificationPreference",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          }
+        ],
+        "description": "Creates default notification preferences for a new user"
+      }
+    ]
+  },
+  {
+    "name": "NotificationService",
+    "package": "com.gradlemedium200.notification.service",
+    "type": "interface",
+    "description": "Defines the core notification operations",
+    "dependencies": ["com.gradlemedium200.notification.model.NotificationMessage"],
+    "fields": [],
+    "methods": [
+      {
+        "name": "sendNotification",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "recipientId",
+            "type": "Long"
+          },
+          {
+            "name": "templateName",
+            "type": "String"
+          },
+          {
+            "name": "variables",
+            "type": "Map<String, Object>"
+          }
+        ],
+        "description": "Sends a notification using a template to a user"
+      },
+      {
+        "name": "sendNotificationToAll",
+        "returnType": "int",
+        "parameters": [
+          {
+            "name": "templateName",
+            "type": "String"
+          },
+          {
+            "name": "variables",
+            "type": "Map<String, Object>"
+          }
+        ],
+        "description": "Sends a notification to all users and returns count of sent messages"
+      },
+      {
+        "name": "sendDirectNotification",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "notification",
+            "type": "NotificationMessage"
+          }
+        ],
+        "description": "Sends a pre-built notification message"
+      },
+      {
+        "name": "getNotificationsForUser",
+        "returnType": "List<NotificationMessage>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          }
+        ],
+        "description": "Gets all notifications for a specific user"
+      },
+      {
+        "name": "markAsRead",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "notificationId",
+            "type": "Long"
+          }
+        ],
+        "description": "Marks a notification as read"
+      },
+      {
+        "name": "getUnreadCount",
+        "returnType": "int",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          }
+        ],
+        "description": "Gets the count of unread notifications for a user"
+      }
+    ]
+  },
+  {
+    "name": "NotificationServiceImpl",
+    "package": "com.gradlemedium200.notification.service",
+    "type": "service",
+    "description": "Main service implementation that orchestrates notification creation, formatting, and delivery across channels",
+    "dependencies": [
+      "com.gradlemedium200.notification.channel.NotificationChannel",
+      "com.gradlemedium200.notification.template.TemplateEngine",
+      "com.gradlemedium200.notification.queue.NotificationQueueService",
+      "com.gradlemedium200.notification.repository.NotificationRepository",
+      "com.gradlemedium200.notification.model.NotificationMessage",
+      "com.gradlemedium200.user.service.UserService"
+    ],
+    "implements": ["com.gradlemedium200.notification.service.NotificationService"],
+    "fields": [
+      {
+        "name": "notificationChannels",
+        "type": "List<NotificationChannel>",
+        "description": "List of available notification channels"
+      },
+      {
+        "name": "templateEngine",
+        "type": "TemplateEngine",
+        "description": "Template processor for notification content"
+      },
+      {
+        "name": "notificationQueue",
+        "type": "NotificationQueue",
+        "description": "Queue for processing notifications"
+      },
+      {
+        "name": "notificationRepository",
+        "type": "NotificationRepository",
+        "description": "Repository for notification persistence"
+      },
+      {
+        "name": "userService",
+        "type": "UserService",
+        "description": "Service for user-related operations"
+      },
+      {
+        "name": "notificationPreferenceService",
+        "type": "NotificationPreferenceService",
+        "description": "Service for user notification preferences"
+      }
+    ],
+    "methods": [
+      {
+        "name": "sendNotification",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "recipientId",
+            "type": "Long"
+          },
+          {
+            "name": "templateName",
+            "type": "String"
+          },
+          {
+            "name": "variables",
+            "type": "Map<String, Object>"
+          }
+        ],
+        "description": "Sends a notification using a template to a user"
+      },
+      {
+        "name": "sendNotificationToAll",
+        "returnType": "int",
+        "parameters": [
+          {
+            "name": "templateName",
+            "type": "String"
+          },
+          {
+            "name": "variables",
+            "type": "Map<String, Object>"
+          }
+        ],
+        "description": "Sends a notification to all users and returns count of sent messages"
+      },
+      {
+        "name": "sendDirectNotification",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "notification",
+            "type": "NotificationMessage"
+          }
+        ],
+        "description": "Sends a pre-built notification message"
+      },
+      {
+        "name": "getNotificationsForUser",
+        "returnType": "List<NotificationMessage>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          }
+        ],
+        "description": "Gets all notifications for a specific user"
+      },
+      {
+        "name": "markAsRead",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "notificationId",
+            "type": "Long"
+          }
+        ],
+        "description": "Marks a notification as read"
+      },
+      {
+        "name": "getUnreadCount",
+        "returnType": "int",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          }
+        ],
+        "description": "Gets the count of unread notifications for a user"
+      },
+      {
+        "name": "getChannelsForUser",
+        "returnType": "List<NotificationChannel>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          }
+        ],
+        "description": "Gets the enabled notification channels for a user based on their preferences"
+      },
+      {
+        "name": "createNotificationFromTemplate",
+        "returnType": "NotificationMessage",
+        "parameters": [
+          {
+            "name": "recipientId",
+            "type": "Long"
+          },
+          {
+            "name": "templateName",
+            "type": "String"
+          },
+          {
+            "name": "variables",
+            "type": "Map<String, Object>"
+          },
+          {
+            "name": "channelType",
+            "type": "String"
+          }
+        ],
+        "description": "Creates a notification message from a template for a specific channel"
+      }
+    ]
+  },
+  {
+    "name": "NotificationController",
+    "package": "com.gradlemedium200.notification.controller",
+    "type": "controller",
+    "description": "REST controller for notification operations like sending notifications and managing preferences",
+    "dependencies": [
+      "com.gradlemedium200.notification.service.NotificationService",
+      "com.gradlemedium200.notification.service.NotificationPreferenceService",
+      "com.gradlemedium200.notification.model.NotificationMessage",
+      "com.gradlemedium200.notification.model.NotificationPreference"
+    ],
+    "fields": [
+      {
+        "name": "notificationService",
+        "type": "NotificationService",
+        "description": "Service for notification operations"
+      },
+      {
+        "name": "preferenceService",
+        "type": "NotificationPreferenceService",
+        "description": "Service for notification preference operations"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getUserNotifications",
+        "returnType": "ResponseEntity<List<NotificationMessage>>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          }
+        ],
+        "description": "Gets all notifications for a user"
+      },
+      {
+        "name": "sendNotification",
+        "returnType": "ResponseEntity<Map<String, Object>>",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "NotificationRequest"
+          }
+        ],
+        "description": "Sends a notification using a template"
+      },
+      {
+        "name": "markAsRead",
+        "returnType": "ResponseEntity<Map<String, Object>>",
+        "parameters": [
+          {
+            "name": "notificationId",
+            "type": "Long"
+          }
+        ],
+        "description": "Marks a notification as read"
+      },
+      {
+        "name": "getUnreadCount",
+        "returnType": "ResponseEntity<Map<String, Integer>>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          }
+        ],
+        "description": "Gets the count of unread notifications for a user"
+      },
+      {
+        "name": "getUserPreferences",
+        "returnType": "ResponseEntity<NotificationPreference>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          }
+        ],
+        "description": "Gets the notification preferences for a user"
+      },
+      {
+        "name": "updatePreferences",
+        "returnType": "ResponseEntity<NotificationPreference>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          },
+          {
+            "name": "preferences",
+            "type": "NotificationPreference"
+          }
+        ],
+        "description": "Updates the notification preferences for a user"
+      },
+      {
+        "name": "enableChannel",
+        "returnType": "ResponseEntity<NotificationPreference>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          },
+          {
+            "name": "channel",
+            "type": "String"
+          }
+        ],
+        "description": "Enables a notification channel for a user"
+      },
+      {
+        "name": "disableChannel",
+        "returnType": "ResponseEntity<NotificationPreference>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          },
+          {
+            "name": "channel",
+            "type": "String"
+          }
+        ],
+        "description": "Disables a notification channel for a user"
+      }
+    ]
+  }
+]

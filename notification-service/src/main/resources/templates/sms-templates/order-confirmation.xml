@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sms-template>
+    <name>order-confirmation</name>
+    <description>Order confirmation message sent after successful purchase</description>
+    <version>2.0</version>
+    <content>Thank you for your order #${orderNumber}! Your ${productName} will be shipped on ${shipDate}. Track at: ${trackingUrl}</content>
+    <placeholders>
+        <placeholder name="orderNumber" required="true" description="Order reference number"/>
+        <placeholder name="productName" required="true" description="Primary product name or short description"/>
+        <placeholder name="shipDate" required="true" description="Expected shipping date"/>
+        <placeholder name="trackingUrl" required="false" description="Shortened URL for order tracking"/>
+    </placeholders>
+    <metadata>
+        <priority>MEDIUM</priority>
+        <category>TRANSACTION</category>
+        <max-length>160</max-length>
+        <retry-attempts>3</retry-attempts>
+    </metadata>
+</sms-template>

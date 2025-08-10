@@ -1,0 +1,20 @@
+# Auto Configuration
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+com.gradlemedium200.core.config.CoreConfiguration
+
+# Spring Application Listeners
+org.springframework.context.ApplicationListener=\
+com.gradlemedium200.core.event.EventPublisherImpl
+
+# Bean Post Processors
+org.springframework.beans.factory.config.BeanPostProcessor=\
+com.gradlemedium200.core.aop.LoggingAspect,\
+com.gradlemedium200.core.aop.TransactionAspect,\
+com.gradlemedium200.core.aop.SecurityAspect
+
+# Exception Handlers
+org.springframework.web.servlet.HandlerExceptionResolver=\
+com.gradlemedium200.core.exception.ExceptionTranslator
+
+# TODO: Add additional Spring factories entries as more auto-configuration classes are created
+# FIXME: Verify that all components are correctly registered based on their implementation details

@@ -1,0 +1,724 @@
+[
+  {
+    "name": "BaseEntity",
+    "package": "com.gradlemedium200.core.model",
+    "type": "model",
+    "description": "Base class for all domain entities providing common fields and functionality",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "id",
+        "type": "Long",
+        "description": "Unique identifier for the entity"
+      },
+      {
+        "name": "createdAt",
+        "type": "java.time.LocalDateTime",
+        "description": "Timestamp when the entity was created"
+      },
+      {
+        "name": "updatedAt",
+        "type": "java.time.LocalDateTime",
+        "description": "Timestamp when the entity was last updated"
+      },
+      {
+        "name": "createdBy",
+        "type": "String",
+        "description": "User who created the entity"
+      },
+      {
+        "name": "updatedBy",
+        "type": "String",
+        "description": "User who last updated the entity"
+      },
+      {
+        "name": "version",
+        "type": "Integer",
+        "description": "Version number for optimistic locking"
+      }
+    ],
+    "methods": [
+      {
+        "name": "prePersist",
+        "returnType": "void",
+        "parameters": [],
+        "description": "JPA lifecycle method called before persisting the entity"
+      },
+      {
+        "name": "preUpdate",
+        "returnType": "void",
+        "parameters": [],
+        "description": "JPA lifecycle method called before updating the entity"
+      }
+    ]
+  },
+  {
+    "name": "User",
+    "package": "com.gradlemedium200.core.model",
+    "type": "model",
+    "description": "Core domain entity representing a user in the system",
+    "dependencies": [],
+    "implements": [],
+    "extends": "com.gradlemedium200.core.model.BaseEntity",
+    "fields": [
+      {
+        "name": "username",
+        "type": "String",
+        "description": "Unique username for the user"
+      },
+      {
+        "name": "email",
+        "type": "String",
+        "description": "Email address of the user"
+      },
+      {
+        "name": "passwordHash",
+        "type": "String",
+        "description": "Hashed password of the user"
+      },
+      {
+        "name": "firstName",
+        "type": "String",
+        "description": "First name of the user"
+      },
+      {
+        "name": "lastName",
+        "type": "String",
+        "description": "Last name of the user"
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "description": "Flag indicating if the user account is active"
+      },
+      {
+        "name": "roles",
+        "type": "java.util.Set<String>",
+        "description": "Roles assigned to the user"
+      },
+      {
+        "name": "lastLoginDate",
+        "type": "java.time.LocalDateTime",
+        "description": "Timestamp of the last successful login"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getFullName",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Returns the full name of the user"
+      },
+      {
+        "name": "hasRole",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "role",
+            "type": "String"
+          }
+        ],
+        "description": "Checks if the user has the specified role"
+      },
+      {
+        "name": "addRole",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "role",
+            "type": "String"
+          }
+        ],
+        "description": "Adds a role to the user"
+      },
+      {
+        "name": "removeRole",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "role",
+            "type": "String"
+          }
+        ],
+        "description": "Removes a role from the user"
+      },
+      {
+        "name": "activate",
+        "returnType": "void",
+        "parameters": [],
+        "description": "Activates the user account"
+      },
+      {
+        "name": "deactivate",
+        "returnType": "void",
+        "parameters": [],
+        "description": "Deactivates the user account"
+      },
+      {
+        "name": "updateLastLoginDate",
+        "returnType": "void",
+        "parameters": [],
+        "description": "Updates the last login date to the current time"
+      }
+    ]
+  },
+  {
+    "name": "Product",
+    "package": "com.gradlemedium200.core.model",
+    "type": "model",
+    "description": "Core domain entity representing a product in the system",
+    "dependencies": [],
+    "implements": [],
+    "extends": "com.gradlemedium200.core.model.BaseEntity",
+    "fields": [
+      {
+        "name": "name",
+        "type": "String",
+        "description": "Name of the product"
+      },
+      {
+        "name": "description",
+        "type": "String",
+        "description": "Description of the product"
+      },
+      {
+        "name": "sku",
+        "type": "String",
+        "description": "Stock keeping unit - unique identifier for the product"
+      },
+      {
+        "name": "price",
+        "type": "java.math.BigDecimal",
+        "description": "Price of the product"
+      },
+      {
+        "name": "category",
+        "type": "String",
+        "description": "Category of the product"
+      },
+      {
+        "name": "imageUrl",
+        "type": "String",
+        "description": "URL to the product image"
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "description": "Flag indicating if the product is active"
+      },
+      {
+        "name": "inventory",
+        "type": "int",
+        "description": "Current inventory level of the product"
+      }
+    ],
+    "methods": [
+      {
+        "name": "updateInventory",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "quantity",
+            "type": "int"
+          }
+        ],
+        "description": "Updates the inventory level of the product"
+      },
+      {
+        "name": "isInStock",
+        "returnType": "boolean",
+        "parameters": [],
+        "description": "Checks if the product is in stock"
+      },
+      {
+        "name": "activate",
+        "returnType": "void",
+        "parameters": [],
+        "description": "Activates the product"
+      },
+      {
+        "name": "deactivate",
+        "returnType": "void",
+        "parameters": [],
+        "description": "Deactivates the product"
+      },
+      {
+        "name": "updatePrice",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "newPrice",
+            "type": "java.math.BigDecimal"
+          }
+        ],
+        "description": "Updates the price of the product"
+      }
+    ]
+  },
+  {
+    "name": "Order",
+    "package": "com.gradlemedium200.core.model",
+    "type": "model",
+    "description": "Core domain entity representing an order in the system",
+    "dependencies": ["com.gradlemedium200.core.model.User", "com.gradlemedium200.core.model.Product"],
+    "implements": [],
+    "extends": "com.gradlemedium200.core.model.BaseEntity",
+    "fields": [
+      {
+        "name": "orderNumber",
+        "type": "String",
+        "description": "Unique order number"
+      },
+      {
+        "name": "user",
+        "type": "com.gradlemedium200.core.model.User",
+        "description": "User who placed the order"
+      },
+      {
+        "name": "orderDate",
+        "type": "java.time.LocalDateTime",
+        "description": "Date when the order was placed"
+      },
+      {
+        "name": "totalAmount",
+        "type": "java.math.BigDecimal",
+        "description": "Total amount of the order"
+      },
+      {
+        "name": "status",
+        "type": "String",
+        "description": "Current status of the order"
+      },
+      {
+        "name": "items",
+        "type": "java.util.List<OrderItem>",
+        "description": "Items included in the order"
+      },
+      {
+        "name": "shippingAddress",
+        "type": "String",
+        "description": "Shipping address for the order"
+      },
+      {
+        "name": "billingAddress",
+        "type": "String",
+        "description": "Billing address for the order"
+      }
+    ],
+    "methods": [
+      {
+        "name": "addItem",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "product",
+            "type": "com.gradlemedium200.core.model.Product"
+          },
+          {
+            "name": "quantity",
+            "type": "int"
+          }
+        ],
+        "description": "Adds a product to the order"
+      },
+      {
+        "name": "removeItem",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "orderItem",
+            "type": "OrderItem"
+          }
+        ],
+        "description": "Removes an item from the order"
+      },
+      {
+        "name": "calculateTotal",
+        "returnType": "java.math.BigDecimal",
+        "parameters": [],
+        "description": "Calculates the total amount of the order"
+      },
+      {
+        "name": "updateStatus",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "newStatus",
+            "type": "String"
+          }
+        ],
+        "description": "Updates the status of the order"
+      },
+      {
+        "name": "getItemCount",
+        "returnType": "int",
+        "parameters": [],
+        "description": "Returns the total number of items in the order"
+      }
+    ]
+  },
+  {
+    "name": "Payment",
+    "package": "com.gradlemedium200.core.model",
+    "type": "model",
+    "description": "Core domain entity representing a payment in the system",
+    "dependencies": ["com.gradlemedium200.core.model.Order"],
+    "implements": [],
+    "extends": "com.gradlemedium200.core.model.BaseEntity",
+    "fields": [
+      {
+        "name": "order",
+        "type": "com.gradlemedium200.core.model.Order",
+        "description": "Order associated with the payment"
+      },
+      {
+        "name": "paymentDate",
+        "type": "java.time.LocalDateTime",
+        "description": "Date when the payment was made"
+      },
+      {
+        "name": "amount",
+        "type": "java.math.BigDecimal",
+        "description": "Amount paid"
+      },
+      {
+        "name": "paymentMethod",
+        "type": "String",
+        "description": "Method used for payment (e.g., CREDIT_CARD, PAYPAL)"
+      },
+      {
+        "name": "paymentStatus",
+        "type": "String",
+        "description": "Status of the payment (e.g., PENDING, COMPLETED, FAILED)"
+      },
+      {
+        "name": "transactionId",
+        "type": "String",
+        "description": "Unique transaction ID from the payment processor"
+      }
+    ],
+    "methods": [
+      {
+        "name": "updateStatus",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "newStatus",
+            "type": "String"
+          }
+        ],
+        "description": "Updates the status of the payment"
+      },
+      {
+        "name": "isCompleted",
+        "returnType": "boolean",
+        "parameters": [],
+        "description": "Checks if the payment is completed"
+      },
+      {
+        "name": "isFailed",
+        "returnType": "boolean",
+        "parameters": [],
+        "description": "Checks if the payment has failed"
+      },
+      {
+        "name": "isPending",
+        "returnType": "boolean",
+        "parameters": [],
+        "description": "Checks if the payment is pending"
+      }
+    ]
+  },
+  {
+    "name": "UserDTO",
+    "package": "com.gradlemedium200.core.dto",
+    "type": "dto",
+    "description": "Data transfer object for User entity",
+    "dependencies": [],
+    "implements": ["java.io.Serializable"],
+    "extends": "",
+    "fields": [
+      {
+        "name": "id",
+        "type": "Long",
+        "description": "User ID"
+      },
+      {
+        "name": "username",
+        "type": "String",
+        "description": "Username"
+      },
+      {
+        "name": "email",
+        "type": "String",
+        "description": "Email address"
+      },
+      {
+        "name": "firstName",
+        "type": "String",
+        "description": "First name"
+      },
+      {
+        "name": "lastName",
+        "type": "String",
+        "description": "Last name"
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "description": "Account status"
+      },
+      {
+        "name": "roles",
+        "type": "java.util.Set<String>",
+        "description": "User roles"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getFullName",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Returns the full name of the user"
+      }
+    ]
+  },
+  {
+    "name": "ProductDTO",
+    "package": "com.gradlemedium200.core.dto",
+    "type": "dto",
+    "description": "Data transfer object for Product entity",
+    "dependencies": [],
+    "implements": ["java.io.Serializable"],
+    "extends": "",
+    "fields": [
+      {
+        "name": "id",
+        "type": "Long",
+        "description": "Product ID"
+      },
+      {
+        "name": "name",
+        "type": "String",
+        "description": "Product name"
+      },
+      {
+        "name": "description",
+        "type": "String",
+        "description": "Product description"
+      },
+      {
+        "name": "sku",
+        "type": "String",
+        "description": "Stock keeping unit"
+      },
+      {
+        "name": "price",
+        "type": "java.math.BigDecimal",
+        "description": "Product price"
+      },
+      {
+        "name": "category",
+        "type": "String",
+        "description": "Product category"
+      },
+      {
+        "name": "imageUrl",
+        "type": "String",
+        "description": "URL to product image"
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "description": "Product status"
+      },
+      {
+        "name": "inventory",
+        "type": "int",
+        "description": "Current inventory level"
+      }
+    ],
+    "methods": []
+  },
+  {
+    "name": "OrderDTO",
+    "package": "com.gradlemedium200.core.dto",
+    "type": "dto",
+    "description": "Data transfer object for Order entity",
+    "dependencies": ["com.gradlemedium200.core.dto.UserDTO", "com.gradlemedium200.core.dto.ProductDTO"],
+    "implements": ["java.io.Serializable"],
+    "extends": "",
+    "fields": [
+      {
+        "name": "id",
+        "type": "Long",
+        "description": "Order ID"
+      },
+      {
+        "name": "orderNumber",
+        "type": "String",
+        "description": "Unique order number"
+      },
+      {
+        "name": "user",
+        "type": "com.gradlemedium200.core.dto.UserDTO",
+        "description": "User who placed the order"
+      },
+      {
+        "name": "orderDate",
+        "type": "java.time.LocalDateTime",
+        "description": "Date when the order was placed"
+      },
+      {
+        "name": "totalAmount",
+        "type": "java.math.BigDecimal",
+        "description": "Total amount of the order"
+      },
+      {
+        "name": "status",
+        "type": "String",
+        "description": "Current status of the order"
+      },
+      {
+        "name": "items",
+        "type": "java.util.List<OrderItemDTO>",
+        "description": "Items included in the order"
+      },
+      {
+        "name": "shippingAddress",
+        "type": "String",
+        "description": "Shipping address for the order"
+      },
+      {
+        "name": "billingAddress",
+        "type": "String",
+        "description": "Billing address for the order"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getItemCount",
+        "returnType": "int",
+        "parameters": [],
+        "description": "Returns the total number of items in the order"
+      }
+    ]
+  },
+  {
+    "name": "PaymentDTO",
+    "package": "com.gradlemedium200.core.dto",
+    "type": "dto",
+    "description": "Data transfer object for Payment entity",
+    "dependencies": ["com.gradlemedium200.core.dto.OrderDTO"],
+    "implements": ["java.io.Serializable"],
+    "extends": "",
+    "fields": [
+      {
+        "name": "id",
+        "type": "Long",
+        "description": "Payment ID"
+      },
+      {
+        "name": "order",
+        "type": "com.gradlemedium200.core.dto.OrderDTO",
+        "description": "Order associated with the payment"
+      },
+      {
+        "name": "paymentDate",
+        "type": "java.time.LocalDateTime",
+        "description": "Date when the payment was made"
+      },
+      {
+        "name": "amount",
+        "type": "java.math.BigDecimal",
+        "description": "Amount paid"
+      },
+      {
+        "name": "paymentMethod",
+        "type": "String",
+        "description": "Method used for payment"
+      },
+      {
+        "name": "paymentStatus",
+        "type": "String",
+        "description": "Status of the payment"
+      },
+      {
+        "name": "transactionId",
+        "type": "String",
+        "description": "Unique transaction ID"
+      }
+    ],
+    "methods": []
+  },
+  {
+    "name": "BaseRepository",
+    "package": "com.gradlemedium200.core.repository",
+    "type": "repository",
+    "description": "Generic repository interface that defines common CRUD operations",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "findById",
+        "returnType": "Optional<T>",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "ID"
+          }
+        ],
+        "description": "Find an entity by its ID"
+      },
+      {
+        "name": "findAll",
+        "returnType": "List<T>",
+        "parameters": [],
+        "description": "Find all entities"
+      },
+      {
+        "name": "save",
+        "returnType": "T",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "T"
+          }
+        ],
+        "description": "Save an entity"
+      },
+      {
+        "name": "delete",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "T"
+          }
+        ],
+        "description": "Delete an entity"
+      },
+      {
+        "name": "deleteById",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "ID"
+          }
+        ],
+        "description": "Delete an entity by its ID"
+      },
+      {
+        "name": "count",
+        "returnType": "long",
+        "parameters": [],
+        "description": "Count all entities"
+      }
+    ]
+  }
+]

@@ -1,0 +1,800 @@
+[
+    {
+        "name": "UserManagementApplication",
+        "package": "com.gradlemedium200.usermanagement",
+        "type": "application",
+        "description": "Spring Boot application entry point for the user management module",
+        "dependencies": ["org.springframework.boot.SpringApplication", "org.springframework.boot.autoconfigure.SpringBootApplication"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "main",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "args",
+                        "type": "String[]"
+                    }
+                ],
+                "description": "Entry point for the Spring Boot application"
+            }
+        ]
+    },
+    {
+        "name": "UserDetailsImpl",
+        "package": "com.gradlemedium200.usermanagement.security",
+        "type": "model",
+        "description": "Implementation of UserDetails interface from Spring Security to provide core user information",
+        "dependencies": ["com.gradlemedium200.core.model.User", "org.springframework.security.core.userdetails.UserDetails", "org.springframework.security.core.GrantedAuthority", "org.springframework.security.core.authority.SimpleGrantedAuthority"],
+        "implements": ["org.springframework.security.core.userdetails.UserDetails"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "user",
+                "type": "com.gradlemedium200.core.model.User",
+                "description": "The underlying user entity"
+            },
+            {
+                "name": "authorities",
+                "type": "Collection<? extends GrantedAuthority>",
+                "description": "User authorities/permissions"
+            }
+        ],
+        "methods": [
+            {
+                "name": "UserDetailsImpl",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "type": "com.gradlemedium200.core.model.User"
+                    }
+                ],
+                "description": "Constructor to create UserDetails from User entity"
+            },
+            {
+                "name": "getAuthorities",
+                "returnType": "Collection<? extends GrantedAuthority>",
+                "parameters": [],
+                "description": "Returns the authorities granted to the user"
+            },
+            {
+                "name": "getPassword",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the password used for authentication"
+            },
+            {
+                "name": "getUsername",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the username used for authentication"
+            },
+            {
+                "name": "isAccountNonExpired",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Indicates whether the user's account has expired"
+            },
+            {
+                "name": "isAccountNonLocked",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Indicates whether the user's account is locked"
+            },
+            {
+                "name": "isCredentialsNonExpired",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Indicates whether the user's credentials have expired"
+            },
+            {
+                "name": "isEnabled",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Indicates whether the user is enabled or disabled"
+            },
+            {
+                "name": "getUser",
+                "returnType": "com.gradlemedium200.core.model.User",
+                "parameters": [],
+                "description": "Returns the underlying user entity"
+            }
+        ]
+    },
+    {
+        "name": "JwtTokenProvider",
+        "package": "com.gradlemedium200.usermanagement.security",
+        "type": "service",
+        "description": "Service for generating and validating JWT tokens",
+        "dependencies": ["io.jsonwebtoken.Jwts", "io.jsonwebtoken.SignatureAlgorithm", "com.gradlemedium200.usermanagement.config.JwtConfig"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "jwtConfig",
+                "type": "JwtConfig",
+                "description": "Configuration properties for JWT tokens"
+            },
+            {
+                "name": "secretKey",
+                "type": "String",
+                "description": "Secret key for token signing"
+            }
+        ],
+        "methods": [
+            {
+                "name": "JwtTokenProvider",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "jwtConfig",
+                        "type": "JwtConfig"
+                    }
+                ],
+                "description": "Constructor to initialize token provider with configuration"
+            },
+            {
+                "name": "generateToken",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Generates a JWT token for the given username"
+            },
+            {
+                "name": "validateToken",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates a JWT token"
+            },
+            {
+                "name": "getUsernameFromToken",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Extracts username from a JWT token"
+            },
+            {
+                "name": "resolveToken",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    }
+                ],
+                "description": "Extracts JWT token from HTTP request"
+            }
+        ]
+    },
+    {
+        "name": "JwtAuthenticationFilter",
+        "package": "com.gradlemedium200.usermanagement.security",
+        "type": "security",
+        "description": "Filter for processing JWT authentication tokens from requests",
+        "dependencies": ["com.gradlemedium200.usermanagement.security.JwtTokenProvider", "org.springframework.security.core.userdetails.UserDetailsService", "org.springframework.web.filter.OncePerRequestFilter"],
+        "implements": [],
+        "extends": "org.springframework.web.filter.OncePerRequestFilter",
+        "fields": [
+            {
+                "name": "jwtTokenProvider",
+                "type": "JwtTokenProvider",
+                "description": "Service for JWT token operations"
+            },
+            {
+                "name": "userDetailsService",
+                "type": "UserDetailsService",
+                "description": "Service for user details"
+            }
+        ],
+        "methods": [
+            {
+                "name": "JwtAuthenticationFilter",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "jwtTokenProvider",
+                        "type": "JwtTokenProvider"
+                    },
+                    {
+                        "name": "userDetailsService",
+                        "type": "UserDetailsService"
+                    }
+                ],
+                "description": "Constructor to initialize with dependencies"
+            },
+            {
+                "name": "doFilterInternal",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    },
+                    {
+                        "name": "response",
+                        "type": "HttpServletResponse"
+                    },
+                    {
+                        "name": "filterChain",
+                        "type": "FilterChain"
+                    }
+                ],
+                "description": "Processes each request to extract and validate JWT token"
+            }
+        ]
+    },
+    {
+        "name": "SecurityConfig",
+        "package": "com.gradlemedium200.usermanagement.config",
+        "type": "config",
+        "description": "Spring Security configuration for authentication and authorization",
+        "dependencies": ["com.gradlemedium200.usermanagement.security.JwtAuthenticationFilter", "org.springframework.security.authentication.AuthenticationManager", "org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter"],
+        "implements": [],
+        "extends": "org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter",
+        "fields": [
+            {
+                "name": "jwtAuthenticationFilter",
+                "type": "JwtAuthenticationFilter",
+                "description": "Filter for JWT authentication"
+            },
+            {
+                "name": "userDetailsService",
+                "type": "UserDetailsService",
+                "description": "Service for user details"
+            }
+        ],
+        "methods": [
+            {
+                "name": "SecurityConfig",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "jwtAuthenticationFilter",
+                        "type": "JwtAuthenticationFilter"
+                    },
+                    {
+                        "name": "userDetailsService",
+                        "type": "UserDetailsService"
+                    }
+                ],
+                "description": "Constructor to initialize with dependencies"
+            },
+            {
+                "name": "configure",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "http",
+                        "type": "HttpSecurity"
+                    }
+                ],
+                "description": "Configures HTTP security"
+            },
+            {
+                "name": "configure",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "auth",
+                        "type": "AuthenticationManagerBuilder"
+                    }
+                ],
+                "description": "Configures authentication"
+            },
+            {
+                "name": "authenticationManagerBean",
+                "returnType": "AuthenticationManager",
+                "parameters": [],
+                "description": "Exposes authentication manager as a bean"
+            }
+        ]
+    },
+    {
+        "name": "JwtConfig",
+        "package": "com.gradlemedium200.usermanagement.config",
+        "type": "config",
+        "description": "Configuration properties for JWT token generation and validation",
+        "dependencies": ["org.springframework.boot.context.properties.ConfigurationProperties"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "secretKey",
+                "type": "String",
+                "description": "Secret key for signing JWT tokens"
+            },
+            {
+                "name": "validityInMs",
+                "type": "long",
+                "description": "Token validity period in milliseconds"
+            },
+            {
+                "name": "authorizationHeader",
+                "type": "String",
+                "description": "Header name for authorization"
+            },
+            {
+                "name": "tokenPrefix",
+                "type": "String",
+                "description": "Prefix for JWT token in header"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getSecretKey",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the secret key"
+            },
+            {
+                "name": "setSecretKey",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "secretKey",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the secret key"
+            },
+            {
+                "name": "getValidityInMs",
+                "returnType": "long",
+                "parameters": [],
+                "description": "Returns the validity period"
+            },
+            {
+                "name": "setValidityInMs",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "validityInMs",
+                        "type": "long"
+                    }
+                ],
+                "description": "Sets the validity period"
+            },
+            {
+                "name": "getAuthorizationHeader",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the authorization header name"
+            },
+            {
+                "name": "setAuthorizationHeader",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "authorizationHeader",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the authorization header name"
+            },
+            {
+                "name": "getTokenPrefix",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the token prefix"
+            },
+            {
+                "name": "setTokenPrefix",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "tokenPrefix",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the token prefix"
+            }
+        ]
+    },
+    {
+        "name": "UserProfile",
+        "package": "com.gradlemedium200.usermanagement.model",
+        "type": "model",
+        "description": "Entity representing extended user profile information",
+        "dependencies": ["com.gradlemedium200.core.model.User", "javax.persistence.Entity", "javax.persistence.Id", "javax.persistence.OneToOne"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key for the user profile"
+            },
+            {
+                "name": "user",
+                "type": "com.gradlemedium200.core.model.User",
+                "description": "Associated user entity"
+            },
+            {
+                "name": "firstName",
+                "type": "String",
+                "description": "User's first name"
+            },
+            {
+                "name": "lastName",
+                "type": "String",
+                "description": "User's last name"
+            },
+            {
+                "name": "phoneNumber",
+                "type": "String",
+                "description": "User's phone number"
+            },
+            {
+                "name": "address",
+                "type": "String",
+                "description": "User's address"
+            },
+            {
+                "name": "dateOfBirth",
+                "type": "java.time.LocalDate",
+                "description": "User's date of birth"
+            },
+            {
+                "name": "profilePictureUrl",
+                "type": "String",
+                "description": "URL to user's profile picture"
+            },
+            {
+                "name": "createdAt",
+                "type": "java.time.LocalDateTime",
+                "description": "Profile creation timestamp"
+            },
+            {
+                "name": "updatedAt",
+                "type": "java.time.LocalDateTime",
+                "description": "Profile last update timestamp"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Gets the profile ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Sets the profile ID"
+            },
+            {
+                "name": "getUser",
+                "returnType": "com.gradlemedium200.core.model.User",
+                "parameters": [],
+                "description": "Gets the associated user"
+            },
+            {
+                "name": "setUser",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "type": "com.gradlemedium200.core.model.User"
+                    }
+                ],
+                "description": "Sets the associated user"
+            }
+        ]
+    },
+    {
+        "name": "Role",
+        "package": "com.gradlemedium200.usermanagement.model",
+        "type": "model",
+        "description": "Entity representing user roles in the system",
+        "dependencies": ["javax.persistence.Entity", "com.gradlemedium200.usermanagement.model.Permission", "java.util.Set"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key for the role"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Role name"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Role description"
+            },
+            {
+                "name": "permissions",
+                "type": "Set<Permission>",
+                "description": "Permissions associated with this role"
+            },
+            {
+                "name": "createdAt",
+                "type": "java.time.LocalDateTime",
+                "description": "Role creation timestamp"
+            },
+            {
+                "name": "updatedAt",
+                "type": "java.time.LocalDateTime",
+                "description": "Role last update timestamp"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Gets the role ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Sets the role ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the role name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the role name"
+            },
+            {
+                "name": "getPermissions",
+                "returnType": "Set<Permission>",
+                "parameters": [],
+                "description": "Gets the permissions for this role"
+            },
+            {
+                "name": "setPermissions",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "permissions",
+                        "type": "Set<Permission>"
+                    }
+                ],
+                "description": "Sets the permissions for this role"
+            },
+            {
+                "name": "addPermission",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "permission",
+                        "type": "Permission"
+                    }
+                ],
+                "description": "Adds a permission to this role"
+            },
+            {
+                "name": "removePermission",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "permission",
+                        "type": "Permission"
+                    }
+                ],
+                "description": "Removes a permission from this role"
+            }
+        ]
+    },
+    {
+        "name": "Permission",
+        "package": "com.gradlemedium200.usermanagement.model",
+        "type": "model",
+        "description": "Entity representing granular permissions in the system",
+        "dependencies": ["javax.persistence.Entity", "javax.persistence.Id", "javax.persistence.Table"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key for the permission"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Permission name"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Permission description"
+            },
+            {
+                "name": "resourceType",
+                "type": "String",
+                "description": "Type of resource this permission applies to"
+            },
+            {
+                "name": "action",
+                "type": "String",
+                "description": "Action allowed by this permission (e.g., CREATE, READ, UPDATE, DELETE)"
+            },
+            {
+                "name": "createdAt",
+                "type": "java.time.LocalDateTime",
+                "description": "Permission creation timestamp"
+            },
+            {
+                "name": "updatedAt",
+                "type": "java.time.LocalDateTime",
+                "description": "Permission last update timestamp"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Gets the permission ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Sets the permission ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the permission name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the permission name"
+            },
+            {
+                "name": "getDescription",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the permission description"
+            },
+            {
+                "name": "setDescription",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "description",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the permission description"
+            },
+            {
+                "name": "getResourceType",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the resource type"
+            },
+            {
+                "name": "setResourceType",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "resourceType",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the resource type"
+            },
+            {
+                "name": "getAction",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the action"
+            },
+            {
+                "name": "setAction",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "action",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the action"
+            }
+        ]
+    },
+    {
+        "name": "UserProfileRepository",
+        "package": "com.gradlemedium200.usermanagement.repository",
+        "type": "repository",
+        "description": "Repository interface for UserProfile entities",
+        "dependencies": ["com.gradlemedium200.usermanagement.model.UserProfile", "org.springframework.data.jpa.repository.JpaRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByUserId",
+                "returnType": "UserProfile",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds a user profile by user ID"
+            },
+            {
+                "name": "findByUserUsername",
+                "returnType": "UserProfile",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds a user profile by username"
+            },
+            {
+                "name": "existsByUserUsername",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if a user profile exists for a given username"
+            }
+        ]
+    }
+]

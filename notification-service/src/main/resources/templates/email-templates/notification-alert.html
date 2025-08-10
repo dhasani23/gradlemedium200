@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Notification Alert</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333333;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background-color: #4285f4;
+            color: #ffffff;
+            padding: 10px;
+            text-align: center;
+        }
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #666666;
+        }
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #4285f4;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        .notification-content {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        .priority-high {
+            color: #d32f2f;
+        }
+        .priority-medium {
+            color: #f57c00;
+        }
+        .priority-low {
+            color: #388e3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Notification Alert</h1>
+        </div>
+        
+        <p>Hello <span th:text="${userName}">User</span>,</p>
+        
+        <p>You have received a new notification:</p>
+        
+        <div class="notification-content">
+            <h3 th:text="${notificationTitle}">Notification Title</h3>
+            
+            <p th:if="${notificationPriority == 'HIGH'}" class="priority-high">
+                Priority: High
+            </p>
+            <p th:if="${notificationPriority == 'MEDIUM'}" class="priority-medium">
+                Priority: Medium
+            </p>
+            <p th:if="${notificationPriority == 'LOW'}" class="priority-low">
+                Priority: Low
+            </p>
+            
+            <p th:text="${notificationMessage}">This is the notification message content.</p>
+            
+            <!-- TODO: Add support for notification attachments -->
+        </div>
+        
+        <p th:if="${actionRequired}">Action required:</p>
+        <p th:if="${actionRequired}" style="text-align: center;">
+            <a class="button" th:href="${actionUrl}" th:text="${actionText}">Take Action</a>
+        </p>
+        
+        <p>To view all your notifications, visit your notification center:</p>
+        
+        <p style="text-align: center;">
+            <a class="button" th:href="${notificationCenterUrl}">View Notification Center</a>
+        </p>
+        
+        <div class="footer">
+            <p>This is an automated message from our notification system.</p>
+            <p>
+                You're receiving this email based on your notification preferences.
+                <a th:href="${preferencesUrl}">Manage your preferences</a>.
+            </p>
+            <p>&copy; <span th:text="${currentYear}">2023</span> YourCompany. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,595 @@
+[
+    {
+        "name": "PaymentStatus",
+        "package": "com.gradlemedium200.payment.model",
+        "type": "enum",
+        "description": "Enumeration of possible payment statuses throughout the payment lifecycle",
+        "dependencies": [],
+        "fields": [
+            {
+                "name": "PENDING",
+                "type": "enum value",
+                "description": "Payment has been initiated but not yet processed"
+            },
+            {
+                "name": "PROCESSING",
+                "type": "enum value",
+                "description": "Payment is currently being processed by the payment gateway"
+            },
+            {
+                "name": "COMPLETED",
+                "type": "enum value",
+                "description": "Payment has been successfully processed and completed"
+            },
+            {
+                "name": "FAILED",
+                "type": "enum value",
+                "description": "Payment processing has failed"
+            },
+            {
+                "name": "REFUNDED",
+                "type": "enum value",
+                "description": "Payment has been refunded to the customer"
+            },
+            {
+                "name": "CANCELLED",
+                "type": "enum value",
+                "description": "Payment has been cancelled before processing"
+            }
+        ],
+        "methods": []
+    },
+    {
+        "name": "PaymentMethod",
+        "package": "com.gradlemedium200.payment.model",
+        "type": "enum",
+        "description": "Enumeration of supported payment methods in the system",
+        "dependencies": [],
+        "fields": [
+            {
+                "name": "CREDIT_CARD",
+                "type": "enum value",
+                "description": "Credit card payment method"
+            },
+            {
+                "name": "DEBIT_CARD",
+                "type": "enum value",
+                "description": "Debit card payment method"
+            },
+            {
+                "name": "PAYPAL",
+                "type": "enum value",
+                "description": "PayPal payment method"
+            },
+            {
+                "name": "BANK_TRANSFER",
+                "type": "enum value",
+                "description": "Direct bank transfer payment method"
+            }
+        ],
+        "methods": []
+    },
+    {
+        "name": "TransactionStatus",
+        "package": "com.gradlemedium200.payment.model",
+        "type": "enum",
+        "description": "Enumeration of transaction statuses representing the state of the payment transaction",
+        "dependencies": [],
+        "fields": [
+            {
+                "name": "INITIATED",
+                "type": "enum value",
+                "description": "Transaction has been initiated but not yet sent to payment gateway"
+            },
+            {
+                "name": "PROCESSING",
+                "type": "enum value",
+                "description": "Transaction is currently being processed by the payment gateway"
+            },
+            {
+                "name": "COMPLETED",
+                "type": "enum value",
+                "description": "Transaction has been successfully processed"
+            },
+            {
+                "name": "FAILED",
+                "type": "enum value",
+                "description": "Transaction processing has failed"
+            },
+            {
+                "name": "REFUNDED",
+                "type": "enum value",
+                "description": "Transaction has been refunded"
+            }
+        ],
+        "methods": []
+    },
+    {
+        "name": "Payment",
+        "package": "com.gradlemedium200.payment.model",
+        "type": "model",
+        "description": "Core domain entity representing a payment in the system",
+        "dependencies": [
+            "com.gradlemedium200.payment.model.PaymentStatus",
+            "com.gradlemedium200.payment.model.PaymentMethod"
+        ],
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the payment"
+            },
+            {
+                "name": "orderId",
+                "type": "Long",
+                "description": "Reference to the order this payment is associated with"
+            },
+            {
+                "name": "amount",
+                "type": "BigDecimal",
+                "description": "Payment amount"
+            },
+            {
+                "name": "currency",
+                "type": "String",
+                "description": "Payment currency code (e.g., USD, EUR)"
+            },
+            {
+                "name": "paymentMethod",
+                "type": "PaymentMethod",
+                "description": "Method used for this payment"
+            },
+            {
+                "name": "status",
+                "type": "PaymentStatus",
+                "description": "Current status of the payment"
+            },
+            {
+                "name": "createdAt",
+                "type": "LocalDateTime",
+                "description": "When the payment was created"
+            },
+            {
+                "name": "updatedAt",
+                "type": "LocalDateTime",
+                "description": "When the payment was last updated"
+            },
+            {
+                "name": "customerReference",
+                "type": "String",
+                "description": "Customer reference for the payment"
+            }
+        ],
+        "methods": [
+            {
+                "name": "updateStatus",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "PaymentStatus"
+                    }
+                ],
+                "description": "Updates the payment status and the updatedAt timestamp"
+            },
+            {
+                "name": "isCompleted",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if the payment has been completed successfully"
+            },
+            {
+                "name": "isFailed",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if the payment has failed"
+            }
+        ]
+    },
+    {
+        "name": "Transaction",
+        "package": "com.gradlemedium200.payment.model",
+        "type": "model",
+        "description": "Entity that represents a payment transaction record with gateway information",
+        "dependencies": [
+            "com.gradlemedium200.payment.model.TransactionStatus",
+            "com.gradlemedium200.payment.model.Payment"
+        ],
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the transaction"
+            },
+            {
+                "name": "payment",
+                "type": "Payment",
+                "description": "Reference to the associated payment"
+            },
+            {
+                "name": "gatewayName",
+                "type": "String",
+                "description": "Name of the payment gateway used"
+            },
+            {
+                "name": "gatewayTransactionId",
+                "type": "String",
+                "description": "Transaction ID from the payment gateway"
+            },
+            {
+                "name": "amount",
+                "type": "BigDecimal",
+                "description": "Transaction amount"
+            },
+            {
+                "name": "status",
+                "type": "TransactionStatus",
+                "description": "Current status of the transaction"
+            },
+            {
+                "name": "responseCode",
+                "type": "String",
+                "description": "Response code from the payment gateway"
+            },
+            {
+                "name": "responseMessage",
+                "type": "String",
+                "description": "Response message from the payment gateway"
+            },
+            {
+                "name": "createdAt",
+                "type": "LocalDateTime",
+                "description": "When the transaction was created"
+            },
+            {
+                "name": "completedAt",
+                "type": "LocalDateTime",
+                "description": "When the transaction was completed"
+            }
+        ],
+        "methods": [
+            {
+                "name": "updateStatus",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "TransactionStatus"
+                    },
+                    {
+                        "name": "responseCode",
+                        "type": "String"
+                    },
+                    {
+                        "name": "responseMessage",
+                        "type": "String"
+                    }
+                ],
+                "description": "Updates the transaction status with gateway response information"
+            },
+            {
+                "name": "markCompleted",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Marks the transaction as completed and sets the completedAt timestamp"
+            },
+            {
+                "name": "isSuccessful",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if the transaction was successful based on status and response codes"
+            }
+        ]
+    },
+    {
+        "name": "PaymentRequest",
+        "package": "com.gradlemedium200.payment.dto",
+        "type": "dto",
+        "description": "Data Transfer Object for payment request information",
+        "dependencies": [
+            "com.gradlemedium200.payment.model.PaymentMethod"
+        ],
+        "fields": [
+            {
+                "name": "orderId",
+                "type": "Long",
+                "description": "ID of the order for which payment is being made"
+            },
+            {
+                "name": "amount",
+                "type": "BigDecimal",
+                "description": "Payment amount"
+            },
+            {
+                "name": "currency",
+                "type": "String",
+                "description": "Payment currency code"
+            },
+            {
+                "name": "paymentMethod",
+                "type": "PaymentMethod",
+                "description": "Selected payment method"
+            },
+            {
+                "name": "paymentDetails",
+                "type": "Map<String, String>",
+                "description": "Payment method specific details (card info, account info, etc.)"
+            },
+            {
+                "name": "customerReference",
+                "type": "String",
+                "description": "Customer reference for the payment"
+            }
+        ],
+        "methods": [
+            {
+                "name": "toPayment",
+                "returnType": "Payment",
+                "parameters": [],
+                "description": "Converts the request to a Payment entity"
+            }
+        ]
+    },
+    {
+        "name": "PaymentResponse",
+        "package": "com.gradlemedium200.payment.dto",
+        "type": "dto",
+        "description": "Data Transfer Object for payment response information",
+        "dependencies": [
+            "com.gradlemedium200.payment.model.PaymentStatus"
+        ],
+        "fields": [
+            {
+                "name": "paymentId",
+                "type": "Long",
+                "description": "ID of the created/processed payment"
+            },
+            {
+                "name": "status",
+                "type": "PaymentStatus",
+                "description": "Status of the payment"
+            },
+            {
+                "name": "transactionId",
+                "type": "String",
+                "description": "ID of the transaction (from payment gateway)"
+            },
+            {
+                "name": "message",
+                "type": "String",
+                "description": "Response message for the client"
+            },
+            {
+                "name": "timestamp",
+                "type": "LocalDateTime",
+                "description": "Timestamp of the response"
+            }
+        ],
+        "methods": [
+            {
+                "name": "fromPayment",
+                "returnType": "PaymentResponse",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    },
+                    {
+                        "name": "transaction",
+                        "type": "Transaction"
+                    }
+                ],
+                "description": "Static factory method to create response from payment and transaction"
+            },
+            {
+                "name": "createErrorResponse",
+                "returnType": "PaymentResponse",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates an error response with the given message"
+            }
+        ]
+    },
+    {
+        "name": "PaymentGateway",
+        "package": "com.gradlemedium200.payment.api",
+        "type": "interface",
+        "description": "Interface for payment gateway integrations that process payments",
+        "dependencies": [
+            "com.gradlemedium200.payment.model.Payment",
+            "com.gradlemedium200.payment.model.Transaction"
+        ],
+        "fields": [],
+        "methods": [
+            {
+                "name": "processPayment",
+                "returnType": "Transaction",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    },
+                    {
+                        "name": "paymentDetails",
+                        "type": "Map<String, String>"
+                    }
+                ],
+                "description": "Processes a payment through the gateway and returns a transaction record"
+            },
+            {
+                "name": "verifyPayment",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "transactionId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Verifies a payment transaction with the gateway"
+            },
+            {
+                "name": "refundPayment",
+                "returnType": "Transaction",
+                "parameters": [
+                    {
+                        "name": "originalTransaction",
+                        "type": "Transaction"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Processes a refund for a previous transaction"
+            },
+            {
+                "name": "getGatewayName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the name of the payment gateway"
+            },
+            {
+                "name": "supportsPaymentMethod",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "paymentMethod",
+                        "type": "PaymentMethod"
+                    }
+                ],
+                "description": "Checks if this gateway supports the given payment method"
+            }
+        ]
+    },
+    {
+        "name": "TransactionManager",
+        "package": "com.gradlemedium200.payment.api",
+        "type": "interface",
+        "description": "Interface for managing payment transactions",
+        "dependencies": [
+            "com.gradlemedium200.payment.model.Transaction",
+            "com.gradlemedium200.payment.model.Payment"
+        ],
+        "fields": [],
+        "methods": [
+            {
+                "name": "createTransaction",
+                "returnType": "Transaction",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    },
+                    {
+                        "name": "gatewayName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates a new transaction record for a payment"
+            },
+            {
+                "name": "updateTransaction",
+                "returnType": "Transaction",
+                "parameters": [
+                    {
+                        "name": "transaction",
+                        "type": "Transaction"
+                    }
+                ],
+                "description": "Updates an existing transaction record"
+            },
+            {
+                "name": "findTransactionById",
+                "returnType": "Transaction",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds a transaction by its ID"
+            },
+            {
+                "name": "findTransactionsByPayment",
+                "returnType": "List<Transaction>",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    }
+                ],
+                "description": "Finds all transactions for a specific payment"
+            },
+            {
+                "name": "findTransactionByGatewayId",
+                "returnType": "Transaction",
+                "parameters": [
+                    {
+                        "name": "gatewayTransactionId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds a transaction by its gateway transaction ID"
+            }
+        ]
+    },
+    {
+        "name": "PaymentProcessor",
+        "package": "com.gradlemedium200.payment.api",
+        "type": "interface",
+        "description": "Interface for processing payments through appropriate gateways",
+        "dependencies": [
+            "com.gradlemedium200.payment.model.Payment",
+            "com.gradlemedium200.payment.model.Transaction",
+            "java.util.Map"
+        ],
+        "fields": [],
+        "methods": [
+            {
+                "name": "processPayment",
+                "returnType": "Transaction",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    },
+                    {
+                        "name": "paymentDetails",
+                        "type": "Map<String, String>"
+                    }
+                ],
+                "description": "Processes a payment using the appropriate gateway based on payment method"
+            },
+            {
+                "name": "verifyPayment",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "transaction",
+                        "type": "Transaction"
+                    }
+                ],
+                "description": "Verifies a payment with the appropriate gateway"
+            },
+            {
+                "name": "refundPayment",
+                "returnType": "Transaction",
+                "parameters": [
+                    {
+                        "name": "transaction",
+                        "type": "Transaction"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Refunds a payment through the appropriate gateway"
+            }
+        ]
+    }
+]

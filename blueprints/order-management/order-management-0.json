@@ -1,0 +1,728 @@
+[
+  {
+    "name": "Order",
+    "package": "com.gradlemedium200.ordermanagement.model",
+    "type": "model",
+    "description": "Entity representing a customer order with order details, status, and relation to other entities",
+    "dependencies": [],
+    "implements": [],
+    "extends": "com.gradlemedium200.core.model.BaseEntity",
+    "fields": [
+      {
+        "name": "orderId",
+        "type": "String",
+        "description": "Unique identifier for the order"
+      },
+      {
+        "name": "user",
+        "type": "com.gradlemedium200.usermanagement.model.User",
+        "description": "User who placed the order"
+      },
+      {
+        "name": "orderDate",
+        "type": "java.time.LocalDateTime",
+        "description": "Date and time when the order was placed"
+      },
+      {
+        "name": "orderStatus",
+        "type": "OrderStatus",
+        "description": "Current status of the order"
+      },
+      {
+        "name": "orderItems",
+        "type": "List<OrderItem>",
+        "description": "List of items included in the order"
+      },
+      {
+        "name": "shippingInfo",
+        "type": "ShippingInfo",
+        "description": "Shipping information for the order"
+      },
+      {
+        "name": "subtotal",
+        "type": "BigDecimal",
+        "description": "Subtotal of all items before tax and shipping"
+      },
+      {
+        "name": "tax",
+        "type": "BigDecimal",
+        "description": "Tax amount applied to the order"
+      },
+      {
+        "name": "shippingCost",
+        "type": "BigDecimal",
+        "description": "Cost of shipping for the order"
+      },
+      {
+        "name": "discount",
+        "type": "BigDecimal",
+        "description": "Discount amount applied to the order"
+      },
+      {
+        "name": "totalAmount",
+        "type": "BigDecimal",
+        "description": "Total amount of the order including all costs and discounts"
+      }
+    ],
+    "methods": [
+      {
+        "name": "calculateTotal",
+        "returnType": "BigDecimal",
+        "parameters": [],
+        "description": "Calculates the total amount of the order considering subtotal, tax, shipping cost and discounts"
+      },
+      {
+        "name": "addOrderItem",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "orderItem",
+            "type": "OrderItem"
+          }
+        ],
+        "description": "Adds an item to the order"
+      },
+      {
+        "name": "updateStatus",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "status",
+            "type": "OrderStatus"
+          }
+        ],
+        "description": "Updates the status of the order"
+      },
+      {
+        "name": "applyDiscount",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "discountAmount",
+            "type": "BigDecimal"
+          }
+        ],
+        "description": "Applies a discount to the order"
+      }
+    ]
+  },
+  {
+    "name": "OrderItem",
+    "package": "com.gradlemedium200.ordermanagement.model",
+    "type": "model",
+    "description": "Entity representing an individual item in an order with quantity and pricing details",
+    "dependencies": ["com.gradlemedium200.ordermanagement.model.Order", "com.gradlemedium200.productcatalog.model.Product"],
+    "implements": [],
+    "extends": "com.gradlemedium200.core.model.BaseEntity",
+    "fields": [
+      {
+        "name": "order",
+        "type": "Order",
+        "description": "The order this item belongs to"
+      },
+      {
+        "name": "product",
+        "type": "com.gradlemedium200.productcatalog.model.Product",
+        "description": "The product associated with this order item"
+      },
+      {
+        "name": "quantity",
+        "type": "int",
+        "description": "Quantity of the product ordered"
+      },
+      {
+        "name": "pricePerUnit",
+        "type": "BigDecimal",
+        "description": "Price per unit of the product at the time of order"
+      },
+      {
+        "name": "totalPrice",
+        "type": "BigDecimal",
+        "description": "Total price for this item (quantity * pricePerUnit)"
+      }
+    ],
+    "methods": [
+      {
+        "name": "calculateTotalPrice",
+        "returnType": "BigDecimal",
+        "parameters": [],
+        "description": "Calculates the total price for this order item"
+      },
+      {
+        "name": "updateQuantity",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "quantity",
+            "type": "int"
+          }
+        ],
+        "description": "Updates the quantity of this item and recalculates the total price"
+      }
+    ]
+  },
+  {
+    "name": "ShoppingCart",
+    "package": "com.gradlemedium200.ordermanagement.model",
+    "type": "model",
+    "description": "Entity representing a customer's shopping cart containing items to be purchased",
+    "dependencies": ["com.gradlemedium200.usermanagement.model.User"],
+    "implements": [],
+    "extends": "com.gradlemedium200.core.model.BaseEntity",
+    "fields": [
+      {
+        "name": "user",
+        "type": "com.gradlemedium200.usermanagement.model.User",
+        "description": "User who owns this shopping cart"
+      },
+      {
+        "name": "cartItems",
+        "type": "List<CartItem>",
+        "description": "Items in the shopping cart"
+      },
+      {
+        "name": "lastUpdated",
+        "type": "java.time.LocalDateTime",
+        "description": "Timestamp of the last update to the cart"
+      },
+      {
+        "name": "totalItems",
+        "type": "int",
+        "description": "Total number of items in the cart"
+      },
+      {
+        "name": "totalAmount",
+        "type": "BigDecimal",
+        "description": "Total amount of all items in the cart"
+      }
+    ],
+    "methods": [
+      {
+        "name": "addItem",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "product",
+            "type": "com.gradlemedium200.productcatalog.model.Product"
+          },
+          {
+            "name": "quantity",
+            "type": "int"
+          }
+        ],
+        "description": "Adds a product to the cart with the specified quantity"
+      },
+      {
+        "name": "removeItem",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "cartItem",
+            "type": "CartItem"
+          }
+        ],
+        "description": "Removes an item from the cart"
+      },
+      {
+        "name": "updateItemQuantity",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "cartItem",
+            "type": "CartItem"
+          },
+          {
+            "name": "quantity",
+            "type": "int"
+          }
+        ],
+        "description": "Updates the quantity of an item in the cart"
+      },
+      {
+        "name": "clearCart",
+        "returnType": "void",
+        "parameters": [],
+        "description": "Removes all items from the cart"
+      },
+      {
+        "name": "calculateTotals",
+        "returnType": "void",
+        "parameters": [],
+        "description": "Recalculates the total items and amount in the cart"
+      }
+    ]
+  },
+  {
+    "name": "CartItem",
+    "package": "com.gradlemedium200.ordermanagement.model",
+    "type": "model",
+    "description": "Entity representing an individual item in a shopping cart with quantity",
+    "dependencies": ["com.gradlemedium200.ordermanagement.model.ShoppingCart", "com.gradlemedium200.productcatalog.model.Product"],
+    "implements": [],
+    "extends": "com.gradlemedium200.core.model.BaseEntity",
+    "fields": [
+      {
+        "name": "shoppingCart",
+        "type": "ShoppingCart",
+        "description": "The shopping cart this item belongs to"
+      },
+      {
+        "name": "product",
+        "type": "com.gradlemedium200.productcatalog.model.Product",
+        "description": "The product in the cart"
+      },
+      {
+        "name": "quantity",
+        "type": "int",
+        "description": "Quantity of the product in the cart"
+      },
+      {
+        "name": "addedDate",
+        "type": "java.time.LocalDateTime",
+        "description": "Date and time when the item was added to the cart"
+      },
+      {
+        "name": "totalPrice",
+        "type": "BigDecimal",
+        "description": "Total price for this cart item (quantity * product price)"
+      }
+    ],
+    "methods": [
+      {
+        "name": "incrementQuantity",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "amount",
+            "type": "int"
+          }
+        ],
+        "description": "Increases the quantity of this item by the specified amount"
+      },
+      {
+        "name": "decrementQuantity",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "amount",
+            "type": "int"
+          }
+        ],
+        "description": "Decreases the quantity of this item by the specified amount"
+      },
+      {
+        "name": "calculateTotalPrice",
+        "returnType": "BigDecimal",
+        "parameters": [],
+        "description": "Calculates the total price for this cart item"
+      }
+    ]
+  },
+  {
+    "name": "ShippingInfo",
+    "package": "com.gradlemedium200.ordermanagement.model",
+    "type": "model",
+    "description": "Entity containing shipping details for an order including address and shipping method",
+    "dependencies": ["com.gradlemedium200.ordermanagement.model.Order"],
+    "implements": [],
+    "extends": "com.gradlemedium200.core.model.BaseEntity",
+    "fields": [
+      {
+        "name": "order",
+        "type": "Order",
+        "description": "The order associated with this shipping information"
+      },
+      {
+        "name": "recipientName",
+        "type": "String",
+        "description": "Name of the recipient"
+      },
+      {
+        "name": "addressLine1",
+        "type": "String",
+        "description": "First line of the shipping address"
+      },
+      {
+        "name": "addressLine2",
+        "type": "String",
+        "description": "Second line of the shipping address (optional)"
+      },
+      {
+        "name": "city",
+        "type": "String",
+        "description": "City for the shipping address"
+      },
+      {
+        "name": "state",
+        "type": "String",
+        "description": "State or province for the shipping address"
+      },
+      {
+        "name": "postalCode",
+        "type": "String",
+        "description": "Postal code for the shipping address"
+      },
+      {
+        "name": "country",
+        "type": "String",
+        "description": "Country for the shipping address"
+      },
+      {
+        "name": "phoneNumber",
+        "type": "String",
+        "description": "Contact phone number for shipping"
+      },
+      {
+        "name": "shippingMethod",
+        "type": "ShippingMethod",
+        "description": "Method of shipping selected for the order"
+      },
+      {
+        "name": "trackingNumber",
+        "type": "String",
+        "description": "Tracking number for the shipment"
+      },
+      {
+        "name": "estimatedDeliveryDate",
+        "type": "java.time.LocalDate",
+        "description": "Estimated date of delivery"
+      }
+    ],
+    "methods": [
+      {
+        "name": "updateTrackingInfo",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "trackingNumber",
+            "type": "String"
+          },
+          {
+            "name": "estimatedDeliveryDate",
+            "type": "java.time.LocalDate"
+          }
+        ],
+        "description": "Updates the tracking information with a new tracking number and estimated delivery date"
+      },
+      {
+        "name": "getFormattedAddress",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Returns the complete formatted address as a string"
+      }
+    ]
+  },
+  {
+    "name": "Discount",
+    "package": "com.gradlemedium200.ordermanagement.model",
+    "type": "model",
+    "description": "Entity representing discounts that can be applied to orders",
+    "dependencies": [],
+    "implements": [],
+    "extends": "com.gradlemedium200.core.model.BaseEntity",
+    "fields": [
+      {
+        "name": "code",
+        "type": "String",
+        "description": "Unique discount code"
+      },
+      {
+        "name": "description",
+        "type": "String",
+        "description": "Description of the discount"
+      },
+      {
+        "name": "discountType",
+        "type": "DiscountType",
+        "description": "Type of discount (percentage or fixed amount)"
+      },
+      {
+        "name": "value",
+        "type": "BigDecimal",
+        "description": "Value of the discount (percentage or fixed amount depending on type)"
+      },
+      {
+        "name": "minimumOrderAmount",
+        "type": "BigDecimal",
+        "description": "Minimum order amount required for the discount to be applicable"
+      },
+      {
+        "name": "startDate",
+        "type": "java.time.LocalDate",
+        "description": "Start date of the discount validity period"
+      },
+      {
+        "name": "endDate",
+        "type": "java.time.LocalDate",
+        "description": "End date of the discount validity period"
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "description": "Whether the discount is currently active"
+      }
+    ],
+    "methods": [
+      {
+        "name": "isValid",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "currentDate",
+            "type": "java.time.LocalDate"
+          }
+        ],
+        "description": "Checks if the discount is valid on the given date"
+      },
+      {
+        "name": "calculateDiscountAmount",
+        "returnType": "BigDecimal",
+        "parameters": [
+          {
+            "name": "orderAmount",
+            "type": "BigDecimal"
+          }
+        ],
+        "description": "Calculates the discount amount based on the order amount and discount type"
+      },
+      {
+        "name": "isApplicable",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "orderAmount",
+            "type": "BigDecimal"
+          }
+        ],
+        "description": "Checks if the discount is applicable to the given order amount"
+      }
+    ]
+  },
+  {
+    "name": "OrderStatus",
+    "package": "com.gradlemedium200.ordermanagement.model.enums",
+    "type": "enum",
+    "description": "Enumeration of possible order statuses in the order lifecycle",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "CREATED",
+        "type": "OrderStatus",
+        "description": "Order has been created but not yet processed"
+      },
+      {
+        "name": "PAYMENT_PENDING",
+        "type": "OrderStatus",
+        "description": "Order is awaiting payment"
+      },
+      {
+        "name": "PAYMENT_CONFIRMED",
+        "type": "OrderStatus",
+        "description": "Payment for the order has been confirmed"
+      },
+      {
+        "name": "PROCESSING",
+        "type": "OrderStatus",
+        "description": "Order is being processed"
+      },
+      {
+        "name": "PACKED",
+        "type": "OrderStatus",
+        "description": "Order has been packed and is ready for shipping"
+      },
+      {
+        "name": "SHIPPED",
+        "type": "OrderStatus",
+        "description": "Order has been shipped"
+      },
+      {
+        "name": "DELIVERED",
+        "type": "OrderStatus",
+        "description": "Order has been delivered to the customer"
+      },
+      {
+        "name": "CANCELLED",
+        "type": "OrderStatus",
+        "description": "Order has been cancelled"
+      },
+      {
+        "name": "RETURNED",
+        "type": "OrderStatus",
+        "description": "Order has been returned by the customer"
+      },
+      {
+        "name": "REFUNDED",
+        "type": "OrderStatus",
+        "description": "Order has been refunded"
+      }
+    ],
+    "methods": [
+      {
+        "name": "isTerminalState",
+        "returnType": "boolean",
+        "parameters": [],
+        "description": "Checks if this status represents a terminal state in the order lifecycle"
+      }
+    ]
+  },
+  {
+    "name": "ShippingMethod",
+    "package": "com.gradlemedium200.ordermanagement.model.enums",
+    "type": "enum",
+    "description": "Enumeration of available shipping methods",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "STANDARD",
+        "type": "ShippingMethod",
+        "description": "Standard shipping (5-7 business days)"
+      },
+      {
+        "name": "EXPRESS",
+        "type": "ShippingMethod",
+        "description": "Express shipping (2-3 business days)"
+      },
+      {
+        "name": "NEXT_DAY",
+        "type": "ShippingMethod",
+        "description": "Next day delivery"
+      },
+      {
+        "name": "SAME_DAY",
+        "type": "ShippingMethod",
+        "description": "Same day delivery (limited areas)"
+      },
+      {
+        "name": "PICKUP",
+        "type": "ShippingMethod",
+        "description": "Customer pickup from store or warehouse"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getEstimatedDays",
+        "returnType": "int",
+        "parameters": [],
+        "description": "Returns the estimated number of days for delivery with this shipping method"
+      },
+      {
+        "name": "getDescription",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Returns a descriptive text for this shipping method"
+      }
+    ]
+  },
+  {
+    "name": "DiscountType",
+    "package": "com.gradlemedium200.ordermanagement.model.enums",
+    "type": "enum",
+    "description": "Enumeration of possible discount types like percentage or fixed amount",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "PERCENTAGE",
+        "type": "DiscountType",
+        "description": "Percentage-based discount"
+      },
+      {
+        "name": "FIXED_AMOUNT",
+        "type": "DiscountType",
+        "description": "Fixed amount discount"
+      },
+      {
+        "name": "FREE_SHIPPING",
+        "type": "DiscountType",
+        "description": "Free shipping discount"
+      }
+    ],
+    "methods": [
+      {
+        "name": "calculateDiscount",
+        "returnType": "BigDecimal",
+        "parameters": [
+          {
+            "name": "orderAmount",
+            "type": "BigDecimal"
+          },
+          {
+            "name": "discountValue",
+            "type": "BigDecimal"
+          }
+        ],
+        "description": "Calculates the discount amount based on the discount type, order amount, and discount value"
+      }
+    ]
+  },
+  {
+    "name": "OrderManagementException",
+    "package": "com.gradlemedium200.ordermanagement.exception",
+    "type": "exception",
+    "description": "Custom exception class for order management related errors",
+    "dependencies": [],
+    "implements": [],
+    "extends": "java.lang.RuntimeException",
+    "fields": [
+      {
+        "name": "errorCode",
+        "type": "String",
+        "description": "Error code specific to the order management module"
+      }
+    ],
+    "methods": [
+      {
+        "name": "OrderManagementException",
+        "returnType": "",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "String"
+          }
+        ],
+        "description": "Constructor with message parameter"
+      },
+      {
+        "name": "OrderManagementException",
+        "returnType": "",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "String"
+          },
+          {
+            "name": "cause",
+            "type": "Throwable"
+          }
+        ],
+        "description": "Constructor with message and cause parameters"
+      },
+      {
+        "name": "OrderManagementException",
+        "returnType": "",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "String"
+          },
+          {
+            "name": "errorCode",
+            "type": "String"
+          }
+        ],
+        "description": "Constructor with message and error code parameters"
+      },
+      {
+        "name": "getErrorCode",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Returns the error code associated with this exception"
+      }
+    ]
+  }
+]

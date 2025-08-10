@@ -1,0 +1,588 @@
+[
+  {
+    "name": "OrderController",
+    "package": "com.gradlemedium200.ordermanagement.controller",
+    "type": "controller",
+    "description": "REST controller that handles order-related API endpoints",
+    "dependencies": [
+      "com.gradlemedium200.ordermanagement.service.OrderService",
+      "com.gradlemedium200.ordermanagement.dto.OrderDTO",
+      "com.gradlemedium200.ordermanagement.mapper.OrderMapper"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "orderService",
+        "type": "OrderService",
+        "description": "Service for order operations"
+      },
+      {
+        "name": "orderMapper",
+        "type": "OrderMapper",
+        "description": "Mapper for converting between Order entities and DTOs"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getOrderById",
+        "returnType": "ResponseEntity<OrderDTO>",
+        "parameters": [
+          {
+            "name": "orderId",
+            "type": "String"
+          }
+        ],
+        "description": "REST endpoint to get order by ID"
+      },
+      {
+        "name": "getOrdersByUser",
+        "returnType": "ResponseEntity<List<OrderDTO>>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          }
+        ],
+        "description": "REST endpoint to get orders for a user"
+      },
+      {
+        "name": "updateOrderStatus",
+        "returnType": "ResponseEntity<OrderDTO>",
+        "parameters": [
+          {
+            "name": "orderId",
+            "type": "String"
+          },
+          {
+            "name": "status",
+            "type": "OrderStatus"
+          }
+        ],
+        "description": "REST endpoint to update order status"
+      },
+      {
+        "name": "cancelOrder",
+        "returnType": "ResponseEntity<OrderDTO>",
+        "parameters": [
+          {
+            "name": "orderId",
+            "type": "String"
+          }
+        ],
+        "description": "REST endpoint to cancel an order"
+      }
+    ]
+  },
+  {
+    "name": "ShoppingCartController",
+    "package": "com.gradlemedium200.ordermanagement.controller",
+    "type": "controller",
+    "description": "REST controller that handles shopping cart API endpoints",
+    "dependencies": [
+      "com.gradlemedium200.ordermanagement.service.ShoppingCartService",
+      "com.gradlemedium200.ordermanagement.dto.ShoppingCartDTO",
+      "com.gradlemedium200.ordermanagement.dto.CartItemDTO",
+      "com.gradlemedium200.ordermanagement.mapper.ShoppingCartMapper",
+      "com.gradlemedium200.ordermanagement.mapper.CartItemMapper"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "shoppingCartService",
+        "type": "ShoppingCartService",
+        "description": "Service for shopping cart operations"
+      },
+      {
+        "name": "shoppingCartMapper",
+        "type": "ShoppingCartMapper",
+        "description": "Mapper for converting between ShoppingCart entities and DTOs"
+      },
+      {
+        "name": "cartItemMapper",
+        "type": "CartItemMapper",
+        "description": "Mapper for converting between CartItem entities and DTOs"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getCart",
+        "returnType": "ResponseEntity<ShoppingCartDTO>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          }
+        ],
+        "description": "REST endpoint to get user's shopping cart"
+      },
+      {
+        "name": "addItemToCart",
+        "returnType": "ResponseEntity<CartItemDTO>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          },
+          {
+            "name": "productId",
+            "type": "Long"
+          },
+          {
+            "name": "quantity",
+            "type": "int"
+          }
+        ],
+        "description": "REST endpoint to add item to cart"
+      },
+      {
+        "name": "updateItemQuantity",
+        "returnType": "ResponseEntity<CartItemDTO>",
+        "parameters": [
+          {
+            "name": "cartItemId",
+            "type": "Long"
+          },
+          {
+            "name": "quantity",
+            "type": "int"
+          }
+        ],
+        "description": "REST endpoint to update cart item quantity"
+      },
+      {
+        "name": "removeItemFromCart",
+        "returnType": "ResponseEntity<Void>",
+        "parameters": [
+          {
+            "name": "cartItemId",
+            "type": "Long"
+          }
+        ],
+        "description": "REST endpoint to remove item from cart"
+      },
+      {
+        "name": "clearCart",
+        "returnType": "ResponseEntity<Void>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          }
+        ],
+        "description": "REST endpoint to clear user's cart"
+      }
+    ]
+  },
+  {
+    "name": "CheckoutController",
+    "package": "com.gradlemedium200.ordermanagement.controller",
+    "type": "controller",
+    "description": "REST controller that handles checkout process API endpoints",
+    "dependencies": [
+      "com.gradlemedium200.ordermanagement.service.CheckoutService",
+      "com.gradlemedium200.ordermanagement.dto.CheckoutRequestDTO",
+      "com.gradlemedium200.ordermanagement.dto.OrderDTO",
+      "com.gradlemedium200.ordermanagement.mapper.OrderMapper"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "checkoutService",
+        "type": "CheckoutService",
+        "description": "Service for checkout operations"
+      },
+      {
+        "name": "orderMapper",
+        "type": "OrderMapper",
+        "description": "Mapper for converting between Order entities and DTOs"
+      }
+    ],
+    "methods": [
+      {
+        "name": "checkout",
+        "returnType": "ResponseEntity<OrderDTO>",
+        "parameters": [
+          {
+            "name": "checkoutRequest",
+            "type": "CheckoutRequestDTO"
+          }
+        ],
+        "description": "REST endpoint to process checkout"
+      },
+      {
+        "name": "calculateTotals",
+        "returnType": "ResponseEntity<Map<String, BigDecimal>>",
+        "parameters": [
+          {
+            "name": "cartId",
+            "type": "Long"
+          },
+          {
+            "name": "discountCode",
+            "type": "String"
+          },
+          {
+            "name": "shippingMethod",
+            "type": "ShippingMethod"
+          }
+        ],
+        "description": "REST endpoint to calculate order totals before checkout"
+      }
+    ]
+  },
+  {
+    "name": "OrderHistoryController",
+    "package": "com.gradlemedium200.ordermanagement.controller",
+    "type": "controller",
+    "description": "REST controller that handles order history API endpoints",
+    "dependencies": [
+      "com.gradlemedium200.ordermanagement.service.OrderHistoryService",
+      "com.gradlemedium200.ordermanagement.dto.OrderDTO",
+      "com.gradlemedium200.ordermanagement.mapper.OrderMapper"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "orderHistoryService",
+        "type": "OrderHistoryService",
+        "description": "Service for order history operations"
+      },
+      {
+        "name": "orderMapper",
+        "type": "OrderMapper",
+        "description": "Mapper for converting between Order entities and DTOs"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getOrderHistory",
+        "returnType": "ResponseEntity<List<OrderDTO>>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          }
+        ],
+        "description": "REST endpoint to get order history for a user"
+      },
+      {
+        "name": "getOrderHistoryByDateRange",
+        "returnType": "ResponseEntity<List<OrderDTO>>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          },
+          {
+            "name": "startDate",
+            "type": "String"
+          },
+          {
+            "name": "endDate",
+            "type": "String"
+          }
+        ],
+        "description": "REST endpoint to get order history for a user within a date range"
+      },
+      {
+        "name": "getOrderHistoryByStatus",
+        "returnType": "ResponseEntity<List<OrderDTO>>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          },
+          {
+            "name": "status",
+            "type": "String"
+          }
+        ],
+        "description": "REST endpoint to get order history for a user filtered by status"
+      }
+    ]
+  },
+  {
+    "name": "OrderMapper",
+    "package": "com.gradlemedium200.ordermanagement.mapper",
+    "type": "mapper",
+    "description": "Mapper class for converting between Order entities and DTOs",
+    "dependencies": [
+      "com.gradlemedium200.ordermanagement.model.Order",
+      "com.gradlemedium200.ordermanagement.dto.OrderDTO",
+      "com.gradlemedium200.ordermanagement.mapper.OrderItemMapper",
+      "com.gradlemedium200.ordermanagement.mapper.ShippingInfoMapper"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "orderItemMapper",
+        "type": "OrderItemMapper",
+        "description": "Mapper for order items"
+      },
+      {
+        "name": "shippingInfoMapper",
+        "type": "ShippingInfoMapper",
+        "description": "Mapper for shipping information"
+      }
+    ],
+    "methods": [
+      {
+        "name": "toDTO",
+        "returnType": "OrderDTO",
+        "parameters": [
+          {
+            "name": "order",
+            "type": "Order"
+          }
+        ],
+        "description": "Converts an Order entity to an OrderDTO"
+      },
+      {
+        "name": "toEntity",
+        "returnType": "Order",
+        "parameters": [
+          {
+            "name": "orderDTO",
+            "type": "OrderDTO"
+          }
+        ],
+        "description": "Converts an OrderDTO to an Order entity"
+      },
+      {
+        "name": "toDTOList",
+        "returnType": "List<OrderDTO>",
+        "parameters": [
+          {
+            "name": "orders",
+            "type": "List<Order>"
+          }
+        ],
+        "description": "Converts a list of Order entities to a list of OrderDTOs"
+      }
+    ]
+  },
+  {
+    "name": "OrderItemMapper",
+    "package": "com.gradlemedium200.ordermanagement.mapper",
+    "type": "mapper",
+    "description": "Mapper class for converting between OrderItem entities and DTOs",
+    "dependencies": [
+      "com.gradlemedium200.ordermanagement.model.OrderItem",
+      "com.gradlemedium200.ordermanagement.dto.OrderItemDTO"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "toDTO",
+        "returnType": "OrderItemDTO",
+        "parameters": [
+          {
+            "name": "orderItem",
+            "type": "OrderItem"
+          }
+        ],
+        "description": "Converts an OrderItem entity to an OrderItemDTO"
+      },
+      {
+        "name": "toEntity",
+        "returnType": "OrderItem",
+        "parameters": [
+          {
+            "name": "orderItemDTO",
+            "type": "OrderItemDTO"
+          }
+        ],
+        "description": "Converts an OrderItemDTO to an OrderItem entity"
+      },
+      {
+        "name": "toDTOList",
+        "returnType": "List<OrderItemDTO>",
+        "parameters": [
+          {
+            "name": "orderItems",
+            "type": "List<OrderItem>"
+          }
+        ],
+        "description": "Converts a list of OrderItem entities to a list of OrderItemDTOs"
+      }
+    ]
+  },
+  {
+    "name": "ShoppingCartMapper",
+    "package": "com.gradlemedium200.ordermanagement.mapper",
+    "type": "mapper",
+    "description": "Mapper class for converting between ShoppingCart entities and DTOs",
+    "dependencies": [
+      "com.gradlemedium200.ordermanagement.model.ShoppingCart",
+      "com.gradlemedium200.ordermanagement.dto.ShoppingCartDTO",
+      "com.gradlemedium200.ordermanagement.mapper.CartItemMapper"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "cartItemMapper",
+        "type": "CartItemMapper",
+        "description": "Mapper for cart items"
+      }
+    ],
+    "methods": [
+      {
+        "name": "toDTO",
+        "returnType": "ShoppingCartDTO",
+        "parameters": [
+          {
+            "name": "shoppingCart",
+            "type": "ShoppingCart"
+          }
+        ],
+        "description": "Converts a ShoppingCart entity to a ShoppingCartDTO"
+      },
+      {
+        "name": "toEntity",
+        "returnType": "ShoppingCart",
+        "parameters": [
+          {
+            "name": "shoppingCartDTO",
+            "type": "ShoppingCartDTO"
+          }
+        ],
+        "description": "Converts a ShoppingCartDTO to a ShoppingCart entity"
+      }
+    ]
+  },
+  {
+    "name": "CartItemMapper",
+    "package": "com.gradlemedium200.ordermanagement.mapper",
+    "type": "mapper",
+    "description": "Mapper class for converting between CartItem entities and DTOs",
+    "dependencies": [
+      "com.gradlemedium200.ordermanagement.model.CartItem",
+      "com.gradlemedium200.ordermanagement.dto.CartItemDTO"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "toDTO",
+        "returnType": "CartItemDTO",
+        "parameters": [
+          {
+            "name": "cartItem",
+            "type": "CartItem"
+          }
+        ],
+        "description": "Converts a CartItem entity to a CartItemDTO"
+      },
+      {
+        "name": "toEntity",
+        "returnType": "CartItem",
+        "parameters": [
+          {
+            "name": "cartItemDTO",
+            "type": "CartItemDTO"
+          }
+        ],
+        "description": "Converts a CartItemDTO to a CartItem entity"
+      },
+      {
+        "name": "toDTOList",
+        "returnType": "List<CartItemDTO>",
+        "parameters": [
+          {
+            "name": "cartItems",
+            "type": "List<CartItem>"
+          }
+        ],
+        "description": "Converts a list of CartItem entities to a list of CartItemDTOs"
+      }
+    ]
+  },
+  {
+    "name": "ShippingInfoMapper",
+    "package": "com.gradlemedium200.ordermanagement.mapper",
+    "type": "mapper",
+    "description": "Mapper class for converting between ShippingInfo entities and DTOs",
+    "dependencies": [
+      "com.gradlemedium200.ordermanagement.model.ShippingInfo",
+      "com.gradlemedium200.ordermanagement.dto.ShippingInfoDTO"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "toDTO",
+        "returnType": "ShippingInfoDTO",
+        "parameters": [
+          {
+            "name": "shippingInfo",
+            "type": "ShippingInfo"
+          }
+        ],
+        "description": "Converts a ShippingInfo entity to a ShippingInfoDTO"
+      },
+      {
+        "name": "toEntity",
+        "returnType": "ShippingInfo",
+        "parameters": [
+          {
+            "name": "shippingInfoDTO",
+            "type": "ShippingInfoDTO"
+          }
+        ],
+        "description": "Converts a ShippingInfoDTO to a ShippingInfo entity"
+      }
+    ]
+  },
+  {
+    "name": "OrderManagementConfig",
+    "package": "com.gradlemedium200.ordermanagement.config",
+    "type": "config",
+    "description": "Configuration class for Order Management module",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "orderMapper",
+        "returnType": "OrderMapper",
+        "parameters": [],
+        "description": "Creates and configures OrderMapper bean"
+      },
+      {
+        "name": "orderItemMapper",
+        "returnType": "OrderItemMapper",
+        "parameters": [],
+        "description": "Creates and configures OrderItemMapper bean"
+      },
+      {
+        "name": "shoppingCartMapper",
+        "returnType": "ShoppingCartMapper",
+        "parameters": [],
+        "description": "Creates and configures ShoppingCartMapper bean"
+      },
+      {
+        "name": "cartItemMapper",
+        "returnType": "CartItemMapper",
+        "parameters": [],
+        "description": "Creates and configures CartItemMapper bean"
+      },
+      {
+        "name": "shippingInfoMapper",
+        "returnType": "ShippingInfoMapper",
+        "parameters": [],
+        "description": "Creates and configures ShippingInfoMapper bean"
+      }
+    ]
+  }
+]

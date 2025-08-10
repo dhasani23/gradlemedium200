@@ -1,0 +1,127 @@
+/*
+ * Core Module Build Configuration
+ * 
+ * This module contains the core domain models, DTOs, utilities, and base components
+ * used across all other modules in the application.
+ */
+
+plugins {
+    id 'java'
+    id 'java-library'
+    id 'org.springframework.boot' version '2.5.6'
+    id 'io.spring.dependency-management' version '1.0.11.RELEASE'
+    id 'com.github.spotbugs' version '5.0.13'
+}
+
+description = 'Contains core domain models, DTOs, common utilities, and base abstractions shared across modules'
+
+group = 'com.gradlemedium200'
+version = '0.1.0-SNAPSHOT'
+sourceCompatibility = JavaVersion.VERSION_1_8
+targetCompatibility = JavaVersion.VERSION_1_8
+
+repositories {
+    mavenCentral()
+}
+
+bootJar {
+    enabled = false
+}
+
+jar {
+    enabled = true
+    // Include manifest details
+    manifest {
+        attributes(
+            'Implementation-Title': project.name,
+            'Implementation-Version': project.version,
+            'Created-By': "${System.getProperty('java.version')} (${System.getProperty('java.vendor')})",
+            'Built-With': "gradle ${gradle.gradleVersion}",
+            'Build-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ss.SSSZ")
+        )
+    }
+}
+
+dependencies {
+    // Spring Boot dependencies
+    api 'org.springframework.boot:spring-boot-starter'
+    api 'org.springframework.boot:spring-boot-starter-data-jpa'
+    api 'org.springframework.boot:spring-boot-starter-validation'
+    api 'org.springframework.boot:spring-boot-starter-web'
+    
+    // Jackson for JSON processing
+    api 'com.fasterxml.jackson.core:jackson-databind'
+    api 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
+    
+    // Validation API
+    api 'javax.validation:validation-api'
+    
+    // Lombok for reducing boilerplate code
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+    
+    // Spring AOP for aspects
+    api 'org.springframework.boot:spring-boot-starter-aop'
+    
+    // JWT Support for security utilities
+    implementation 'io.jsonwebtoken:jjwt-api:0.11.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.11.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.11.5'
+    
+    // H2 database for development and testing
+    runtimeOnly 'com.h2database:h2'
+    
+    // Test dependencies
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.junit.jupiter:junit-jupiter-api'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+// Tasks for source and javadoc JAR files
+task sourcesJar(type: Jar) {
+    archiveClassifier.set('sources')
+    from sourceSets.main.allSource
+}
+
+task javadocJar(type: Jar) {
+    archiveClassifier.set('javadoc')
+    from javadoc.destinationDir
+}
+
+javadoc {
+    options.addStringOption('Xdoclint:none', '-quiet')
+    options.addStringOption('encoding', 'UTF-8')
+}
+
+// Add sources and javadoc JARs to artifacts
+artifacts {
+    archives sourcesJar
+    archives javadocJar
+}
+
+// Configuration for packages to export
+java {
+    withJavadocJar()
+    withSourcesJar()
+}
+
+// SpotBugs configuration
+spotbugs {
+    toolVersion = '4.5.3'
+    ignoreFailures = true
+    effort = 'max'
+    reportLevel = 'high'
+}
+
+// Project-specific tasks
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xlint:unchecked', '-Xlint:deprecation']
+}
+
+// TODO: Add integration test configuration when needed
+// TODO: Configure code coverage tools like JaCoCo

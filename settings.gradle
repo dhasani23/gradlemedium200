@@ -1,0 +1,31 @@
+/*
+ * Settings file for the gradlemedium200 project
+ * This file configures which modules should be included in the build
+ */
+
+rootProject.name = 'gradlemedium200'
+
+// Include all subprojects in the build
+include 'core'
+include 'user-management'
+include 'product-catalog'
+include 'order-management'
+include 'payment-service'
+include 'notification-service'
+include 'web-api'
+
+// Configure project paths for each module
+project(':core').projectDir = file('core')
+project(':user-management').projectDir = file('user-management')
+project(':product-catalog').projectDir = file('product-catalog')
+project(':order-management').projectDir = file('order-management')
+project(':payment-service').projectDir = file('payment-service')
+project(':notification-service').projectDir = file('notification-service')
+project(':web-api').projectDir = file('web-api')
+
+// Ensure all modules use the same Gradle distribution
+gradle.beforeProject { project ->
+    project.buildDir = "${rootProject.projectDir}/build/${project.name}"
+}
+
+// TODO: Configure additional settings like included builds if needed in the future

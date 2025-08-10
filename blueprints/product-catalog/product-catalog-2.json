@@ -1,0 +1,1005 @@
+[
+  {
+    "name": "ProductService",
+    "package": "com.gradlemedium200.productcatalog.service",
+    "type": "interface",
+    "description": "Service interface for managing product operations",
+    "dependencies": [
+      "com.gradlemedium200.productcatalog.dto.ProductDTO",
+      "java.util.List",
+      "java.util.Optional"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "getAllProducts",
+        "returnType": "List<ProductDTO>",
+        "parameters": [],
+        "description": "Retrieves all products"
+      },
+      {
+        "name": "getProductById",
+        "returnType": "Optional<ProductDTO>",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "Long"
+          }
+        ],
+        "description": "Retrieves a product by its ID"
+      },
+      {
+        "name": "getProductBySku",
+        "returnType": "Optional<ProductDTO>",
+        "parameters": [
+          {
+            "name": "sku",
+            "type": "String"
+          }
+        ],
+        "description": "Retrieves a product by its SKU"
+      },
+      {
+        "name": "createProduct",
+        "returnType": "ProductDTO",
+        "parameters": [
+          {
+            "name": "productDTO",
+            "type": "ProductDTO"
+          }
+        ],
+        "description": "Creates a new product"
+      },
+      {
+        "name": "updateProduct",
+        "returnType": "ProductDTO",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "Long"
+          },
+          {
+            "name": "productDTO",
+            "type": "ProductDTO"
+          }
+        ],
+        "description": "Updates an existing product"
+      },
+      {
+        "name": "deleteProduct",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "Long"
+          }
+        ],
+        "description": "Deletes a product"
+      },
+      {
+        "name": "getProductsByCategory",
+        "returnType": "List<ProductDTO>",
+        "parameters": [
+          {
+            "name": "categoryId",
+            "type": "Long"
+          }
+        ],
+        "description": "Retrieves products by category"
+      },
+      {
+        "name": "getProductsByName",
+        "returnType": "List<ProductDTO>",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "String"
+          }
+        ],
+        "description": "Retrieves products by name"
+      },
+      {
+        "name": "getActiveProducts",
+        "returnType": "List<ProductDTO>",
+        "parameters": [],
+        "description": "Retrieves all active products"
+      },
+      {
+        "name": "getTopSellingProducts",
+        "returnType": "List<ProductDTO>",
+        "parameters": [
+          {
+            "name": "limit",
+            "type": "int"
+          }
+        ],
+        "description": "Retrieves the top selling products"
+      },
+      {
+        "name": "getNewArrivals",
+        "returnType": "List<ProductDTO>",
+        "parameters": [
+          {
+            "name": "limit",
+            "type": "int"
+          }
+        ],
+        "description": "Retrieves newly added products"
+      }
+    ]
+  },
+  {
+    "name": "CategoryService",
+    "package": "com.gradlemedium200.productcatalog.service",
+    "type": "interface",
+    "description": "Service interface for managing product categories",
+    "dependencies": [
+      "com.gradlemedium200.productcatalog.dto.CategoryDTO",
+      "java.util.List",
+      "java.util.Optional"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "getAllCategories",
+        "returnType": "List<CategoryDTO>",
+        "parameters": [],
+        "description": "Retrieves all categories"
+      },
+      {
+        "name": "getCategoryById",
+        "returnType": "Optional<CategoryDTO>",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "Long"
+          }
+        ],
+        "description": "Retrieves a category by its ID"
+      },
+      {
+        "name": "createCategory",
+        "returnType": "CategoryDTO",
+        "parameters": [
+          {
+            "name": "categoryDTO",
+            "type": "CategoryDTO"
+          }
+        ],
+        "description": "Creates a new category"
+      },
+      {
+        "name": "updateCategory",
+        "returnType": "CategoryDTO",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "Long"
+          },
+          {
+            "name": "categoryDTO",
+            "type": "CategoryDTO"
+          }
+        ],
+        "description": "Updates an existing category"
+      },
+      {
+        "name": "deleteCategory",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "Long"
+          }
+        ],
+        "description": "Deletes a category"
+      },
+      {
+        "name": "getTopLevelCategories",
+        "returnType": "List<CategoryDTO>",
+        "parameters": [],
+        "description": "Retrieves all top-level categories"
+      },
+      {
+        "name": "getSubcategories",
+        "returnType": "List<CategoryDTO>",
+        "parameters": [
+          {
+            "name": "parentId",
+            "type": "Long"
+          }
+        ],
+        "description": "Retrieves subcategories for a given parent category"
+      },
+      {
+        "name": "getCategoryByName",
+        "returnType": "Optional<CategoryDTO>",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "String"
+          }
+        ],
+        "description": "Retrieves a category by name"
+      },
+      {
+        "name": "getActiveCategories",
+        "returnType": "List<CategoryDTO>",
+        "parameters": [],
+        "description": "Retrieves all active categories"
+      },
+      {
+        "name": "getCategoryHierarchy",
+        "returnType": "List<CategoryDTO>",
+        "parameters": [],
+        "description": "Retrieves the complete category hierarchy"
+      }
+    ]
+  },
+  {
+    "name": "InventoryService",
+    "package": "com.gradlemedium200.productcatalog.service",
+    "type": "interface",
+    "description": "Service interface for managing inventory operations",
+    "dependencies": [
+      "com.gradlemedium200.productcatalog.dto.InventoryDTO",
+      "java.util.List",
+      "java.util.Optional"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "getAllInventory",
+        "returnType": "List<InventoryDTO>",
+        "parameters": [],
+        "description": "Retrieves all inventory records"
+      },
+      {
+        "name": "getInventoryById",
+        "returnType": "Optional<InventoryDTO>",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "Long"
+          }
+        ],
+        "description": "Retrieves an inventory record by its ID"
+      },
+      {
+        "name": "getInventoryByProductId",
+        "returnType": "Optional<InventoryDTO>",
+        "parameters": [
+          {
+            "name": "productId",
+            "type": "Long"
+          }
+        ],
+        "description": "Retrieves inventory for a specific product"
+      },
+      {
+        "name": "createInventory",
+        "returnType": "InventoryDTO",
+        "parameters": [
+          {
+            "name": "inventoryDTO",
+            "type": "InventoryDTO"
+          }
+        ],
+        "description": "Creates a new inventory record"
+      },
+      {
+        "name": "updateInventory",
+        "returnType": "InventoryDTO",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "Long"
+          },
+          {
+            "name": "inventoryDTO",
+            "type": "InventoryDTO"
+          }
+        ],
+        "description": "Updates an existing inventory record"
+      },
+      {
+        "name": "deleteInventory",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "Long"
+          }
+        ],
+        "description": "Deletes an inventory record"
+      },
+      {
+        "name": "isInStock",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "productId",
+            "type": "Long"
+          }
+        ],
+        "description": "Checks if a product is in stock"
+      },
+      {
+        "name": "getAvailableQuantity",
+        "returnType": "int",
+        "parameters": [
+          {
+            "name": "productId",
+            "type": "Long"
+          }
+        ],
+        "description": "Gets the available quantity for a product"
+      },
+      {
+        "name": "reserveStock",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "productId",
+            "type": "Long"
+          },
+          {
+            "name": "quantity",
+            "type": "int"
+          }
+        ],
+        "description": "Reserves stock for a product"
+      },
+      {
+        "name": "releaseStock",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "productId",
+            "type": "Long"
+          },
+          {
+            "name": "quantity",
+            "type": "int"
+          }
+        ],
+        "description": "Releases previously reserved stock for a product"
+      },
+      {
+        "name": "restockProduct",
+        "returnType": "InventoryDTO",
+        "parameters": [
+          {
+            "name": "productId",
+            "type": "Long"
+          },
+          {
+            "name": "quantity",
+            "type": "int"
+          }
+        ],
+        "description": "Adds stock for a product"
+      },
+      {
+        "name": "getLowStockProducts",
+        "returnType": "List<InventoryDTO>",
+        "parameters": [],
+        "description": "Gets products with low stock that need reordering"
+      }
+    ]
+  },
+  {
+    "name": "SearchService",
+    "package": "com.gradlemedium200.productcatalog.service",
+    "type": "interface",
+    "description": "Service interface for product search functionality",
+    "dependencies": [
+      "com.gradlemedium200.productcatalog.dto.SearchRequestDTO",
+      "com.gradlemedium200.productcatalog.dto.SearchResultDTO"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "search",
+        "returnType": "SearchResultDTO",
+        "parameters": [
+          {
+            "name": "searchRequest",
+            "type": "SearchRequestDTO"
+          }
+        ],
+        "description": "Searches for products based on the provided criteria"
+      },
+      {
+        "name": "searchByQuery",
+        "returnType": "SearchResultDTO",
+        "parameters": [
+          {
+            "name": "query",
+            "type": "String"
+          },
+          {
+            "name": "page",
+            "type": "int"
+          },
+          {
+            "name": "size",
+            "type": "int"
+          }
+        ],
+        "description": "Searches for products by a simple text query"
+      },
+      {
+        "name": "searchByCategory",
+        "returnType": "SearchResultDTO",
+        "parameters": [
+          {
+            "name": "categoryId",
+            "type": "Long"
+          },
+          {
+            "name": "page",
+            "type": "int"
+          },
+          {
+            "name": "size",
+            "type": "int"
+          }
+        ],
+        "description": "Searches for products within a specific category"
+      },
+      {
+        "name": "getAutocompleteSuggestions",
+        "returnType": "List<String>",
+        "parameters": [
+          {
+            "name": "query",
+            "type": "String"
+          },
+          {
+            "name": "limit",
+            "type": "int"
+          }
+        ],
+        "description": "Gets autocomplete suggestions for a search query"
+      }
+    ]
+  },
+  {
+    "name": "PricingService",
+    "package": "com.gradlemedium200.productcatalog.service",
+    "type": "interface",
+    "description": "Service interface for managing product pricing strategies",
+    "dependencies": [
+      "com.gradlemedium200.productcatalog.model.Product",
+      "com.gradlemedium200.productcatalog.model.PriceRule",
+      "java.math.BigDecimal",
+      "java.util.List"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "calculatePrice",
+        "returnType": "BigDecimal",
+        "parameters": [
+          {
+            "name": "product",
+            "type": "Product"
+          },
+          {
+            "name": "quantity",
+            "type": "int"
+          }
+        ],
+        "description": "Calculates the price for a product considering applicable discount rules"
+      },
+      {
+        "name": "getApplicableRules",
+        "returnType": "List<PriceRule>",
+        "parameters": [
+          {
+            "name": "product",
+            "type": "Product"
+          }
+        ],
+        "description": "Gets all pricing rules applicable to a product"
+      },
+      {
+        "name": "addPriceRule",
+        "returnType": "PriceRule",
+        "parameters": [
+          {
+            "name": "priceRule",
+            "type": "PriceRule"
+          }
+        ],
+        "description": "Adds a new pricing rule"
+      },
+      {
+        "name": "updatePriceRule",
+        "returnType": "PriceRule",
+        "parameters": [
+          {
+            "name": "priceRuleId",
+            "type": "Long"
+          },
+          {
+            "name": "priceRule",
+            "type": "PriceRule"
+          }
+        ],
+        "description": "Updates an existing pricing rule"
+      },
+      {
+        "name": "deletePriceRule",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "priceRuleId",
+            "type": "Long"
+          }
+        ],
+        "description": "Deletes a pricing rule"
+      },
+      {
+        "name": "getPriceRulesForProduct",
+        "returnType": "List<PriceRule>",
+        "parameters": [
+          {
+            "name": "productId",
+            "type": "Long"
+          }
+        ],
+        "description": "Gets all pricing rules for a specific product"
+      },
+      {
+        "name": "getPriceRulesForCategory",
+        "returnType": "List<PriceRule>",
+        "parameters": [
+          {
+            "name": "categoryId",
+            "type": "Long"
+          }
+        ],
+        "description": "Gets all pricing rules for a specific category"
+      }
+    ]
+  },
+  {
+    "name": "RecommendationService",
+    "package": "com.gradlemedium200.productcatalog.service",
+    "type": "interface",
+    "description": "Service interface for product recommendations",
+    "dependencies": [
+      "com.gradlemedium200.productcatalog.dto.ProductDTO",
+      "java.util.List"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "getRelatedProducts",
+        "returnType": "List<ProductDTO>",
+        "parameters": [
+          {
+            "name": "productId",
+            "type": "Long"
+          },
+          {
+            "name": "limit",
+            "type": "int"
+          }
+        ],
+        "description": "Gets related products for a given product"
+      },
+      {
+        "name": "getFrequentlyBoughtTogether",
+        "returnType": "List<ProductDTO>",
+        "parameters": [
+          {
+            "name": "productId",
+            "type": "Long"
+          },
+          {
+            "name": "limit",
+            "type": "int"
+          }
+        ],
+        "description": "Gets products frequently bought together with a given product"
+      },
+      {
+        "name": "getPersonalizedRecommendations",
+        "returnType": "List<ProductDTO>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          },
+          {
+            "name": "limit",
+            "type": "int"
+          }
+        ],
+        "description": "Gets personalized product recommendations for a user"
+      },
+      {
+        "name": "getPopularProducts",
+        "returnType": "List<ProductDTO>",
+        "parameters": [
+          {
+            "name": "categoryId",
+            "type": "Long"
+          },
+          {
+            "name": "limit",
+            "type": "int"
+          }
+        ],
+        "description": "Gets popular products within a category"
+      },
+      {
+        "name": "getTrendingProducts",
+        "returnType": "List<ProductDTO>",
+        "parameters": [
+          {
+            "name": "limit",
+            "type": "int"
+          }
+        ],
+        "description": "Gets currently trending products"
+      }
+    ]
+  },
+  {
+    "name": "ProductReviewService",
+    "package": "com.gradlemedium200.productcatalog.service",
+    "type": "interface",
+    "description": "Service interface for managing product review operations",
+    "dependencies": [
+      "com.gradlemedium200.productcatalog.dto.ProductReviewDTO",
+      "java.util.List",
+      "java.util.Optional"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "getAllReviews",
+        "returnType": "List<ProductReviewDTO>",
+        "parameters": [],
+        "description": "Retrieves all product reviews"
+      },
+      {
+        "name": "getReviewById",
+        "returnType": "Optional<ProductReviewDTO>",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "Long"
+          }
+        ],
+        "description": "Retrieves a review by its ID"
+      },
+      {
+        "name": "getReviewsByProduct",
+        "returnType": "List<ProductReviewDTO>",
+        "parameters": [
+          {
+            "name": "productId",
+            "type": "Long"
+          }
+        ],
+        "description": "Retrieves reviews for a specific product"
+      },
+      {
+        "name": "getApprovedReviewsByProduct",
+        "returnType": "List<ProductReviewDTO>",
+        "parameters": [
+          {
+            "name": "productId",
+            "type": "Long"
+          }
+        ],
+        "description": "Retrieves approved reviews for a specific product"
+      },
+      {
+        "name": "getReviewsByUser",
+        "returnType": "List<ProductReviewDTO>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "Long"
+          }
+        ],
+        "description": "Retrieves reviews written by a specific user"
+      },
+      {
+        "name": "createReview",
+        "returnType": "ProductReviewDTO",
+        "parameters": [
+          {
+            "name": "reviewDTO",
+            "type": "ProductReviewDTO"
+          }
+        ],
+        "description": "Creates a new product review"
+      },
+      {
+        "name": "updateReview",
+        "returnType": "ProductReviewDTO",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "Long"
+          },
+          {
+            "name": "reviewDTO",
+            "type": "ProductReviewDTO"
+          }
+        ],
+        "description": "Updates an existing product review"
+      },
+      {
+        "name": "deleteReview",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "Long"
+          }
+        ],
+        "description": "Deletes a product review"
+      },
+      {
+        "name": "approveReview",
+        "returnType": "ProductReviewDTO",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "Long"
+          }
+        ],
+        "description": "Approves a product review"
+      },
+      {
+        "name": "rejectReview",
+        "returnType": "ProductReviewDTO",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "Long"
+          }
+        ],
+        "description": "Rejects a product review"
+      },
+      {
+        "name": "getPendingReviews",
+        "returnType": "List<ProductReviewDTO>",
+        "parameters": [],
+        "description": "Gets reviews pending approval"
+      },
+      {
+        "name": "markReviewAsHelpful",
+        "returnType": "ProductReviewDTO",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "Long"
+          }
+        ],
+        "description": "Marks a review as helpful"
+      }
+    ]
+  },
+  {
+    "name": "ProductNotFoundException",
+    "package": "com.gradlemedium200.productcatalog.exception",
+    "type": "exception",
+    "description": "Exception thrown when a product cannot be found",
+    "dependencies": [
+      "java.lang.RuntimeException"
+    ],
+    "implements": [],
+    "extends": "java.lang.RuntimeException",
+    "fields": [],
+    "methods": [
+      {
+        "name": "ProductNotFoundException",
+        "returnType": "",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "Long"
+          }
+        ],
+        "description": "Constructor with product ID"
+      },
+      {
+        "name": "ProductNotFoundException",
+        "returnType": "",
+        "parameters": [
+          {
+            "name": "sku",
+            "type": "String"
+          },
+          {
+            "name": "isSku",
+            "type": "boolean"
+          }
+        ],
+        "description": "Constructor with product SKU"
+      },
+      {
+        "name": "ProductNotFoundException",
+        "returnType": "",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "String"
+          }
+        ],
+        "description": "Constructor with custom message"
+      }
+    ]
+  },
+  {
+    "name": "CategoryNotFoundException",
+    "package": "com.gradlemedium200.productcatalog.exception",
+    "type": "exception",
+    "description": "Exception thrown when a category cannot be found",
+    "dependencies": [
+      "java.lang.RuntimeException"
+    ],
+    "implements": [],
+    "extends": "java.lang.RuntimeException",
+    "fields": [],
+    "methods": [
+      {
+        "name": "CategoryNotFoundException",
+        "returnType": "",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "Long"
+          }
+        ],
+        "description": "Constructor with category ID"
+      },
+      {
+        "name": "CategoryNotFoundException",
+        "returnType": "",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "String"
+          },
+          {
+            "name": "isName",
+            "type": "boolean"
+          }
+        ],
+        "description": "Constructor with category name"
+      },
+      {
+        "name": "CategoryNotFoundException",
+        "returnType": "",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "String"
+          }
+        ],
+        "description": "Constructor with custom message"
+      }
+    ]
+  },
+  {
+    "name": "GlobalExceptionHandler",
+    "package": "com.gradlemedium200.productcatalog.exception",
+    "type": "exception",
+    "description": "Global exception handler for the product catalog module",
+    "dependencies": [
+      "org.springframework.http.HttpStatus",
+      "org.springframework.http.ResponseEntity",
+      "org.springframework.web.bind.annotation.ControllerAdvice",
+      "org.springframework.web.bind.annotation.ExceptionHandler",
+      "org.springframework.web.bind.annotation.ResponseStatus",
+      "org.springframework.web.context.request.WebRequest",
+      "com.gradlemedium200.productcatalog.exception.ProductNotFoundException",
+      "com.gradlemedium200.productcatalog.exception.CategoryNotFoundException",
+      "java.util.Date"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "handleProductNotFoundException",
+        "returnType": "ResponseEntity<ErrorResponse>",
+        "parameters": [
+          {
+            "name": "ex",
+            "type": "ProductNotFoundException"
+          },
+          {
+            "name": "request",
+            "type": "WebRequest"
+          }
+        ],
+        "description": "Handler for ProductNotFoundException"
+      },
+      {
+        "name": "handleCategoryNotFoundException",
+        "returnType": "ResponseEntity<ErrorResponse>",
+        "parameters": [
+          {
+            "name": "ex",
+            "type": "CategoryNotFoundException"
+          },
+          {
+            "name": "request",
+            "type": "WebRequest"
+          }
+        ],
+        "description": "Handler for CategoryNotFoundException"
+      },
+      {
+        "name": "handleValidationExceptions",
+        "returnType": "ResponseEntity<ErrorResponse>",
+        "parameters": [
+          {
+            "name": "ex",
+            "type": "MethodArgumentNotValidException"
+          }
+        ],
+        "description": "Handler for validation exceptions"
+      },
+      {
+        "name": "handleAllUncaughtExceptions",
+        "returnType": "ResponseEntity<ErrorResponse>",
+        "parameters": [
+          {
+            "name": "ex",
+            "type": "Exception"
+          },
+          {
+            "name": "request",
+            "type": "WebRequest"
+          }
+        ],
+        "description": "Handler for all uncaught exceptions"
+      },
+      {
+        "name": "buildErrorResponse",
+        "returnType": "ErrorResponse",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "String"
+          },
+          {
+            "name": "request",
+            "type": "WebRequest"
+          },
+          {
+            "name": "status",
+            "type": "HttpStatus"
+          }
+        ],
+        "description": "Builds a standardized error response"
+      }
+    ]
+  }
+]

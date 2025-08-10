@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sms-template>
+    <name>delivery-notification</name>
+    <description>Notification sent when an order is out for delivery</description>
+    <version>1.0</version>
+    <content>Your GradleMedium200 order #${orderNumber} is out for delivery today! Expected delivery time: ${deliveryTime}. Questions? Reply to this message or call ${supportPhone}.</content>
+    <placeholders>
+        <placeholder name="orderNumber" required="true" description="Order reference number"/>
+        <placeholder name="deliveryTime" required="true" description="Expected delivery time window"/>
+        <placeholder name="supportPhone" required="true" description="Customer support phone number"/>
+    </placeholders>
+    <metadata>
+        <priority>MEDIUM</priority>
+        <category>LOGISTICS</category>
+        <max-length>160</max-length>
+        <!-- Standard SMS length limitation -->
+    </metadata>
+</sms-template>

@@ -1,0 +1,192 @@
+{
+  "module": "web-api",
+  "description": "Exposes RESTful APIs for client applications to interact with the system. This module defines API endpoints, handles request/response formats, implements API versioning, and manages cross-origin resource sharing (CORS). It orchestrates calls to services from other modules and handles API security aspects.",
+  "file_count": 15,
+  "module_path": "web-api",
+  "interfaces": {
+    "com.gradlemedium200.webapi.controller.ApiController": "Base interface for all API controllers",
+    "com.gradlemedium200.webapi.security.ApiSecurityService": "Interface for API security operations"
+  },
+  "dependencies": {
+    "core": "Provides common utilities and models",
+    "user-management": "Manages user authentication and authorization",
+    "product-catalog": "Provides product information and catalog services",
+    "order-management": "Handles order processing and management",
+    "payment-service": "Processes payments and financial transactions",
+    "notification-service": "Sends notifications to users"
+  },
+  "classes": [
+    {
+      "name": "WebApiApplication",
+      "package": "com.gradlemedium200.webapi",
+      "type": "application",
+      "description": "Main Spring Boot application class that bootstraps the web API module",
+      "dependencies": ["org.springframework.boot.SpringApplication"],
+      "implements": [],
+      "extends": null
+    },
+    {
+      "name": "ApiConfig",
+      "package": "com.gradlemedium200.webapi.config",
+      "type": "configuration",
+      "description": "Configuration class for the web API module, setting up beans and properties",
+      "dependencies": ["org.springframework.web.cors.CorsConfiguration", "org.springframework.context.annotation.Bean"],
+      "implements": [],
+      "extends": null
+    },
+    {
+      "name": "WebSecurityConfig",
+      "package": "com.gradlemedium200.webapi.config",
+      "type": "configuration",
+      "description": "Security configuration for the web API, handling authentication and authorization",
+      "dependencies": ["org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter", "com.gradlemedium200.webapi.security.JwtAuthenticationFilter"],
+      "implements": [],
+      "extends": "org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter"
+    },
+    {
+      "name": "UserController",
+      "package": "com.gradlemedium200.webapi.controller",
+      "type": "controller",
+      "description": "REST controller for user-related endpoints",
+      "dependencies": ["com.gradlemedium200.usermanagement.service.UserService", "org.springframework.web.bind.annotation.RestController"],
+      "implements": ["com.gradlemedium200.webapi.controller.ApiController"],
+      "extends": null
+    },
+    {
+      "name": "ProductController",
+      "package": "com.gradlemedium200.webapi.controller",
+      "type": "controller",
+      "description": "REST controller for product-related endpoints",
+      "dependencies": ["com.gradlemedium200.productcatalog.service.ProductService", "org.springframework.web.bind.annotation.RestController"],
+      "implements": ["com.gradlemedium200.webapi.controller.ApiController"],
+      "extends": null
+    },
+    {
+      "name": "OrderController",
+      "package": "com.gradlemedium200.webapi.controller",
+      "type": "controller",
+      "description": "REST controller for order-related endpoints",
+      "dependencies": ["com.gradlemedium200.ordermanagement.service.OrderService", "org.springframework.web.bind.annotation.RestController"],
+      "implements": ["com.gradlemedium200.webapi.controller.ApiController"],
+      "extends": null
+    },
+    {
+      "name": "PaymentController",
+      "package": "com.gradlemedium200.webapi.controller",
+      "type": "controller",
+      "description": "REST controller for payment-related endpoints",
+      "dependencies": ["com.gradlemedium200.paymentservice.service.PaymentService", "org.springframework.web.bind.annotation.RestController"],
+      "implements": ["com.gradlemedium200.webapi.controller.ApiController"],
+      "extends": null
+    },
+    {
+      "name": "NotificationController",
+      "package": "com.gradlemedium200.webapi.controller",
+      "type": "controller",
+      "description": "REST controller for notification-related endpoints",
+      "dependencies": ["com.gradlemedium200.notificationservice.service.NotificationService", "org.springframework.web.bind.annotation.RestController"],
+      "implements": ["com.gradlemedium200.webapi.controller.ApiController"],
+      "extends": null
+    },
+    {
+      "name": "ApiExceptionHandler",
+      "package": "com.gradlemedium200.webapi.exception",
+      "type": "exception-handler",
+      "description": "Global exception handler for the API to ensure consistent error responses",
+      "dependencies": ["org.springframework.web.bind.annotation.ControllerAdvice", "org.springframework.http.ResponseEntity"],
+      "implements": [],
+      "extends": null
+    },
+    {
+      "name": "ApiResponse",
+      "package": "com.gradlemedium200.webapi.model",
+      "type": "model",
+      "description": "Standard response model for all API endpoints",
+      "dependencies": [],
+      "implements": [],
+      "extends": null
+    },
+    {
+      "name": "ErrorResponse",
+      "package": "com.gradlemedium200.webapi.model",
+      "type": "model",
+      "description": "Error response model for API error handling",
+      "dependencies": [],
+      "implements": [],
+      "extends": null
+    },
+    {
+      "name": "JwtAuthenticationFilter",
+      "package": "com.gradlemedium200.webapi.security",
+      "type": "security",
+      "description": "JWT authentication filter for securing API endpoints",
+      "dependencies": ["org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter", "com.gradlemedium200.usermanagement.service.UserService"],
+      "implements": [],
+      "extends": "org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter"
+    },
+    {
+      "name": "JwtTokenProvider",
+      "package": "com.gradlemedium200.webapi.security",
+      "type": "security",
+      "description": "Utility class for JWT token generation and validation",
+      "dependencies": ["io.jsonwebtoken.Jwts", "com.gradlemedium200.core.config.SecurityProperties"],
+      "implements": [],
+      "extends": null
+    },
+    {
+      "name": "ApiSecurityServiceImpl",
+      "package": "com.gradlemedium200.webapi.security",
+      "type": "security",
+      "description": "Implementation of API security service for authentication and authorization",
+      "dependencies": ["com.gradlemedium200.usermanagement.service.UserService", "com.gradlemedium200.webapi.security.JwtTokenProvider"],
+      "implements": ["com.gradlemedium200.webapi.security.ApiSecurityService"],
+      "extends": null
+    },
+    {
+      "name": "CorsFilter",
+      "package": "com.gradlemedium200.webapi.filter",
+      "type": "filter",
+      "description": "Filter for handling Cross-Origin Resource Sharing (CORS)",
+      "dependencies": ["org.springframework.web.filter.OncePerRequestFilter"],
+      "implements": [],
+      "extends": "org.springframework.web.filter.OncePerRequestFilter"
+    }
+  ],
+  "configFiles": [
+    {
+      "path": "web-api/build.gradle",
+      "description": "Gradle build file for the web-api module"
+    },
+    {
+      "path": "web-api/src/main/resources/application.yml",
+      "description": "Configuration properties for the web-api module"
+    },
+    {
+      "path": "web-api/src/main/resources/application-dev.yml",
+      "description": "Development environment configuration for the web-api module"
+    },
+    {
+      "path": "web-api/src/main/resources/application-prod.yml",
+      "description": "Production environment configuration for the web-api module"
+    }
+  ],
+  "generationOrder": [
+    "com.gradlemedium200.webapi.model.ApiResponse",
+    "com.gradlemedium200.webapi.model.ErrorResponse",
+    "com.gradlemedium200.webapi.controller.ApiController",
+    "com.gradlemedium200.webapi.security.ApiSecurityService",
+    "com.gradlemedium200.webapi.security.JwtTokenProvider",
+    "com.gradlemedium200.webapi.security.ApiSecurityServiceImpl",
+    "com.gradlemedium200.webapi.security.JwtAuthenticationFilter",
+    "com.gradlemedium200.webapi.filter.CorsFilter",
+    "com.gradlemedium200.webapi.config.ApiConfig",
+    "com.gradlemedium200.webapi.config.WebSecurityConfig",
+    "com.gradlemedium200.webapi.exception.ApiExceptionHandler",
+    "com.gradlemedium200.webapi.controller.UserController",
+    "com.gradlemedium200.webapi.controller.ProductController",
+    "com.gradlemedium200.webapi.controller.OrderController",
+    "com.gradlemedium200.webapi.controller.PaymentController",
+    "com.gradlemedium200.webapi.controller.NotificationController",
+    "com.gradlemedium200.webapi.WebApiApplication"
+  ]
+}

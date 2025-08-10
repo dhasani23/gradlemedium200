@@ -1,0 +1,129 @@
+/*
+ * User Management Module Build Configuration
+ * 
+ * This module handles user registration, authentication, authorization, and profile management.
+ * It implements Spring Security for authentication flows, user roles and permissions management,
+ * JWT token handling, password encryption, and user profile CRUD operations.
+ */
+
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '2.5.6'
+    id 'io.spring.dependency-management' version '1.0.11.RELEASE'
+    id 'com.github.spotbugs' version '5.0.13'
+}
+
+description = 'Handles user registration, authentication, authorization, and profile management'
+
+group = 'com.gradlemedium200'
+version = '0.1.0-SNAPSHOT'
+sourceCompatibility = JavaVersion.VERSION_1_8
+targetCompatibility = JavaVersion.VERSION_1_8
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Project dependencies
+    implementation project(':core')
+    
+    // Spring Boot dependencies
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    
+    // Spring Security dependencies
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.security:spring-security-core'
+    implementation 'org.springframework.security:spring-security-web'
+    implementation 'org.springframework.security:spring-security-config'
+    
+    // JWT dependencies
+    implementation 'io.jsonwebtoken:jjwt-api:0.11.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.11.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.11.5'
+    
+    // Lombok for reducing boilerplate code
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+    
+    // Database dependencies
+    runtimeOnly 'com.h2database:h2'
+    
+    // Configuration processor
+    annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
+    
+    // Test dependencies
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+    testImplementation 'org.junit.jupiter:junit-jupiter-api'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+bootJar {
+    enabled = true
+    archiveBaseName = 'user-management'
+    archiveVersion = project.version
+    
+    manifest {
+        attributes(
+            'Implementation-Title': project.name,
+            'Implementation-Version': project.version,
+            'Created-By': "${System.getProperty('java.version')} (${System.getProperty('java.vendor')})",
+            'Built-With': "gradle ${gradle.gradleVersion}",
+            'Build-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ss.SSSZ"),
+            'Main-Class': 'com.gradlemedium200.usermanagement.UserManagementApplication'
+        )
+    }
+}
+
+// Tasks for source and javadoc JAR files
+task sourcesJar(type: Jar) {
+    archiveClassifier.set('sources')
+    from sourceSets.main.allSource
+}
+
+task javadocJar(type: Jar) {
+    archiveClassifier.set('javadoc')
+    from javadoc.destinationDir
+}
+
+javadoc {
+    options.addStringOption('Xdoclint:none', '-quiet')
+    options.addStringOption('encoding', 'UTF-8')
+}
+
+// Add sources and javadoc JARs to artifacts
+artifacts {
+    archives sourcesJar
+    archives javadocJar
+}
+
+// Configuration for packages to export
+java {
+    withJavadocJar()
+    withSourcesJar()
+}
+
+// Project-specific tasks
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xlint:unchecked', '-Xlint:deprecation']
+}
+
+// SpotBugs configuration
+spotbugs {
+    toolVersion = '4.5.3'
+    ignoreFailures = true
+    effort = 'max'
+    reportLevel = 'high'
+}
+
+// TODO: Set up integration tests for authentication and authorization flows
+// TODO: Configure Docker packaging for containerized deployment
+// FIXME: Ensure proper JWT secret key management in production environments

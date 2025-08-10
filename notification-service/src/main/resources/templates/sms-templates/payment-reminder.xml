@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sms-template>
+    <name>payment-reminder</name>
+    <description>Reminder for upcoming or overdue payments</description>
+    <version>1.2</version>
+    <content>REMINDER: Your payment of ${amount} for invoice #${invoiceNumber} is due on ${dueDate}. Pay now at ${paymentLink} to avoid late fees.</content>
+    <placeholders>
+        <placeholder name="amount" required="true" description="Payment amount with currency symbol"/>
+        <placeholder name="invoiceNumber" required="true" description="Invoice reference number"/>
+        <placeholder name="dueDate" required="true" description="Payment due date"/>
+        <placeholder name="paymentLink" required="false" description="Shortened URL for payment page"/>
+    </placeholders>
+    <metadata>
+        <priority>HIGH</priority>
+        <category>BILLING</category>
+        <max-length>160</max-length>
+        <retry-attempts>2</retry-attempts>
+    </metadata>
+</sms-template>

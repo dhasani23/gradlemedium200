@@ -1,0 +1,295 @@
+[
+  {
+    "name": "PaymentCreatedEvent",
+    "package": "com.gradlemedium200.core.event",
+    "type": "event",
+    "description": "Event fired when a payment is created",
+    "dependencies": ["com.gradlemedium200.core.model.Payment"],
+    "implements": [],
+    "extends": "com.gradlemedium200.core.event.DomainEvent",
+    "fields": [
+      {
+        "name": "paymentId",
+        "type": "Long",
+        "description": "ID of the created payment"
+      },
+      {
+        "name": "orderId",
+        "type": "Long",
+        "description": "ID of the order associated with the payment"
+      },
+      {
+        "name": "amount",
+        "type": "java.math.BigDecimal",
+        "description": "Amount of the payment"
+      },
+      {
+        "name": "paymentMethod",
+        "type": "String",
+        "description": "Method used for the payment"
+      },
+      {
+        "name": "transactionId",
+        "type": "String",
+        "description": "Unique transaction ID from the payment processor"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getPaymentId",
+        "returnType": "Long",
+        "parameters": [],
+        "description": "Get the ID of the created payment"
+      },
+      {
+        "name": "getOrderId",
+        "returnType": "Long",
+        "parameters": [],
+        "description": "Get the ID of the order associated with the payment"
+      },
+      {
+        "name": "getAmount",
+        "returnType": "java.math.BigDecimal",
+        "parameters": [],
+        "description": "Get the amount of the payment"
+      },
+      {
+        "name": "getPaymentMethod",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the method used for the payment"
+      },
+      {
+        "name": "getTransactionId",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the unique transaction ID from the payment processor"
+      }
+    ]
+  },
+  {
+    "name": "LoggingAspect",
+    "package": "com.gradlemedium200.core.aop",
+    "type": "aspect",
+    "description": "Aspect for logging method calls and exceptions",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "logger",
+        "type": "org.slf4j.Logger",
+        "description": "Logger for logging"
+      }
+    ],
+    "methods": [
+      {
+        "name": "logBefore",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "joinPoint",
+            "type": "org.aspectj.lang.JoinPoint"
+          }
+        ],
+        "description": "Log before method execution"
+      },
+      {
+        "name": "logAfter",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "joinPoint",
+            "type": "org.aspectj.lang.JoinPoint"
+          }
+        ],
+        "description": "Log after method execution"
+      },
+      {
+        "name": "logAfterReturning",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "joinPoint",
+            "type": "org.aspectj.lang.JoinPoint"
+          },
+          {
+            "name": "result",
+            "type": "Object"
+          }
+        ],
+        "description": "Log after method returns successfully"
+      },
+      {
+        "name": "logAfterThrowing",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "joinPoint",
+            "type": "org.aspectj.lang.JoinPoint"
+          },
+          {
+            "name": "error",
+            "type": "Throwable"
+          }
+        ],
+        "description": "Log after method throws an exception"
+      },
+      {
+        "name": "logAround",
+        "returnType": "Object",
+        "parameters": [
+          {
+            "name": "proceedingJoinPoint",
+            "type": "org.aspectj.lang.ProceedingJoinPoint"
+          }
+        ],
+        "description": "Log around method execution with timing"
+      }
+    ]
+  },
+  {
+    "name": "TransactionAspect",
+    "package": "com.gradlemedium200.core.aop",
+    "type": "aspect",
+    "description": "Aspect for transaction management",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "transactionManager",
+        "type": "org.springframework.transaction.PlatformTransactionManager",
+        "description": "Transaction manager for transaction management"
+      }
+    ],
+    "methods": [
+      {
+        "name": "manageTransaction",
+        "returnType": "Object",
+        "parameters": [
+          {
+            "name": "proceedingJoinPoint",
+            "type": "org.aspectj.lang.ProceedingJoinPoint"
+          }
+        ],
+        "description": "Manage transaction around method execution"
+      }
+    ]
+  },
+  {
+    "name": "SecurityAspect",
+    "package": "com.gradlemedium200.core.aop",
+    "type": "aspect",
+    "description": "Aspect for security checks",
+    "dependencies": ["com.gradlemedium200.core.security.SecurityContext", "com.gradlemedium200.core.exception.AuthorizationException"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "securityContext",
+        "type": "com.gradlemedium200.core.security.SecurityContext",
+        "description": "Security context for security checks"
+      }
+    ],
+    "methods": [
+      {
+        "name": "checkSecured",
+        "returnType": "Object",
+        "parameters": [
+          {
+            "name": "proceedingJoinPoint",
+            "type": "org.aspectj.lang.ProceedingJoinPoint"
+          },
+          {
+            "name": "secured",
+            "type": "com.gradlemedium200.core.annotation.Secured"
+          }
+        ],
+        "description": "Check security constraints before method execution"
+      },
+      {
+        "name": "checkRole",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "role",
+            "type": "String"
+          }
+        ],
+        "description": "Check if current user has the specified role"
+      },
+      {
+        "name": "checkAuthenticated",
+        "returnType": "void",
+        "parameters": [],
+        "description": "Check if current user is authenticated"
+      }
+    ]
+  },
+  {
+    "name": "CoreConfiguration",
+    "package": "com.gradlemedium200.core.config",
+    "type": "configuration",
+    "description": "Spring configuration class for core module",
+    "dependencies": [
+      "com.gradlemedium200.core.security.SecurityContextImpl",
+      "com.gradlemedium200.core.event.EventPublisherImpl"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "securityContext",
+        "returnType": "com.gradlemedium200.core.security.SecurityContext",
+        "parameters": [],
+        "description": "Bean definition for SecurityContext"
+      },
+      {
+        "name": "eventPublisher",
+        "returnType": "com.gradlemedium200.core.event.EventPublisher",
+        "parameters": [
+          {
+            "name": "applicationEventPublisher",
+            "type": "org.springframework.context.ApplicationEventPublisher"
+          }
+        ],
+        "description": "Bean definition for EventPublisher"
+      },
+      {
+        "name": "objectMapper",
+        "returnType": "com.fasterxml.jackson.databind.ObjectMapper",
+        "parameters": [],
+        "description": "Bean definition for ObjectMapper"
+      },
+      {
+        "name": "emailValidator",
+        "returnType": "com.gradlemedium200.core.validation.EmailValidator",
+        "parameters": [],
+        "description": "Bean definition for EmailValidator"
+      },
+      {
+        "name": "passwordValidator",
+        "returnType": "com.gradlemedium200.core.validation.PasswordValidator",
+        "parameters": [],
+        "description": "Bean definition for PasswordValidator"
+      },
+      {
+        "name": "userValidator",
+        "returnType": "com.gradlemedium200.core.validation.UserValidator",
+        "parameters": [
+          {
+            "name": "emailValidator",
+            "type": "com.gradlemedium200.core.validation.EmailValidator"
+          },
+          {
+            "name": "passwordValidator",
+            "type": "com.gradlemedium200.core.validation.PasswordValidator"
+          }
+        ],
+        "description": "Bean definition for UserValidator"
+      }
+    ]
+  }
+]

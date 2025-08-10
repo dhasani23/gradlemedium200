@@ -1,0 +1,708 @@
+[
+    {
+        "name": "PaymentStrategy",
+        "package": "com.gradlemedium200.payment.api",
+        "type": "interface",
+        "description": "Strategy interface for implementing different payment processing strategies",
+        "dependencies": [
+            "com.gradlemedium200.payment.model.Payment",
+            "com.gradlemedium200.payment.model.Transaction"
+        ],
+        "fields": [],
+        "methods": [
+            {
+                "name": "execute",
+                "returnType": "Transaction",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    },
+                    {
+                        "name": "paymentDetails",
+                        "type": "Map<String, String>"
+                    }
+                ],
+                "description": "Executes the payment strategy and returns the resulting transaction"
+            },
+            {
+                "name": "supportsPaymentMethod",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "paymentMethod",
+                        "type": "PaymentMethod"
+                    }
+                ],
+                "description": "Checks if this strategy supports the given payment method"
+            }
+        ]
+    },
+    {
+        "name": "PaymentService",
+        "package": "com.gradlemedium200.payment.api",
+        "type": "interface",
+        "description": "Main service interface for payment operations",
+        "dependencies": [
+            "com.gradlemedium200.payment.model.Payment",
+            "com.gradlemedium200.payment.model.Transaction",
+            "com.gradlemedium200.payment.dto.PaymentRequest",
+            "com.gradlemedium200.payment.dto.PaymentResponse"
+        ],
+        "fields": [],
+        "methods": [
+            {
+                "name": "processPayment",
+                "returnType": "PaymentResponse",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "PaymentRequest"
+                    }
+                ],
+                "description": "Processes a payment request and returns a response"
+            },
+            {
+                "name": "getPaymentStatus",
+                "returnType": "PaymentResponse",
+                "parameters": [
+                    {
+                        "name": "paymentId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Gets the current status of a payment"
+            },
+            {
+                "name": "refundPayment",
+                "returnType": "PaymentResponse",
+                "parameters": [
+                    {
+                        "name": "paymentId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Processes a refund for a payment"
+            },
+            {
+                "name": "getPaymentsByOrderId",
+                "returnType": "List<Payment>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Retrieves all payments associated with an order"
+            }
+        ]
+    },
+    {
+        "name": "PaymentRepository",
+        "package": "com.gradlemedium200.payment.repository",
+        "type": "repository",
+        "description": "Spring Data repository for Payment entity persistence",
+        "dependencies": [
+            "com.gradlemedium200.payment.model.Payment",
+            "org.springframework.data.jpa.repository.JpaRepository",
+            "org.springframework.stereotype.Repository"
+        ],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository<Payment, Long>",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByOrderId",
+                "returnType": "List<Payment>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds all payments associated with an order"
+            },
+            {
+                "name": "findByCustomerReferenceAndStatus",
+                "returnType": "Optional<Payment>",
+                "parameters": [
+                    {
+                        "name": "customerReference",
+                        "type": "String"
+                    },
+                    {
+                        "name": "status",
+                        "type": "PaymentStatus"
+                    }
+                ],
+                "description": "Finds a payment by customer reference and status"
+            }
+        ]
+    },
+    {
+        "name": "TransactionRepository",
+        "package": "com.gradlemedium200.payment.repository",
+        "type": "repository",
+        "description": "Spring Data repository for Transaction entity persistence",
+        "dependencies": [
+            "com.gradlemedium200.payment.model.Transaction",
+            "com.gradlemedium200.payment.model.Payment",
+            "org.springframework.data.jpa.repository.JpaRepository",
+            "org.springframework.stereotype.Repository"
+        ],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository<Transaction, Long>",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByPayment",
+                "returnType": "List<Transaction>",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    }
+                ],
+                "description": "Finds all transactions associated with a payment"
+            },
+            {
+                "name": "findByGatewayTransactionId",
+                "returnType": "Optional<Transaction>",
+                "parameters": [
+                    {
+                        "name": "gatewayTransactionId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds a transaction by its gateway transaction ID"
+            }
+        ]
+    },
+    {
+        "name": "PaymentConfig",
+        "package": "com.gradlemedium200.payment.config",
+        "type": "configuration",
+        "description": "Configuration class for payment service settings",
+        "dependencies": [
+            "org.springframework.boot.context.properties.ConfigurationProperties",
+            "org.springframework.context.annotation.Configuration"
+        ],
+        "fields": [
+            {
+                "name": "retryCount",
+                "type": "int",
+                "description": "Number of times to retry failed payments"
+            },
+            {
+                "name": "retryDelayMs",
+                "type": "long",
+                "description": "Delay between retry attempts in milliseconds"
+            },
+            {
+                "name": "defaultCurrency",
+                "type": "String",
+                "description": "Default currency code to use if not specified"
+            },
+            {
+                "name": "paymentTimeout",
+                "type": "int",
+                "description": "Payment processing timeout in seconds"
+            },
+            {
+                "name": "defaultGateway",
+                "type": "String",
+                "description": "Default payment gateway to use if not determined from payment method"
+            }
+        ],
+        "methods": []
+    },
+    {
+        "name": "PayPalConfig",
+        "package": "com.gradlemedium200.payment.config",
+        "type": "configuration",
+        "description": "Configuration properties for PayPal integration",
+        "dependencies": [
+            "org.springframework.boot.context.properties.ConfigurationProperties",
+            "org.springframework.context.annotation.Configuration"
+        ],
+        "fields": [
+            {
+                "name": "clientId",
+                "type": "String",
+                "description": "PayPal API client ID"
+            },
+            {
+                "name": "clientSecret",
+                "type": "String",
+                "description": "PayPal API client secret"
+            },
+            {
+                "name": "apiUrl",
+                "type": "String",
+                "description": "PayPal API URL"
+            },
+            {
+                "name": "mode",
+                "type": "String",
+                "description": "PayPal mode (sandbox or live)"
+            },
+            {
+                "name": "connectionTimeout",
+                "type": "int",
+                "description": "Connection timeout for PayPal API calls in milliseconds"
+            }
+        ],
+        "methods": []
+    },
+    {
+        "name": "StripeConfig",
+        "package": "com.gradlemedium200.payment.config",
+        "type": "configuration",
+        "description": "Configuration properties for Stripe integration",
+        "dependencies": [
+            "org.springframework.boot.context.properties.ConfigurationProperties",
+            "org.springframework.context.annotation.Configuration"
+        ],
+        "fields": [
+            {
+                "name": "apiKey",
+                "type": "String",
+                "description": "Stripe API key"
+            },
+            {
+                "name": "secretKey",
+                "type": "String",
+                "description": "Stripe secret key"
+            },
+            {
+                "name": "webhookSecret",
+                "type": "String",
+                "description": "Stripe webhook signing secret"
+            },
+            {
+                "name": "connectEnabled",
+                "type": "boolean",
+                "description": "Whether Stripe Connect is enabled"
+            },
+            {
+                "name": "connectionTimeout",
+                "type": "int",
+                "description": "Connection timeout for Stripe API calls in milliseconds"
+            }
+        ],
+        "methods": []
+    },
+    {
+        "name": "PayPalGateway",
+        "package": "com.gradlemedium200.payment.gateway",
+        "type": "gateway",
+        "description": "Implementation of PayPal payment gateway integration",
+        "dependencies": [
+            "com.gradlemedium200.payment.api.PaymentGateway",
+            "com.gradlemedium200.payment.config.PayPalConfig",
+            "com.gradlemedium200.payment.model.Payment",
+            "com.gradlemedium200.payment.model.Transaction",
+            "com.gradlemedium200.payment.model.PaymentMethod",
+            "com.gradlemedium200.payment.model.TransactionStatus"
+        ],
+        "implements": ["com.gradlemedium200.payment.api.PaymentGateway"],
+        "fields": [
+            {
+                "name": "paypalConfig",
+                "type": "PayPalConfig",
+                "description": "Configuration for PayPal API"
+            },
+            {
+                "name": "paypalClient",
+                "type": "PayPalClient",
+                "description": "Client for making API calls to PayPal"
+            },
+            {
+                "name": "GATEWAY_NAME",
+                "type": "String",
+                "description": "Name identifier for this gateway"
+            }
+        ],
+        "methods": [
+            {
+                "name": "processPayment",
+                "returnType": "Transaction",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    },
+                    {
+                        "name": "paymentDetails",
+                        "type": "Map<String, String>"
+                    }
+                ],
+                "description": "Processes a payment through PayPal gateway"
+            },
+            {
+                "name": "verifyPayment",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "transactionId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Verifies a payment transaction with PayPal"
+            },
+            {
+                "name": "refundPayment",
+                "returnType": "Transaction",
+                "parameters": [
+                    {
+                        "name": "originalTransaction",
+                        "type": "Transaction"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Processes a refund for a previous PayPal transaction"
+            },
+            {
+                "name": "getGatewayName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the name of the payment gateway (PayPal)"
+            },
+            {
+                "name": "supportsPaymentMethod",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "paymentMethod",
+                        "type": "PaymentMethod"
+                    }
+                ],
+                "description": "Checks if PayPal supports the given payment method"
+            },
+            {
+                "name": "buildApiRequest",
+                "returnType": "PayPalRequest",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    },
+                    {
+                        "name": "paymentDetails",
+                        "type": "Map<String, String>"
+                    }
+                ],
+                "description": "Builds a PayPal API request from payment information"
+            }
+        ]
+    },
+    {
+        "name": "StripeGateway",
+        "package": "com.gradlemedium200.payment.gateway",
+        "type": "gateway",
+        "description": "Implementation of Stripe payment gateway integration",
+        "dependencies": [
+            "com.gradlemedium200.payment.api.PaymentGateway",
+            "com.gradlemedium200.payment.config.StripeConfig",
+            "com.gradlemedium200.payment.model.Payment",
+            "com.gradlemedium200.payment.model.Transaction",
+            "com.gradlemedium200.payment.model.PaymentMethod",
+            "com.gradlemedium200.payment.model.TransactionStatus"
+        ],
+        "implements": ["com.gradlemedium200.payment.api.PaymentGateway"],
+        "fields": [
+            {
+                "name": "stripeConfig",
+                "type": "StripeConfig",
+                "description": "Configuration for Stripe API"
+            },
+            {
+                "name": "stripeClient",
+                "type": "StripeClient",
+                "description": "Client for making API calls to Stripe"
+            },
+            {
+                "name": "GATEWAY_NAME",
+                "type": "String",
+                "description": "Name identifier for this gateway"
+            }
+        ],
+        "methods": [
+            {
+                "name": "processPayment",
+                "returnType": "Transaction",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    },
+                    {
+                        "name": "paymentDetails",
+                        "type": "Map<String, String>"
+                    }
+                ],
+                "description": "Processes a payment through Stripe gateway"
+            },
+            {
+                "name": "verifyPayment",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "transactionId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Verifies a payment transaction with Stripe"
+            },
+            {
+                "name": "refundPayment",
+                "returnType": "Transaction",
+                "parameters": [
+                    {
+                        "name": "originalTransaction",
+                        "type": "Transaction"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Processes a refund for a previous Stripe transaction"
+            },
+            {
+                "name": "getGatewayName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the name of the payment gateway (Stripe)"
+            },
+            {
+                "name": "supportsPaymentMethod",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "paymentMethod",
+                        "type": "PaymentMethod"
+                    }
+                ],
+                "description": "Checks if Stripe supports the given payment method"
+            },
+            {
+                "name": "createStripeChargeRequest",
+                "returnType": "ChargeRequest",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    },
+                    {
+                        "name": "paymentDetails",
+                        "type": "Map<String, String>"
+                    }
+                ],
+                "description": "Creates a Stripe charge request from payment information"
+            }
+        ]
+    },
+    {
+        "name": "GatewayFactory",
+        "package": "com.gradlemedium200.payment.factory",
+        "type": "factory",
+        "description": "Factory class that creates appropriate payment gateway instances based on payment method",
+        "dependencies": [
+            "com.gradlemedium200.payment.api.PaymentGateway",
+            "com.gradlemedium200.payment.gateway.PayPalGateway",
+            "com.gradlemedium200.payment.gateway.StripeGateway",
+            "com.gradlemedium200.payment.model.PaymentMethod",
+            "org.springframework.stereotype.Component"
+        ],
+        "fields": [
+            {
+                "name": "paypalGateway",
+                "type": "PayPalGateway",
+                "description": "PayPal gateway implementation"
+            },
+            {
+                "name": "stripeGateway",
+                "type": "StripeGateway",
+                "description": "Stripe gateway implementation"
+            },
+            {
+                "name": "gatewayMap",
+                "type": "Map<String, PaymentGateway>",
+                "description": "Map of gateway names to gateway implementations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getGatewayForPaymentMethod",
+                "returnType": "PaymentGateway",
+                "parameters": [
+                    {
+                        "name": "paymentMethod",
+                        "type": "PaymentMethod"
+                    }
+                ],
+                "description": "Returns the appropriate gateway for the given payment method"
+            },
+            {
+                "name": "getGatewayByName",
+                "returnType": "PaymentGateway",
+                "parameters": [
+                    {
+                        "name": "gatewayName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Returns a gateway by its name"
+            },
+            {
+                "name": "registerGateway",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "gateway",
+                        "type": "PaymentGateway"
+                    }
+                ],
+                "description": "Registers a new gateway in the factory"
+            }
+        ]
+    },
+    {
+        "name": "DefaultPaymentStrategy",
+        "package": "com.gradlemedium200.payment.strategy",
+        "type": "strategy",
+        "description": "Default implementation of payment strategy using standard processing approach",
+        "dependencies": [
+            "com.gradlemedium200.payment.api.PaymentStrategy",
+            "com.gradlemedium200.payment.api.PaymentGateway",
+            "com.gradlemedium200.payment.factory.GatewayFactory",
+            "com.gradlemedium200.payment.model.Payment",
+            "com.gradlemedium200.payment.model.Transaction",
+            "com.gradlemedium200.payment.model.PaymentMethod"
+        ],
+        "implements": ["com.gradlemedium200.payment.api.PaymentStrategy"],
+        "fields": [
+            {
+                "name": "gatewayFactory",
+                "type": "GatewayFactory",
+                "description": "Factory for getting appropriate payment gateways"
+            }
+        ],
+        "methods": [
+            {
+                "name": "execute",
+                "returnType": "Transaction",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    },
+                    {
+                        "name": "paymentDetails",
+                        "type": "Map<String, String>"
+                    }
+                ],
+                "description": "Executes the payment strategy and returns the resulting transaction"
+            },
+            {
+                "name": "supportsPaymentMethod",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "paymentMethod",
+                        "type": "PaymentMethod"
+                    }
+                ],
+                "description": "Checks if this strategy supports the given payment method"
+            }
+        ]
+    },
+    {
+        "name": "RetryPaymentStrategy",
+        "package": "com.gradlemedium200.payment.strategy",
+        "type": "strategy",
+        "description": "Payment strategy that implements retry logic for failed payments",
+        "dependencies": [
+            "com.gradlemedium200.payment.api.PaymentStrategy",
+            "com.gradlemedium200.payment.api.PaymentGateway",
+            "com.gradlemedium200.payment.factory.GatewayFactory",
+            "com.gradlemedium200.payment.model.Payment",
+            "com.gradlemedium200.payment.model.Transaction",
+            "com.gradlemedium200.payment.model.PaymentMethod",
+            "com.gradlemedium200.payment.model.TransactionStatus",
+            "com.gradlemedium200.payment.config.PaymentConfig"
+        ],
+        "implements": ["com.gradlemedium200.payment.api.PaymentStrategy"],
+        "fields": [
+            {
+                "name": "gatewayFactory",
+                "type": "GatewayFactory",
+                "description": "Factory for getting appropriate payment gateways"
+            },
+            {
+                "name": "paymentConfig",
+                "type": "PaymentConfig",
+                "description": "Payment service configuration"
+            }
+        ],
+        "methods": [
+            {
+                "name": "execute",
+                "returnType": "Transaction",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    },
+                    {
+                        "name": "paymentDetails",
+                        "type": "Map<String, String>"
+                    }
+                ],
+                "description": "Executes the payment with retry logic and returns the resulting transaction"
+            },
+            {
+                "name": "supportsPaymentMethod",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "paymentMethod",
+                        "type": "PaymentMethod"
+                    }
+                ],
+                "description": "Checks if this strategy supports the given payment method"
+            },
+            {
+                "name": "retryPayment",
+                "returnType": "Transaction",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    },
+                    {
+                        "name": "paymentDetails",
+                        "type": "Map<String, String>"
+                    },
+                    {
+                        "name": "gateway",
+                        "type": "PaymentGateway"
+                    },
+                    {
+                        "name": "retryCount",
+                        "type": "int"
+                    }
+                ],
+                "description": "Internal method to handle payment retry logic"
+            }
+        ]
+    }
+]

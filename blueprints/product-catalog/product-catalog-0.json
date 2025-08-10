@@ -1,0 +1,806 @@
+[
+  {
+    "name": "ProductCatalogApplication",
+    "package": "com.gradlemedium200.productcatalog",
+    "type": "application",
+    "description": "Main Spring Boot application class for the product catalog module",
+    "dependencies": ["org.springframework.boot.SpringApplication", "org.springframework.boot.autoconfigure.SpringBootApplication"],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "main",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "args",
+            "type": "String[]"
+          }
+        ],
+        "description": "Entry point for the product catalog application"
+      }
+    ]
+  },
+  {
+    "name": "Product",
+    "package": "com.gradlemedium200.productcatalog.model",
+    "type": "model",
+    "description": "Entity class representing a product in the catalog",
+    "dependencies": [
+      "javax.persistence.Entity", 
+      "javax.persistence.Table", 
+      "javax.persistence.Column", 
+      "javax.persistence.ManyToOne", 
+      "javax.persistence.OneToMany", 
+      "javax.persistence.JoinColumn",
+      "lombok.Data",
+      "lombok.EqualsAndHashCode",
+      "com.gradlemedium200.core.entity.BaseEntity"
+    ],
+    "implements": [],
+    "extends": "com.gradlemedium200.core.entity.BaseEntity",
+    "fields": [
+      {
+        "name": "name",
+        "type": "String",
+        "description": "Name of the product"
+      },
+      {
+        "name": "description",
+        "type": "String",
+        "description": "Detailed description of the product"
+      },
+      {
+        "name": "sku",
+        "type": "String",
+        "description": "Stock Keeping Unit - unique identifier for the product"
+      },
+      {
+        "name": "basePrice",
+        "type": "BigDecimal",
+        "description": "Base price of the product before any discounts"
+      },
+      {
+        "name": "imageUrl",
+        "type": "String",
+        "description": "URL to the product image"
+      },
+      {
+        "name": "weight",
+        "type": "Double",
+        "description": "Weight of the product in kilograms"
+      },
+      {
+        "name": "dimensions",
+        "type": "String",
+        "description": "Physical dimensions of the product"
+      },
+      {
+        "name": "category",
+        "type": "Category",
+        "description": "Category to which this product belongs"
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "description": "Flag indicating if the product is active in the catalog"
+      },
+      {
+        "name": "reviews",
+        "type": "List<ProductReview>",
+        "description": "List of reviews for this product"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getDiscountedPrice",
+        "returnType": "BigDecimal",
+        "parameters": [],
+        "description": "Calculates the discounted price based on active price rules"
+      },
+      {
+        "name": "getAverageRating",
+        "returnType": "Double",
+        "parameters": [],
+        "description": "Calculates the average rating from all product reviews"
+      }
+    ]
+  },
+  {
+    "name": "Category",
+    "package": "com.gradlemedium200.productcatalog.model",
+    "type": "model",
+    "description": "Entity class representing a product category",
+    "dependencies": [
+      "javax.persistence.Entity", 
+      "javax.persistence.Table", 
+      "javax.persistence.Column", 
+      "javax.persistence.ManyToOne", 
+      "javax.persistence.OneToMany",
+      "lombok.Data",
+      "lombok.EqualsAndHashCode",
+      "com.gradlemedium200.core.entity.BaseEntity"
+    ],
+    "implements": [],
+    "extends": "com.gradlemedium200.core.entity.BaseEntity",
+    "fields": [
+      {
+        "name": "name",
+        "type": "String",
+        "description": "Name of the category"
+      },
+      {
+        "name": "description",
+        "type": "String",
+        "description": "Detailed description of the category"
+      },
+      {
+        "name": "imageUrl",
+        "type": "String",
+        "description": "URL to the category image"
+      },
+      {
+        "name": "parentCategory",
+        "type": "Category",
+        "description": "Parent category in the hierarchy (null if top-level)"
+      },
+      {
+        "name": "subCategories",
+        "type": "List<Category>",
+        "description": "Sub-categories under this category"
+      },
+      {
+        "name": "products",
+        "type": "List<Product>",
+        "description": "Products belonging to this category"
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "description": "Flag indicating if the category is active"
+      },
+      {
+        "name": "displayOrder",
+        "type": "int",
+        "description": "Order in which to display this category"
+      }
+    ],
+    "methods": [
+      {
+        "name": "hasProducts",
+        "returnType": "boolean",
+        "parameters": [],
+        "description": "Checks if the category has any products"
+      },
+      {
+        "name": "hasSubCategories",
+        "returnType": "boolean",
+        "parameters": [],
+        "description": "Checks if the category has any sub-categories"
+      },
+      {
+        "name": "isTopLevel",
+        "returnType": "boolean",
+        "parameters": [],
+        "description": "Checks if this is a top-level category (no parent)"
+      }
+    ]
+  },
+  {
+    "name": "Inventory",
+    "package": "com.gradlemedium200.productcatalog.model",
+    "type": "model",
+    "description": "Entity class representing product inventory data",
+    "dependencies": [
+      "javax.persistence.Entity", 
+      "javax.persistence.Table", 
+      "javax.persistence.Column", 
+      "javax.persistence.OneToOne", 
+      "javax.persistence.JoinColumn",
+      "lombok.Data",
+      "lombok.EqualsAndHashCode",
+      "com.gradlemedium200.core.entity.BaseEntity"
+    ],
+    "implements": [],
+    "extends": "com.gradlemedium200.core.entity.BaseEntity",
+    "fields": [
+      {
+        "name": "product",
+        "type": "Product",
+        "description": "Product associated with this inventory record"
+      },
+      {
+        "name": "quantityAvailable",
+        "type": "int",
+        "description": "Current quantity available in stock"
+      },
+      {
+        "name": "reservedQuantity",
+        "type": "int",
+        "description": "Quantity reserved for pending orders"
+      },
+      {
+        "name": "reorderPoint",
+        "type": "int",
+        "description": "Quantity at which to reorder this product"
+      },
+      {
+        "name": "reorderQuantity",
+        "type": "int",
+        "description": "Quantity to order when reordering"
+      },
+      {
+        "name": "lastRestockDate",
+        "type": "LocalDateTime",
+        "description": "Date and time of the last restock"
+      },
+      {
+        "name": "locationCode",
+        "type": "String",
+        "description": "Storage location code"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getAvailableQuantity",
+        "returnType": "int",
+        "parameters": [],
+        "description": "Returns the actual available quantity (total minus reserved)"
+      },
+      {
+        "name": "reserve",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "quantity",
+            "type": "int"
+          }
+        ],
+        "description": "Attempts to reserve a quantity of the product"
+      },
+      {
+        "name": "release",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "quantity",
+            "type": "int"
+          }
+        ],
+        "description": "Releases a reserved quantity back to available"
+      },
+      {
+        "name": "restock",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "quantity",
+            "type": "int"
+          }
+        ],
+        "description": "Adds quantity to the available inventory"
+      },
+      {
+        "name": "needsReorder",
+        "returnType": "boolean",
+        "parameters": [],
+        "description": "Checks if the product needs to be reordered"
+      }
+    ]
+  },
+  {
+    "name": "PriceRule",
+    "package": "com.gradlemedium200.productcatalog.model",
+    "type": "model",
+    "description": "Entity class representing pricing rules for products",
+    "dependencies": [
+      "javax.persistence.Entity", 
+      "javax.persistence.Table", 
+      "javax.persistence.Column", 
+      "javax.persistence.ManyToOne", 
+      "javax.persistence.JoinColumn",
+      "javax.persistence.Enumerated",
+      "javax.persistence.EnumType",
+      "lombok.Data",
+      "lombok.EqualsAndHashCode",
+      "com.gradlemedium200.core.entity.BaseEntity"
+    ],
+    "implements": [],
+    "extends": "com.gradlemedium200.core.entity.BaseEntity",
+    "fields": [
+      {
+        "name": "name",
+        "type": "String",
+        "description": "Name of the pricing rule"
+      },
+      {
+        "name": "description",
+        "type": "String",
+        "description": "Detailed description of the pricing rule"
+      },
+      {
+        "name": "product",
+        "type": "Product",
+        "description": "Product this rule applies to (null if applies to a category)"
+      },
+      {
+        "name": "category",
+        "type": "Category",
+        "description": "Category this rule applies to (null if applies to a specific product)"
+      },
+      {
+        "name": "discountType",
+        "type": "DiscountType",
+        "description": "Type of discount (percentage, fixed amount, etc.)"
+      },
+      {
+        "name": "discountValue",
+        "type": "BigDecimal",
+        "description": "Value of the discount (meaning depends on discount type)"
+      },
+      {
+        "name": "startDate",
+        "type": "LocalDateTime",
+        "description": "Start date and time of when the rule is active"
+      },
+      {
+        "name": "endDate",
+        "type": "LocalDateTime",
+        "description": "End date and time of when the rule expires"
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "description": "Flag indicating if the rule is active"
+      },
+      {
+        "name": "priority",
+        "type": "int",
+        "description": "Priority of the rule when multiple rules apply"
+      },
+      {
+        "name": "minimumQuantity",
+        "type": "int",
+        "description": "Minimum quantity required for the rule to apply"
+      },
+      {
+        "name": "maximumQuantity",
+        "type": "int",
+        "description": "Maximum quantity to which the rule applies"
+      }
+    ],
+    "methods": [
+      {
+        "name": "isApplicable",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "product",
+            "type": "Product"
+          },
+          {
+            "name": "quantity",
+            "type": "int"
+          }
+        ],
+        "description": "Checks if this rule applies to the given product and quantity"
+      },
+      {
+        "name": "calculateDiscount",
+        "returnType": "BigDecimal",
+        "parameters": [
+          {
+            "name": "basePrice",
+            "type": "BigDecimal"
+          }
+        ],
+        "description": "Calculates the discount amount based on the base price"
+      },
+      {
+        "name": "isActive",
+        "returnType": "boolean",
+        "parameters": [],
+        "description": "Checks if this rule is currently active based on dates and active flag"
+      }
+    ]
+  },
+  {
+    "name": "ProductReview",
+    "package": "com.gradlemedium200.productcatalog.model",
+    "type": "model",
+    "description": "Entity class representing product reviews",
+    "dependencies": [
+      "javax.persistence.Entity", 
+      "javax.persistence.Table", 
+      "javax.persistence.Column", 
+      "javax.persistence.ManyToOne", 
+      "javax.persistence.JoinColumn",
+      "lombok.Data",
+      "lombok.EqualsAndHashCode",
+      "com.gradlemedium200.core.entity.BaseEntity"
+    ],
+    "implements": [],
+    "extends": "com.gradlemedium200.core.entity.BaseEntity",
+    "fields": [
+      {
+        "name": "product",
+        "type": "Product",
+        "description": "Product being reviewed"
+      },
+      {
+        "name": "userId",
+        "type": "Long",
+        "description": "ID of the user who wrote the review"
+      },
+      {
+        "name": "userName",
+        "type": "String",
+        "description": "Name of the user who wrote the review"
+      },
+      {
+        "name": "rating",
+        "type": "int",
+        "description": "Rating given to the product (typically 1-5)"
+      },
+      {
+        "name": "title",
+        "type": "String",
+        "description": "Title of the review"
+      },
+      {
+        "name": "content",
+        "type": "String",
+        "description": "Content of the review"
+      },
+      {
+        "name": "reviewDate",
+        "type": "LocalDateTime",
+        "description": "Date and time when the review was submitted"
+      },
+      {
+        "name": "verified",
+        "type": "boolean",
+        "description": "Flag indicating if this is a verified purchase review"
+      },
+      {
+        "name": "helpfulVotes",
+        "type": "int",
+        "description": "Number of users who found this review helpful"
+      },
+      {
+        "name": "approved",
+        "type": "boolean",
+        "description": "Flag indicating if the review has been approved by moderators"
+      }
+    ],
+    "methods": [
+      {
+        "name": "isPositive",
+        "returnType": "boolean",
+        "parameters": [],
+        "description": "Checks if the review is positive (rating above 3)"
+      },
+      {
+        "name": "incrementHelpfulVotes",
+        "returnType": "void",
+        "parameters": [],
+        "description": "Increments the helpful votes counter"
+      },
+      {
+        "name": "approve",
+        "returnType": "void",
+        "parameters": [],
+        "description": "Marks the review as approved"
+      },
+      {
+        "name": "reject",
+        "returnType": "void",
+        "parameters": [],
+        "description": "Marks the review as rejected/not approved"
+      }
+    ]
+  },
+  {
+    "name": "ProductDTO",
+    "package": "com.gradlemedium200.productcatalog.dto",
+    "type": "dto",
+    "description": "Data Transfer Object for Product entities",
+    "dependencies": [
+      "lombok.Data",
+      "java.math.BigDecimal",
+      "java.util.List"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "id",
+        "type": "Long",
+        "description": "ID of the product"
+      },
+      {
+        "name": "name",
+        "type": "String",
+        "description": "Name of the product"
+      },
+      {
+        "name": "description",
+        "type": "String",
+        "description": "Detailed description of the product"
+      },
+      {
+        "name": "sku",
+        "type": "String",
+        "description": "Stock Keeping Unit - unique identifier for the product"
+      },
+      {
+        "name": "basePrice",
+        "type": "BigDecimal",
+        "description": "Base price of the product"
+      },
+      {
+        "name": "discountedPrice",
+        "type": "BigDecimal",
+        "description": "Price after applying any active discounts"
+      },
+      {
+        "name": "imageUrl",
+        "type": "String",
+        "description": "URL to the product image"
+      },
+      {
+        "name": "weight",
+        "type": "Double",
+        "description": "Weight of the product in kilograms"
+      },
+      {
+        "name": "dimensions",
+        "type": "String",
+        "description": "Physical dimensions of the product"
+      },
+      {
+        "name": "categoryId",
+        "type": "Long",
+        "description": "ID of the category this product belongs to"
+      },
+      {
+        "name": "categoryName",
+        "type": "String",
+        "description": "Name of the category this product belongs to"
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "description": "Flag indicating if the product is active"
+      },
+      {
+        "name": "averageRating",
+        "type": "Double",
+        "description": "Average rating from all reviews"
+      },
+      {
+        "name": "reviewCount",
+        "type": "Integer",
+        "description": "Number of reviews for this product"
+      },
+      {
+        "name": "inStock",
+        "type": "boolean",
+        "description": "Flag indicating if the product is in stock"
+      },
+      {
+        "name": "stockQuantity",
+        "type": "Integer",
+        "description": "Available quantity in stock"
+      }
+    ],
+    "methods": []
+  },
+  {
+    "name": "CategoryDTO",
+    "package": "com.gradlemedium200.productcatalog.dto",
+    "type": "dto",
+    "description": "Data Transfer Object for Category entities",
+    "dependencies": [
+      "lombok.Data",
+      "java.util.List"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "id",
+        "type": "Long",
+        "description": "ID of the category"
+      },
+      {
+        "name": "name",
+        "type": "String",
+        "description": "Name of the category"
+      },
+      {
+        "name": "description",
+        "type": "String",
+        "description": "Detailed description of the category"
+      },
+      {
+        "name": "imageUrl",
+        "type": "String",
+        "description": "URL to the category image"
+      },
+      {
+        "name": "parentCategoryId",
+        "type": "Long",
+        "description": "ID of the parent category"
+      },
+      {
+        "name": "parentCategoryName",
+        "type": "String",
+        "description": "Name of the parent category"
+      },
+      {
+        "name": "subCategories",
+        "type": "List<CategoryDTO>",
+        "description": "List of sub-categories"
+      },
+      {
+        "name": "productCount",
+        "type": "Integer",
+        "description": "Number of products in this category"
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "description": "Flag indicating if the category is active"
+      },
+      {
+        "name": "displayOrder",
+        "type": "int",
+        "description": "Order in which to display this category"
+      }
+    ],
+    "methods": []
+  },
+  {
+    "name": "InventoryDTO",
+    "package": "com.gradlemedium200.productcatalog.dto",
+    "type": "dto",
+    "description": "Data Transfer Object for Inventory entities",
+    "dependencies": [
+      "lombok.Data",
+      "java.time.LocalDateTime"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "id",
+        "type": "Long",
+        "description": "ID of the inventory record"
+      },
+      {
+        "name": "productId",
+        "type": "Long",
+        "description": "ID of the associated product"
+      },
+      {
+        "name": "productName",
+        "type": "String",
+        "description": "Name of the associated product"
+      },
+      {
+        "name": "productSku",
+        "type": "String",
+        "description": "SKU of the associated product"
+      },
+      {
+        "name": "quantityAvailable",
+        "type": "int",
+        "description": "Current quantity available in stock"
+      },
+      {
+        "name": "reservedQuantity",
+        "type": "int",
+        "description": "Quantity reserved for pending orders"
+      },
+      {
+        "name": "reorderPoint",
+        "type": "int",
+        "description": "Quantity at which to reorder this product"
+      },
+      {
+        "name": "reorderQuantity",
+        "type": "int",
+        "description": "Quantity to order when reordering"
+      },
+      {
+        "name": "lastRestockDate",
+        "type": "LocalDateTime",
+        "description": "Date and time of the last restock"
+      },
+      {
+        "name": "locationCode",
+        "type": "String",
+        "description": "Storage location code"
+      },
+      {
+        "name": "needsReorder",
+        "type": "boolean",
+        "description": "Flag indicating if the product needs to be reordered"
+      }
+    ],
+    "methods": []
+  },
+  {
+    "name": "SearchRequestDTO",
+    "package": "com.gradlemedium200.productcatalog.dto",
+    "type": "dto",
+    "description": "Data Transfer Object for product search requests",
+    "dependencies": [
+      "lombok.Data",
+      "java.math.BigDecimal",
+      "java.util.List"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "query",
+        "type": "String",
+        "description": "Search query string"
+      },
+      {
+        "name": "categoryId",
+        "type": "Long",
+        "description": "ID of category to filter by"
+      },
+      {
+        "name": "minPrice",
+        "type": "BigDecimal",
+        "description": "Minimum price filter"
+      },
+      {
+        "name": "maxPrice",
+        "type": "BigDecimal",
+        "description": "Maximum price filter"
+      },
+      {
+        "name": "minRating",
+        "type": "Double",
+        "description": "Minimum rating filter"
+      },
+      {
+        "name": "inStockOnly",
+        "type": "boolean",
+        "description": "Flag to filter for in-stock products only"
+      },
+      {
+        "name": "page",
+        "type": "int",
+        "description": "Page number for pagination"
+      },
+      {
+        "name": "size",
+        "type": "int",
+        "description": "Page size for pagination"
+      },
+      {
+        "name": "sortBy",
+        "type": "String",
+        "description": "Field to sort by"
+      },
+      {
+        "name": "sortDirection",
+        "type": "String",
+        "description": "Sort direction (asc or desc)"
+      },
+      {
+        "name": "tags",
+        "type": "List<String>",
+        "description": "List of tags to filter by"
+      }
+    ],
+    "methods": []
+  }
+]

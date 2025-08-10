@@ -1,0 +1,135 @@
+# Product Catalog Module Configuration
+# Application properties for the product-catalog module
+
+spring:
+  application:
+    name: product-catalog
+  
+  # Database configuration
+  datasource:
+    url: jdbc:h2:mem:productcatalogdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+    platform: h2
+  
+  # JPA/Hibernate configuration
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: none  # Schema will be created using schema.sql
+    properties:
+      hibernate:
+        format_sql: true
+        show_sql: false
+    show-sql: false
+  
+  # H2 Console configuration (for development use only)
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: false
+  
+  # Initialize database using schema.sql and data.sql
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+
+  # Cache configuration
+  cache:
+    cache-names: products, categories, inventory
+    caffeine:
+      spec: maximumSize=500,expireAfterAccess=600s
+
+server:
+  port: 8081
+  servlet:
+    context-path: /product-catalog
+
+# Logging configuration
+logging:
+  level:
+    root: INFO
+    com.gradlemedium200.productcatalog: DEBUG
+    org.hibernate.SQL: INFO
+    org.hibernate.type.descriptor.sql: INFO
+
+# Custom application properties
+product-catalog:
+  # Product related settings
+  product:
+    # Default page size for product listings
+    default-page-size: 20
+    # Maximum allowed page size
+    max-page-size: 100
+    # Enable product image caching
+    image-cache-enabled: true
+    # Product image cache timeout in seconds
+    image-cache-timeout: 3600
+  
+  # Search related settings
+  search:
+    # Minimum characters required for search
+    min-query-length: 3
+    # Maximum search results
+    max-results: 50
+    # Enable fuzzy search
+    fuzzy-search-enabled: true
+    # Fuzzy search similarity threshold (0.0-1.0)
+    fuzzy-similarity: 0.8
+  
+  # Recommendation settings
+  recommendation:
+    # Maximum recommendations to return
+    max-recommendations: 10
+    # Enable personalized recommendations
+    personalized-enabled: true
+    # Time window for viewing history (in days)
+    history-window-days: 30
+    # Minimum confidence score for recommendations (0.0-1.0)
+    min-confidence: 0.5
+  
+  # Inventory settings
+  inventory:
+    # Low stock threshold
+    low-stock-threshold: 10
+    # Enable automatic reordering
+    auto-reorder-enabled: false
+    # Auto-reorder threshold
+    auto-reorder-threshold: 5
+    # Default reorder quantity
+    default-reorder-quantity: 50
+  
+  # Reviews settings
+  reviews:
+    # Minimum review text length
+    min-review-length: 10
+    # Maximum review text length
+    max-review-length: 1000
+    # Allow anonymous reviews
+    anonymous-allowed: false
+    # Moderation required before publishing
+    moderation-required: true
+
+# Actuator endpoints for monitoring
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+  info:
+    git:
+      mode: full
+
+# Core module integration settings
+core:
+  api:
+    base-url: http://localhost:8080/core
+    timeout: 5000  # Connection timeout in milliseconds

@@ -1,0 +1,472 @@
+{
+  "module": "core",
+  "description": "Contains core domain models, data transfer objects (DTOs), common utilities, and base abstractions that are shared across other modules. This module defines the foundational entities like Product, User, Order, and common exception handlers. It includes base repository interfaces, core business interfaces, validation utilities, and other shared components that other modules depend on.",
+  "file_count": 45,
+  "module_path": "core",
+  "interfaces": {
+    "com.gradlemedium200.core.repository.BaseRepository": "Generic repository interface that defines common CRUD operations",
+    "com.gradlemedium200.core.service.BaseService": "Generic service interface that defines common business operations",
+    "com.gradlemedium200.core.validation.Validator": "Interface for validation strategies",
+    "com.gradlemedium200.core.event.EventPublisher": "Interface for publishing domain events",
+    "com.gradlemedium200.core.security.SecurityContext": "Interface defining security context operations"
+  },
+  "dependencies": {
+    "org.springframework.boot": "spring-boot-starter",
+    "org.springframework.boot": "spring-boot-starter-data-jpa",
+    "org.springframework.boot": "spring-boot-starter-validation",
+    "org.projectlombok": "lombok",
+    "com.fasterxml.jackson.core": "jackson-databind",
+    "javax.validation": "validation-api"
+  },
+  "classes": [
+    {
+      "name": "User",
+      "package": "com.gradlemedium200.core.model",
+      "type": "model",
+      "description": "Core domain entity representing a user in the system",
+      "dependencies": [],
+      "implements": [],
+      "extends": "com.gradlemedium200.core.model.BaseEntity"
+    },
+    {
+      "name": "Product",
+      "package": "com.gradlemedium200.core.model",
+      "type": "model",
+      "description": "Core domain entity representing a product in the system",
+      "dependencies": [],
+      "implements": [],
+      "extends": "com.gradlemedium200.core.model.BaseEntity"
+    },
+    {
+      "name": "Order",
+      "package": "com.gradlemedium200.core.model",
+      "type": "model",
+      "description": "Core domain entity representing an order in the system",
+      "dependencies": ["com.gradlemedium200.core.model.User", "com.gradlemedium200.core.model.Product"],
+      "implements": [],
+      "extends": "com.gradlemedium200.core.model.BaseEntity"
+    },
+    {
+      "name": "BaseEntity",
+      "package": "com.gradlemedium200.core.model",
+      "type": "model",
+      "description": "Base class for all domain entities providing common fields and functionality",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "Payment",
+      "package": "com.gradlemedium200.core.model",
+      "type": "model",
+      "description": "Core domain entity representing a payment in the system",
+      "dependencies": ["com.gradlemedium200.core.model.Order"],
+      "implements": [],
+      "extends": "com.gradlemedium200.core.model.BaseEntity"
+    },
+    {
+      "name": "UserDTO",
+      "package": "com.gradlemedium200.core.dto",
+      "type": "dto",
+      "description": "Data transfer object for User entity",
+      "dependencies": [],
+      "implements": ["java.io.Serializable"],
+      "extends": ""
+    },
+    {
+      "name": "ProductDTO",
+      "package": "com.gradlemedium200.core.dto",
+      "type": "dto",
+      "description": "Data transfer object for Product entity",
+      "dependencies": [],
+      "implements": ["java.io.Serializable"],
+      "extends": ""
+    },
+    {
+      "name": "OrderDTO",
+      "package": "com.gradlemedium200.core.dto",
+      "type": "dto",
+      "description": "Data transfer object for Order entity",
+      "dependencies": ["com.gradlemedium200.core.dto.UserDTO", "com.gradlemedium200.core.dto.ProductDTO"],
+      "implements": ["java.io.Serializable"],
+      "extends": ""
+    },
+    {
+      "name": "PaymentDTO",
+      "package": "com.gradlemedium200.core.dto",
+      "type": "dto",
+      "description": "Data transfer object for Payment entity",
+      "dependencies": ["com.gradlemedium200.core.dto.OrderDTO"],
+      "implements": ["java.io.Serializable"],
+      "extends": ""
+    },
+    {
+      "name": "BaseRepositoryImpl",
+      "package": "com.gradlemedium200.core.repository",
+      "type": "repository",
+      "description": "Generic implementation of BaseRepository interface",
+      "dependencies": [],
+      "implements": ["com.gradlemedium200.core.repository.BaseRepository"],
+      "extends": ""
+    },
+    {
+      "name": "BaseServiceImpl",
+      "package": "com.gradlemedium200.core.service",
+      "type": "service",
+      "description": "Generic implementation of BaseService interface",
+      "dependencies": ["com.gradlemedium200.core.repository.BaseRepository"],
+      "implements": ["com.gradlemedium200.core.service.BaseService"],
+      "extends": ""
+    },
+    {
+      "name": "ValidationException",
+      "package": "com.gradlemedium200.core.exception",
+      "type": "exception",
+      "description": "Exception thrown when validation fails",
+      "dependencies": [],
+      "implements": [],
+      "extends": "java.lang.RuntimeException"
+    },
+    {
+      "name": "ResourceNotFoundException",
+      "package": "com.gradlemedium200.core.exception",
+      "type": "exception",
+      "description": "Exception thrown when a requested resource is not found",
+      "dependencies": [],
+      "implements": [],
+      "extends": "java.lang.RuntimeException"
+    },
+    {
+      "name": "AuthenticationException",
+      "package": "com.gradlemedium200.core.exception",
+      "type": "exception",
+      "description": "Exception thrown when authentication fails",
+      "dependencies": [],
+      "implements": [],
+      "extends": "java.lang.RuntimeException"
+    },
+    {
+      "name": "AuthorizationException",
+      "package": "com.gradlemedium200.core.exception",
+      "type": "exception",
+      "description": "Exception thrown when authorization fails",
+      "dependencies": [],
+      "implements": [],
+      "extends": "java.lang.RuntimeException"
+    },
+    {
+      "name": "BusinessException",
+      "package": "com.gradlemedium200.core.exception",
+      "type": "exception",
+      "description": "Exception thrown when a business rule is violated",
+      "dependencies": [],
+      "implements": [],
+      "extends": "java.lang.RuntimeException"
+    },
+    {
+      "name": "StringUtils",
+      "package": "com.gradlemedium200.core.util",
+      "type": "utility",
+      "description": "Utility class for string manipulation and validation",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "DateUtils",
+      "package": "com.gradlemedium200.core.util",
+      "type": "utility",
+      "description": "Utility class for date manipulation and formatting",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "ValidationUtils",
+      "package": "com.gradlemedium200.core.util",
+      "type": "utility",
+      "description": "Utility class for common validation operations",
+      "dependencies": ["com.gradlemedium200.core.exception.ValidationException"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "JsonUtils",
+      "package": "com.gradlemedium200.core.util",
+      "type": "utility",
+      "description": "Utility class for JSON serialization and deserialization",
+      "dependencies": ["com.fasterxml.jackson.databind.ObjectMapper"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "SecurityUtils",
+      "package": "com.gradlemedium200.core.util",
+      "type": "utility",
+      "description": "Utility class for security-related operations",
+      "dependencies": ["com.gradlemedium200.core.security.SecurityContext"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "EmailValidator",
+      "package": "com.gradlemedium200.core.validation",
+      "type": "validator",
+      "description": "Validator implementation for email validation",
+      "dependencies": ["com.gradlemedium200.core.exception.ValidationException"],
+      "implements": ["com.gradlemedium200.core.validation.Validator"],
+      "extends": ""
+    },
+    {
+      "name": "PasswordValidator",
+      "package": "com.gradlemedium200.core.validation",
+      "type": "validator",
+      "description": "Validator implementation for password validation",
+      "dependencies": ["com.gradlemedium200.core.exception.ValidationException"],
+      "implements": ["com.gradlemedium200.core.validation.Validator"],
+      "extends": ""
+    },
+    {
+      "name": "UserValidator",
+      "package": "com.gradlemedium200.core.validation",
+      "type": "validator",
+      "description": "Validator implementation for user validation",
+      "dependencies": ["com.gradlemedium200.core.model.User", "com.gradlemedium200.core.exception.ValidationException"],
+      "implements": ["com.gradlemedium200.core.validation.Validator"],
+      "extends": ""
+    },
+    {
+      "name": "ProductValidator",
+      "package": "com.gradlemedium200.core.validation",
+      "type": "validator",
+      "description": "Validator implementation for product validation",
+      "dependencies": ["com.gradlemedium200.core.model.Product", "com.gradlemedium200.core.exception.ValidationException"],
+      "implements": ["com.gradlemedium200.core.validation.Validator"],
+      "extends": ""
+    },
+    {
+      "name": "OrderValidator",
+      "package": "com.gradlemedium200.core.validation",
+      "type": "validator",
+      "description": "Validator implementation for order validation",
+      "dependencies": ["com.gradlemedium200.core.model.Order", "com.gradlemedium200.core.exception.ValidationException"],
+      "implements": ["com.gradlemedium200.core.validation.Validator"],
+      "extends": ""
+    },
+    {
+      "name": "PaymentValidator",
+      "package": "com.gradlemedium200.core.validation",
+      "type": "validator",
+      "description": "Validator implementation for payment validation",
+      "dependencies": ["com.gradlemedium200.core.model.Payment", "com.gradlemedium200.core.exception.ValidationException"],
+      "implements": ["com.gradlemedium200.core.validation.Validator"],
+      "extends": ""
+    },
+    {
+      "name": "SecurityContextImpl",
+      "package": "com.gradlemedium200.core.security",
+      "type": "security",
+      "description": "Implementation of SecurityContext interface",
+      "dependencies": [],
+      "implements": ["com.gradlemedium200.core.security.SecurityContext"],
+      "extends": ""
+    },
+    {
+      "name": "JwtUtils",
+      "package": "com.gradlemedium200.core.security",
+      "type": "security",
+      "description": "Utility class for JWT token generation and validation",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "AuthenticationUtils",
+      "package": "com.gradlemedium200.core.security",
+      "type": "security",
+      "description": "Utility class for authentication-related operations",
+      "dependencies": ["com.gradlemedium200.core.exception.AuthenticationException"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "AuthorizationUtils",
+      "package": "com.gradlemedium200.core.security",
+      "type": "security",
+      "description": "Utility class for authorization-related operations",
+      "dependencies": ["com.gradlemedium200.core.exception.AuthorizationException"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "EventPublisherImpl",
+      "package": "com.gradlemedium200.core.event",
+      "type": "event",
+      "description": "Implementation of EventPublisher interface",
+      "dependencies": [],
+      "implements": ["com.gradlemedium200.core.event.EventPublisher"],
+      "extends": ""
+    },
+    {
+      "name": "DomainEvent",
+      "package": "com.gradlemedium200.core.event",
+      "type": "event",
+      "description": "Base class for all domain events",
+      "dependencies": [],
+      "implements": ["java.io.Serializable"],
+      "extends": ""
+    },
+    {
+      "name": "UserCreatedEvent",
+      "package": "com.gradlemedium200.core.event",
+      "type": "event",
+      "description": "Event fired when a user is created",
+      "dependencies": ["com.gradlemedium200.core.model.User"],
+      "implements": [],
+      "extends": "com.gradlemedium200.core.event.DomainEvent"
+    },
+    {
+      "name": "ProductCreatedEvent",
+      "package": "com.gradlemedium200.core.event",
+      "type": "event",
+      "description": "Event fired when a product is created",
+      "dependencies": ["com.gradlemedium200.core.model.Product"],
+      "implements": [],
+      "extends": "com.gradlemedium200.core.event.DomainEvent"
+    },
+    {
+      "name": "OrderCreatedEvent",
+      "package": "com.gradlemedium200.core.event",
+      "type": "event",
+      "description": "Event fired when an order is created",
+      "dependencies": ["com.gradlemedium200.core.model.Order"],
+      "implements": [],
+      "extends": "com.gradlemedium200.core.event.DomainEvent"
+    },
+    {
+      "name": "PaymentCreatedEvent",
+      "package": "com.gradlemedium200.core.event",
+      "type": "event",
+      "description": "Event fired when a payment is created",
+      "dependencies": ["com.gradlemedium200.core.model.Payment"],
+      "implements": [],
+      "extends": "com.gradlemedium200.core.event.DomainEvent"
+    },
+    {
+      "name": "LoggingAspect",
+      "package": "com.gradlemedium200.core.aop",
+      "type": "aspect",
+      "description": "Aspect for logging method calls and exceptions",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "TransactionAspect",
+      "package": "com.gradlemedium200.core.aop",
+      "type": "aspect",
+      "description": "Aspect for transaction management",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "SecurityAspect",
+      "package": "com.gradlemedium200.core.aop",
+      "type": "aspect",
+      "description": "Aspect for security checks",
+      "dependencies": ["com.gradlemedium200.core.security.SecurityContext", "com.gradlemedium200.core.exception.AuthorizationException"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "ExceptionTranslator",
+      "package": "com.gradlemedium200.core.exception",
+      "type": "handler",
+      "description": "Class for translating exceptions to appropriate HTTP responses",
+      "dependencies": [
+        "com.gradlemedium200.core.exception.ValidationException",
+        "com.gradlemedium200.core.exception.ResourceNotFoundException",
+        "com.gradlemedium200.core.exception.AuthenticationException",
+        "com.gradlemedium200.core.exception.AuthorizationException"
+      ],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "CoreConfiguration",
+      "package": "com.gradlemedium200.core.config",
+      "type": "configuration",
+      "description": "Spring configuration class for core module",
+      "dependencies": [
+        "com.gradlemedium200.core.security.SecurityContextImpl",
+        "com.gradlemedium200.core.event.EventPublisherImpl"
+      ],
+      "implements": [],
+      "extends": ""
+    }
+  ],
+  "configFiles": [
+    {
+      "path": "core/build.gradle",
+      "description": "Build file for the core module"
+    },
+    {
+      "path": "core/src/main/resources/application-core.properties",
+      "description": "Configuration properties for the core module"
+    },
+    {
+      "path": "core/src/main/resources/META-INF/spring.factories",
+      "description": "Spring factories configuration file for auto-configuration"
+    }
+  ],
+  "generationOrder": [
+    "com.gradlemedium200.core.model.BaseEntity",
+    "com.gradlemedium200.core.model.User",
+    "com.gradlemedium200.core.model.Product",
+    "com.gradlemedium200.core.model.Order",
+    "com.gradlemedium200.core.model.Payment",
+    "com.gradlemedium200.core.dto.UserDTO",
+    "com.gradlemedium200.core.dto.ProductDTO",
+    "com.gradlemedium200.core.dto.OrderDTO",
+    "com.gradlemedium200.core.dto.PaymentDTO",
+    "com.gradlemedium200.core.exception.ValidationException",
+    "com.gradlemedium200.core.exception.ResourceNotFoundException",
+    "com.gradlemedium200.core.exception.AuthenticationException",
+    "com.gradlemedium200.core.exception.AuthorizationException",
+    "com.gradlemedium200.core.exception.BusinessException",
+    "com.gradlemedium200.core.util.StringUtils",
+    "com.gradlemedium200.core.util.DateUtils",
+    "com.gradlemedium200.core.util.ValidationUtils",
+    "com.gradlemedium200.core.util.JsonUtils",
+    "com.gradlemedium200.core.util.SecurityUtils",
+    "com.gradlemedium200.core.validation.Validator",
+    "com.gradlemedium200.core.validation.EmailValidator",
+    "com.gradlemedium200.core.validation.PasswordValidator",
+    "com.gradlemedium200.core.validation.UserValidator",
+    "com.gradlemedium200.core.validation.ProductValidator",
+    "com.gradlemedium200.core.validation.OrderValidator",
+    "com.gradlemedium200.core.validation.PaymentValidator",
+    "com.gradlemedium200.core.security.SecurityContext",
+    "com.gradlemedium200.core.security.SecurityContextImpl",
+    "com.gradlemedium200.core.security.JwtUtils",
+    "com.gradlemedium200.core.security.AuthenticationUtils",
+    "com.gradlemedium200.core.security.AuthorizationUtils",
+    "com.gradlemedium200.core.event.DomainEvent",
+    "com.gradlemedium200.core.event.UserCreatedEvent",
+    "com.gradlemedium200.core.event.ProductCreatedEvent",
+    "com.gradlemedium200.core.event.OrderCreatedEvent",
+    "com.gradlemedium200.core.event.PaymentCreatedEvent",
+    "com.gradlemedium200.core.event.EventPublisher",
+    "com.gradlemedium200.core.event.EventPublisherImpl",
+    "com.gradlemedium200.core.repository.BaseRepository",
+    "com.gradlemedium200.core.repository.BaseRepositoryImpl",
+    "com.gradlemedium200.core.service.BaseService",
+    "com.gradlemedium200.core.service.BaseServiceImpl",
+    "com.gradlemedium200.core.aop.LoggingAspect",
+    "com.gradlemedium200.core.aop.TransactionAspect",
+    "com.gradlemedium200.core.aop.SecurityAspect",
+    "com.gradlemedium200.core.exception.ExceptionTranslator",
+    "com.gradlemedium200.core.config.CoreConfiguration"
+  ]
+}

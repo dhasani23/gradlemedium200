@@ -1,0 +1,589 @@
+[
+    {
+        "name": "PaymentStrategyFactory",
+        "package": "com.gradlemedium200.payment.factory",
+        "type": "factory",
+        "description": "Factory that creates appropriate payment strategy based on payment details and configuration",
+        "dependencies": [
+            "com.gradlemedium200.payment.api.PaymentStrategy",
+            "com.gradlemedium200.payment.strategy.DefaultPaymentStrategy",
+            "com.gradlemedium200.payment.strategy.RetryPaymentStrategy",
+            "com.gradlemedium200.payment.model.Payment",
+            "com.gradlemedium200.payment.model.PaymentMethod",
+            "org.springframework.stereotype.Component"
+        ],
+        "fields": [
+            {
+                "name": "defaultStrategy",
+                "type": "DefaultPaymentStrategy",
+                "description": "Default payment strategy implementation"
+            },
+            {
+                "name": "retryStrategy",
+                "type": "RetryPaymentStrategy",
+                "description": "Retry payment strategy implementation"
+            },
+            {
+                "name": "strategyMap",
+                "type": "Map<PaymentMethod, PaymentStrategy>",
+                "description": "Map of payment methods to specialized strategies"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getStrategyForPayment",
+                "returnType": "PaymentStrategy",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    },
+                    {
+                        "name": "enableRetry",
+                        "type": "boolean"
+                    }
+                ],
+                "description": "Gets the appropriate strategy for processing a payment"
+            },
+            {
+                "name": "registerStrategy",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "paymentMethod",
+                        "type": "PaymentMethod"
+                    },
+                    {
+                        "name": "strategy",
+                        "type": "PaymentStrategy"
+                    }
+                ],
+                "description": "Registers a specialized strategy for a specific payment method"
+            }
+        ]
+    },
+    {
+        "name": "PaymentValidator",
+        "package": "com.gradlemedium200.payment.validation",
+        "type": "validator",
+        "description": "Validator for payment requests that ensures data integrity and business rules",
+        "dependencies": [
+            "com.gradlemedium200.payment.dto.PaymentRequest",
+            "com.gradlemedium200.core.exception.ValidationException",
+            "org.springframework.stereotype.Component"
+        ],
+        "fields": [],
+        "methods": [
+            {
+                "name": "validate",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "PaymentRequest"
+                    }
+                ],
+                "description": "Validates a payment request and throws exception if invalid"
+            },
+            {
+                "name": "validateAmount",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Validates that the payment amount is positive and non-null"
+            },
+            {
+                "name": "validateCurrency",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "currency",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates that the currency is supported and properly formatted"
+            },
+            {
+                "name": "validatePaymentDetails",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "paymentMethod",
+                        "type": "PaymentMethod"
+                    },
+                    {
+                        "name": "paymentDetails",
+                        "type": "Map<String, String>"
+                    }
+                ],
+                "description": "Validates that the payment details are appropriate for the payment method"
+            }
+        ]
+    },
+    {
+        "name": "PaymentEvent",
+        "package": "com.gradlemedium200.payment.event",
+        "type": "event",
+        "description": "Event class for payment status changes and notifications",
+        "dependencies": [
+            "com.gradlemedium200.payment.model.Payment",
+            "org.springframework.context.ApplicationEvent"
+        ],
+        "implements": [],
+        "extends": "org.springframework.context.ApplicationEvent",
+        "fields": [
+            {
+                "name": "payment",
+                "type": "Payment",
+                "description": "The payment associated with this event"
+            },
+            {
+                "name": "eventType",
+                "type": "PaymentEventType",
+                "description": "Type of payment event (CREATED, PROCESSED, FAILED, REFUNDED)"
+            },
+            {
+                "name": "timestamp",
+                "type": "LocalDateTime",
+                "description": "When the event occurred"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getPayment",
+                "returnType": "Payment",
+                "parameters": [],
+                "description": "Returns the payment associated with this event"
+            },
+            {
+                "name": "getEventType",
+                "returnType": "PaymentEventType",
+                "parameters": [],
+                "description": "Returns the type of this event"
+            },
+            {
+                "name": "getTimestamp",
+                "returnType": "LocalDateTime",
+                "parameters": [],
+                "description": "Returns the timestamp when this event occurred"
+            }
+        ]
+    },
+    {
+        "name": "PaymentEventPublisher",
+        "package": "com.gradlemedium200.payment.event",
+        "type": "event",
+        "description": "Publisher for payment-related events that other services can subscribe to",
+        "dependencies": [
+            "com.gradlemedium200.payment.event.PaymentEvent",
+            "com.gradlemedium200.payment.model.Payment",
+            "org.springframework.context.ApplicationEventPublisher",
+            "org.springframework.stereotype.Component"
+        ],
+        "implements": [],
+        "fields": [
+            {
+                "name": "eventPublisher",
+                "type": "ApplicationEventPublisher",
+                "description": "Spring's event publisher"
+            }
+        ],
+        "methods": [
+            {
+                "name": "publishPaymentCreated",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    }
+                ],
+                "description": "Publishes a payment created event"
+            },
+            {
+                "name": "publishPaymentProcessed",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    }
+                ],
+                "description": "Publishes a payment processed event"
+            },
+            {
+                "name": "publishPaymentFailed",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    },
+                    {
+                        "name": "errorMessage",
+                        "type": "String"
+                    }
+                ],
+                "description": "Publishes a payment failed event"
+            },
+            {
+                "name": "publishPaymentRefunded",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Publishes a payment refunded event"
+            }
+        ]
+    },
+    {
+        "name": "PaymentProcessorImpl",
+        "package": "com.gradlemedium200.payment.service",
+        "type": "service",
+        "description": "Implementation of payment processor that handles the core payment processing logic",
+        "dependencies": [
+            "com.gradlemedium200.payment.api.PaymentProcessor",
+            "com.gradlemedium200.payment.api.PaymentGateway",
+            "com.gradlemedium200.payment.factory.GatewayFactory",
+            "com.gradlemedium200.payment.model.Payment",
+            "com.gradlemedium200.payment.model.Transaction",
+            "com.gradlemedium200.payment.factory.PaymentStrategyFactory",
+            "org.springframework.stereotype.Service"
+        ],
+        "implements": ["com.gradlemedium200.payment.api.PaymentProcessor"],
+        "fields": [
+            {
+                "name": "gatewayFactory",
+                "type": "GatewayFactory",
+                "description": "Factory for creating payment gateways"
+            },
+            {
+                "name": "strategyFactory",
+                "type": "PaymentStrategyFactory",
+                "description": "Factory for creating payment strategies"
+            }
+        ],
+        "methods": [
+            {
+                "name": "processPayment",
+                "returnType": "Transaction",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    },
+                    {
+                        "name": "paymentDetails",
+                        "type": "Map<String, String>"
+                    }
+                ],
+                "description": "Processes a payment using the appropriate strategy and gateway"
+            },
+            {
+                "name": "verifyPayment",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "transaction",
+                        "type": "Transaction"
+                    }
+                ],
+                "description": "Verifies a payment with the appropriate gateway"
+            },
+            {
+                "name": "refundPayment",
+                "returnType": "Transaction",
+                "parameters": [
+                    {
+                        "name": "transaction",
+                        "type": "Transaction"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Refunds a payment through the appropriate gateway"
+            }
+        ]
+    },
+    {
+        "name": "TransactionManagerImpl",
+        "package": "com.gradlemedium200.payment.service",
+        "type": "service",
+        "description": "Implementation of transaction manager that handles recording and querying transactions",
+        "dependencies": [
+            "com.gradlemedium200.payment.api.TransactionManager",
+            "com.gradlemedium200.payment.model.Transaction",
+            "com.gradlemedium200.payment.model.TransactionStatus",
+            "com.gradlemedium200.payment.model.Payment",
+            "com.gradlemedium200.payment.repository.TransactionRepository",
+            "org.springframework.stereotype.Service"
+        ],
+        "implements": ["com.gradlemedium200.payment.api.TransactionManager"],
+        "fields": [
+            {
+                "name": "transactionRepository",
+                "type": "TransactionRepository",
+                "description": "Repository for transaction data persistence"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createTransaction",
+                "returnType": "Transaction",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    },
+                    {
+                        "name": "gatewayName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates and persists a new transaction record for a payment"
+            },
+            {
+                "name": "updateTransaction",
+                "returnType": "Transaction",
+                "parameters": [
+                    {
+                        "name": "transaction",
+                        "type": "Transaction"
+                    }
+                ],
+                "description": "Updates an existing transaction record"
+            },
+            {
+                "name": "findTransactionById",
+                "returnType": "Transaction",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds a transaction by its ID"
+            },
+            {
+                "name": "findTransactionsByPayment",
+                "returnType": "List<Transaction>",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    }
+                ],
+                "description": "Finds all transactions for a specific payment"
+            },
+            {
+                "name": "findTransactionByGatewayId",
+                "returnType": "Transaction",
+                "parameters": [
+                    {
+                        "name": "gatewayTransactionId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds a transaction by its gateway transaction ID"
+            }
+        ]
+    },
+    {
+        "name": "PaymentServiceImpl",
+        "package": "com.gradlemedium200.payment.service",
+        "type": "service",
+        "description": "Main implementation of the payment service interface that orchestrates payment processing workflows",
+        "dependencies": [
+            "com.gradlemedium200.payment.api.PaymentService",
+            "com.gradlemedium200.payment.api.PaymentProcessor",
+            "com.gradlemedium200.payment.api.TransactionManager",
+            "com.gradlemedium200.payment.model.Payment",
+            "com.gradlemedium200.payment.model.PaymentStatus",
+            "com.gradlemedium200.payment.model.Transaction",
+            "com.gradlemedium200.payment.repository.PaymentRepository",
+            "com.gradlemedium200.payment.dto.PaymentRequest",
+            "com.gradlemedium200.payment.dto.PaymentResponse",
+            "com.gradlemedium200.payment.validation.PaymentValidator",
+            "com.gradlemedium200.payment.event.PaymentEventPublisher",
+            "com.gradlemedium200.core.exception.BusinessException",
+            "org.springframework.stereotype.Service"
+        ],
+        "implements": ["com.gradlemedium200.payment.api.PaymentService"],
+        "fields": [
+            {
+                "name": "paymentProcessor",
+                "type": "PaymentProcessor",
+                "description": "Processor for payment operations"
+            },
+            {
+                "name": "transactionManager",
+                "type": "TransactionManager",
+                "description": "Manager for transaction records"
+            },
+            {
+                "name": "paymentRepository",
+                "type": "PaymentRepository",
+                "description": "Repository for payment data persistence"
+            },
+            {
+                "name": "paymentValidator",
+                "type": "PaymentValidator",
+                "description": "Validator for payment requests"
+            },
+            {
+                "name": "eventPublisher",
+                "type": "PaymentEventPublisher",
+                "description": "Publisher for payment-related events"
+            }
+        ],
+        "methods": [
+            {
+                "name": "processPayment",
+                "returnType": "PaymentResponse",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "PaymentRequest"
+                    }
+                ],
+                "description": "Processes a payment request and returns a response"
+            },
+            {
+                "name": "getPaymentStatus",
+                "returnType": "PaymentResponse",
+                "parameters": [
+                    {
+                        "name": "paymentId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Gets the current status of a payment"
+            },
+            {
+                "name": "refundPayment",
+                "returnType": "PaymentResponse",
+                "parameters": [
+                    {
+                        "name": "paymentId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Processes a refund for a payment"
+            },
+            {
+                "name": "getPaymentsByOrderId",
+                "returnType": "List<Payment>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Retrieves all payments associated with an order"
+            },
+            {
+                "name": "updatePaymentStatus",
+                "returnType": "Payment",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    },
+                    {
+                        "name": "status",
+                        "type": "PaymentStatus"
+                    }
+                ],
+                "description": "Updates a payment's status and publishes appropriate events"
+            }
+        ]
+    },
+    {
+        "name": "PaymentController",
+        "package": "com.gradlemedium200.payment.controller",
+        "type": "controller",
+        "description": "REST controller that exposes payment processing endpoints",
+        "dependencies": [
+            "com.gradlemedium200.payment.api.PaymentService",
+            "com.gradlemedium200.payment.dto.PaymentRequest",
+            "com.gradlemedium200.payment.dto.PaymentResponse",
+            "com.gradlemedium200.payment.model.Payment",
+            "org.springframework.web.bind.annotation.*",
+            "org.springframework.http.ResponseEntity"
+        ],
+        "fields": [
+            {
+                "name": "paymentService",
+                "type": "PaymentService",
+                "description": "Service for payment operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "processPayment",
+                "returnType": "ResponseEntity<PaymentResponse>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "PaymentRequest"
+                    }
+                ],
+                "description": "REST endpoint for processing payments"
+            },
+            {
+                "name": "getPaymentStatus",
+                "returnType": "ResponseEntity<PaymentResponse>",
+                "parameters": [
+                    {
+                        "name": "paymentId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "REST endpoint for retrieving payment status"
+            },
+            {
+                "name": "refundPayment",
+                "returnType": "ResponseEntity<PaymentResponse>",
+                "parameters": [
+                    {
+                        "name": "paymentId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "REST endpoint for refunding payments"
+            },
+            {
+                "name": "getPaymentsByOrder",
+                "returnType": "ResponseEntity<List<Payment>>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "REST endpoint for retrieving payments by order ID"
+            }
+        ]
+    }
+]

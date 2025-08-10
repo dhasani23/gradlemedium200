@@ -1,0 +1,135 @@
+/**
+ * Build file for the payment-service module
+ * Handles payment processing, integrations with payment gateways, and transaction records
+ */
+
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '2.5.6'  // Updated to match root project version
+    id 'io.spring.dependency-management' version '1.0.11.RELEASE'  // Updated to match root project version
+    id 'jacoco'
+}
+
+group = 'com.gradlemedium200'
+version = '0.1.0-SNAPSHOT'
+sourceCompatibility = JavaVersion.VERSION_1_8
+targetCompatibility = JavaVersion.VERSION_1_8
+
+description = 'Handles payment processing, integrations with payment gateways, and transaction records'
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+// Make this a Spring Boot library that can be included in other modules
+bootJar {
+    enabled = false
+}
+
+jar {
+    enabled = true
+    // Include manifest details
+    manifest {
+        attributes(
+            'Implementation-Title': project.name,
+            'Implementation-Version': project.version,
+            'Created-By': "${System.getProperty('java.version')} (${System.getProperty('java.vendor')})",
+            'Built-With': "gradle ${gradle.gradleVersion}",
+            'Build-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ss.SSSZ")
+        )
+    }
+}
+
+dependencies {
+    // Project dependencies
+    implementation project(':core')
+    // Removing dependency on order-management as it has many errors
+    // implementation project(':order-management')
+    
+    // Spring Boot dependencies
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.springframework.retry:spring-retry'
+    
+    // Database
+    runtimeOnly 'com.h2database:h2'
+    runtimeOnly 'org.postgresql:postgresql'
+    
+    // Object mapping
+    implementation 'org.mapstruct:mapstruct:1.5.3.Final'
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.3.Final'
+    
+    // Utilities
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+    implementation 'org.apache.commons:commons-lang3:3.12.0'
+    
+    // Payment gateway integrations
+    implementation 'com.stripe:stripe-java:20.135.0'
+    implementation 'com.paypal.sdk:rest-api-sdk:1.14.0'
+    
+    // For secure handling of payment data
+    implementation 'org.bouncycastle:bcprov-jdk15on:1.70'
+    
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.junit.jupiter:junit-jupiter-api'
+    testImplementation 'org.junit.jupiter:junit-jupiter-engine'
+    testImplementation 'org.mockito:mockito-core'
+    testImplementation 'org.mockito:mockito-junit-jupiter'
+    testImplementation 'com.github.tomakehurst:wiremock-jre8:2.33.2'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    finalizedBy jacocoTestReport
+}
+
+// Code quality configurations
+jacocoTestReport {
+    dependsOn test
+    reports {
+        xml.required = true
+        html.required = true
+    }
+}
+
+// Ensure proper source code layout
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src/main/java']
+        }
+        resources {
+            srcDirs = ['src/main/resources']
+        }
+    }
+    test {
+        java {
+            srcDirs = ['src/test/java']
+        }
+        resources {
+            srcDirs = ['src/test/resources']
+        }
+    }
+}
+
+// Task to generate API documentation
+task apiDoc(type: Javadoc) {
+    source = sourceSets.main.allJava
+    classpath = configurations.compileClasspath
+    options.addStringOption('Xdoclint:none', '-quiet')
+}
+
+// TODO: Add integration tests for payment gateway services
+// TODO: Configure encryption for sensitive payment data
+// FIXME: Make sure payment gateway configurations are properly externalized

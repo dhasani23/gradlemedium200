@@ -1,0 +1,707 @@
+[
+  {
+    "name": "ValidationUtils",
+    "package": "com.gradlemedium200.core.util",
+    "type": "utility",
+    "description": "Utility class for common validation operations",
+    "dependencies": ["com.gradlemedium200.core.exception.ValidationException"],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "validateNotNull",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "object",
+            "type": "Object"
+          },
+          {
+            "name": "fieldName",
+            "type": "String"
+          }
+        ],
+        "description": "Validate that an object is not null"
+      },
+      {
+        "name": "validateNotEmpty",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "str",
+            "type": "String"
+          },
+          {
+            "name": "fieldName",
+            "type": "String"
+          }
+        ],
+        "description": "Validate that a string is not empty"
+      },
+      {
+        "name": "validateNotBlank",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "str",
+            "type": "String"
+          },
+          {
+            "name": "fieldName",
+            "type": "String"
+          }
+        ],
+        "description": "Validate that a string is not blank"
+      },
+      {
+        "name": "validateEmail",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "email",
+            "type": "String"
+          }
+        ],
+        "description": "Validate that a string is a valid email address"
+      },
+      {
+        "name": "validateMinLength",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "str",
+            "type": "String"
+          },
+          {
+            "name": "fieldName",
+            "type": "String"
+          },
+          {
+            "name": "minLength",
+            "type": "int"
+          }
+        ],
+        "description": "Validate that a string has at least the specified length"
+      },
+      {
+        "name": "validateMaxLength",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "str",
+            "type": "String"
+          },
+          {
+            "name": "fieldName",
+            "type": "String"
+          },
+          {
+            "name": "maxLength",
+            "type": "int"
+          }
+        ],
+        "description": "Validate that a string does not exceed the specified length"
+      },
+      {
+        "name": "validateRegex",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "str",
+            "type": "String"
+          },
+          {
+            "name": "fieldName",
+            "type": "String"
+          },
+          {
+            "name": "regex",
+            "type": "String"
+          }
+        ],
+        "description": "Validate that a string matches the specified regular expression"
+      }
+    ]
+  },
+  {
+    "name": "JsonUtils",
+    "package": "com.gradlemedium200.core.util",
+    "type": "utility",
+    "description": "Utility class for JSON serialization and deserialization",
+    "dependencies": ["com.fasterxml.jackson.databind.ObjectMapper"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "objectMapper",
+        "type": "com.fasterxml.jackson.databind.ObjectMapper",
+        "description": "ObjectMapper instance for JSON operations"
+      }
+    ],
+    "methods": [
+      {
+        "name": "toJson",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "object",
+            "type": "Object"
+          }
+        ],
+        "description": "Convert an object to a JSON string"
+      },
+      {
+        "name": "fromJson",
+        "returnType": "T",
+        "parameters": [
+          {
+            "name": "json",
+            "type": "String"
+          },
+          {
+            "name": "clazz",
+            "type": "Class<T>"
+          }
+        ],
+        "description": "Convert a JSON string to an object of the specified class"
+      },
+      {
+        "name": "fromJsonToList",
+        "returnType": "List<T>",
+        "parameters": [
+          {
+            "name": "json",
+            "type": "String"
+          },
+          {
+            "name": "elementType",
+            "type": "Class<T>"
+          }
+        ],
+        "description": "Convert a JSON string to a list of objects of the specified class"
+      },
+      {
+        "name": "fromJsonToMap",
+        "returnType": "Map<K, V>",
+        "parameters": [
+          {
+            "name": "json",
+            "type": "String"
+          },
+          {
+            "name": "keyType",
+            "type": "Class<K>"
+          },
+          {
+            "name": "valueType",
+            "type": "Class<V>"
+          }
+        ],
+        "description": "Convert a JSON string to a map with keys and values of the specified classes"
+      }
+    ]
+  },
+  {
+    "name": "SecurityUtils",
+    "package": "com.gradlemedium200.core.util",
+    "type": "utility",
+    "description": "Utility class for security-related operations",
+    "dependencies": ["com.gradlemedium200.core.security.SecurityContext"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "securityContext",
+        "type": "com.gradlemedium200.core.security.SecurityContext",
+        "description": "Security context for accessing security information"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getCurrentUsername",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the username of the currently authenticated user"
+      },
+      {
+        "name": "isAuthenticated",
+        "returnType": "boolean",
+        "parameters": [],
+        "description": "Check if the current user is authenticated"
+      },
+      {
+        "name": "hasRole",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "role",
+            "type": "String"
+          }
+        ],
+        "description": "Check if the current user has the specified role"
+      },
+      {
+        "name": "requireAuthentication",
+        "returnType": "void",
+        "parameters": [],
+        "description": "Require that the current user is authenticated"
+      },
+      {
+        "name": "requireRole",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "role",
+            "type": "String"
+          }
+        ],
+        "description": "Require that the current user has the specified role"
+      },
+      {
+        "name": "hashPassword",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "password",
+            "type": "String"
+          }
+        ],
+        "description": "Hash a password using a secure hashing algorithm"
+      },
+      {
+        "name": "verifyPassword",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "plainPassword",
+            "type": "String"
+          },
+          {
+            "name": "hashedPassword",
+            "type": "String"
+          }
+        ],
+        "description": "Verify that a plain text password matches a hashed password"
+      }
+    ]
+  },
+  {
+    "name": "Validator",
+    "package": "com.gradlemedium200.core.validation",
+    "type": "validator",
+    "description": "Interface for validation strategies",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "validate",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "object",
+            "type": "Object"
+          }
+        ],
+        "description": "Validate an object and throw a ValidationException if validation fails"
+      },
+      {
+        "name": "isValid",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "object",
+            "type": "Object"
+          }
+        ],
+        "description": "Check if an object is valid without throwing an exception"
+      }
+    ]
+  },
+  {
+    "name": "EmailValidator",
+    "package": "com.gradlemedium200.core.validation",
+    "type": "validator",
+    "description": "Validator implementation for email validation",
+    "dependencies": ["com.gradlemedium200.core.exception.ValidationException"],
+    "implements": ["com.gradlemedium200.core.validation.Validator"],
+    "extends": "",
+    "fields": [
+      {
+        "name": "EMAIL_PATTERN",
+        "type": "java.util.regex.Pattern",
+        "description": "Regular expression pattern for email validation"
+      }
+    ],
+    "methods": [
+      {
+        "name": "validate",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "object",
+            "type": "Object"
+          }
+        ],
+        "description": "Validate an email and throw a ValidationException if validation fails"
+      },
+      {
+        "name": "isValid",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "object",
+            "type": "Object"
+          }
+        ],
+        "description": "Check if an email is valid without throwing an exception"
+      }
+    ]
+  },
+  {
+    "name": "PasswordValidator",
+    "package": "com.gradlemedium200.core.validation",
+    "type": "validator",
+    "description": "Validator implementation for password validation",
+    "dependencies": ["com.gradlemedium200.core.exception.ValidationException"],
+    "implements": ["com.gradlemedium200.core.validation.Validator"],
+    "extends": "",
+    "fields": [
+      {
+        "name": "MIN_LENGTH",
+        "type": "int",
+        "description": "Minimum password length"
+      },
+      {
+        "name": "REQUIRE_UPPERCASE",
+        "type": "boolean",
+        "description": "Flag indicating if uppercase letters are required"
+      },
+      {
+        "name": "REQUIRE_LOWERCASE",
+        "type": "boolean",
+        "description": "Flag indicating if lowercase letters are required"
+      },
+      {
+        "name": "REQUIRE_DIGIT",
+        "type": "boolean",
+        "description": "Flag indicating if digits are required"
+      },
+      {
+        "name": "REQUIRE_SPECIAL_CHAR",
+        "type": "boolean",
+        "description": "Flag indicating if special characters are required"
+      }
+    ],
+    "methods": [
+      {
+        "name": "validate",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "object",
+            "type": "Object"
+          }
+        ],
+        "description": "Validate a password and throw a ValidationException if validation fails"
+      },
+      {
+        "name": "isValid",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "object",
+            "type": "Object"
+          }
+        ],
+        "description": "Check if a password is valid without throwing an exception"
+      }
+    ]
+  },
+  {
+    "name": "UserValidator",
+    "package": "com.gradlemedium200.core.validation",
+    "type": "validator",
+    "description": "Validator implementation for user validation",
+    "dependencies": ["com.gradlemedium200.core.model.User", "com.gradlemedium200.core.exception.ValidationException"],
+    "implements": ["com.gradlemedium200.core.validation.Validator"],
+    "extends": "",
+    "fields": [
+      {
+        "name": "emailValidator",
+        "type": "com.gradlemedium200.core.validation.EmailValidator",
+        "description": "Validator for email validation"
+      },
+      {
+        "name": "passwordValidator",
+        "type": "com.gradlemedium200.core.validation.PasswordValidator",
+        "description": "Validator for password validation"
+      }
+    ],
+    "methods": [
+      {
+        "name": "validate",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "object",
+            "type": "Object"
+          }
+        ],
+        "description": "Validate a user and throw a ValidationException if validation fails"
+      },
+      {
+        "name": "isValid",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "object",
+            "type": "Object"
+          }
+        ],
+        "description": "Check if a user is valid without throwing an exception"
+      },
+      {
+        "name": "validateUsername",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "username",
+            "type": "String"
+          }
+        ],
+        "description": "Validate a username and throw a ValidationException if validation fails"
+      }
+    ]
+  },
+  {
+    "name": "ProductValidator",
+    "package": "com.gradlemedium200.core.validation",
+    "type": "validator",
+    "description": "Validator implementation for product validation",
+    "dependencies": ["com.gradlemedium200.core.model.Product", "com.gradlemedium200.core.exception.ValidationException"],
+    "implements": ["com.gradlemedium200.core.validation.Validator"],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "validate",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "object",
+            "type": "Object"
+          }
+        ],
+        "description": "Validate a product and throw a ValidationException if validation fails"
+      },
+      {
+        "name": "isValid",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "object",
+            "type": "Object"
+          }
+        ],
+        "description": "Check if a product is valid without throwing an exception"
+      },
+      {
+        "name": "validatePrice",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "price",
+            "type": "java.math.BigDecimal"
+          }
+        ],
+        "description": "Validate a product price and throw a ValidationException if validation fails"
+      },
+      {
+        "name": "validateSku",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "sku",
+            "type": "String"
+          }
+        ],
+        "description": "Validate a product SKU and throw a ValidationException if validation fails"
+      }
+    ]
+  },
+  {
+    "name": "OrderValidator",
+    "package": "com.gradlemedium200.core.validation",
+    "type": "validator",
+    "description": "Validator implementation for order validation",
+    "dependencies": ["com.gradlemedium200.core.model.Order", "com.gradlemedium200.core.exception.ValidationException"],
+    "implements": ["com.gradlemedium200.core.validation.Validator"],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "validate",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "object",
+            "type": "Object"
+          }
+        ],
+        "description": "Validate an order and throw a ValidationException if validation fails"
+      },
+      {
+        "name": "isValid",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "object",
+            "type": "Object"
+          }
+        ],
+        "description": "Check if an order is valid without throwing an exception"
+      },
+      {
+        "name": "validateItems",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "items",
+            "type": "java.util.List<OrderItem>"
+          }
+        ],
+        "description": "Validate order items and throw a ValidationException if validation fails"
+      },
+      {
+        "name": "validateAddress",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "address",
+            "type": "String"
+          },
+          {
+            "name": "fieldName",
+            "type": "String"
+          }
+        ],
+        "description": "Validate an address and throw a ValidationException if validation fails"
+      }
+    ]
+  },
+  {
+    "name": "PaymentValidator",
+    "package": "com.gradlemedium200.core.validation",
+    "type": "validator",
+    "description": "Validator implementation for payment validation",
+    "dependencies": ["com.gradlemedium200.core.model.Payment", "com.gradlemedium200.core.exception.ValidationException"],
+    "implements": ["com.gradlemedium200.core.validation.Validator"],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "validate",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "object",
+            "type": "Object"
+          }
+        ],
+        "description": "Validate a payment and throw a ValidationException if validation fails"
+      },
+      {
+        "name": "isValid",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "object",
+            "type": "Object"
+          }
+        ],
+        "description": "Check if a payment is valid without throwing an exception"
+      },
+      {
+        "name": "validateAmount",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "amount",
+            "type": "java.math.BigDecimal"
+          }
+        ],
+        "description": "Validate a payment amount and throw a ValidationException if validation fails"
+      },
+      {
+        "name": "validatePaymentMethod",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "paymentMethod",
+            "type": "String"
+          }
+        ],
+        "description": "Validate a payment method and throw a ValidationException if validation fails"
+      }
+    ]
+  },
+  {
+    "name": "SecurityContext",
+    "package": "com.gradlemedium200.core.security",
+    "type": "security",
+    "description": "Interface defining security context operations",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "getCurrentUsername",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the username of the currently authenticated user"
+      },
+      {
+        "name": "isAuthenticated",
+        "returnType": "boolean",
+        "parameters": [],
+        "description": "Check if the current user is authenticated"
+      },
+      {
+        "name": "hasRole",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "role",
+            "type": "String"
+          }
+        ],
+        "description": "Check if the current user has the specified role"
+      },
+      {
+        "name": "authenticate",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "username",
+            "type": "String"
+          },
+          {
+            "name": "password",
+            "type": "String"
+          }
+        ],
+        "description": "Authenticate a user with the specified username and password"
+      },
+      {
+        "name": "logout",
+        "returnType": "void",
+        "parameters": [],
+        "description": "Log out the current user"
+      }
+    ]
+  }
+]

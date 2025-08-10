@@ -1,0 +1,590 @@
+[
+    {
+        "name": "RoleRepository",
+        "package": "com.gradlemedium200.usermanagement.repository",
+        "type": "repository",
+        "description": "Repository interface for Role entities",
+        "dependencies": ["com.gradlemedium200.usermanagement.model.Role", "org.springframework.data.jpa.repository.JpaRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByName",
+                "returnType": "Role",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds a role by name"
+            },
+            {
+                "name": "existsByName",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if a role exists with the given name"
+            }
+        ]
+    },
+    {
+        "name": "PermissionRepository",
+        "package": "com.gradlemedium200.usermanagement.repository",
+        "type": "repository",
+        "description": "Repository interface for Permission entities",
+        "dependencies": ["com.gradlemedium200.usermanagement.model.Permission", "org.springframework.data.jpa.repository.JpaRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByName",
+                "returnType": "Permission",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds a permission by name"
+            },
+            {
+                "name": "findByResourceTypeAndAction",
+                "returnType": "Permission",
+                "parameters": [
+                    {
+                        "name": "resourceType",
+                        "type": "String"
+                    },
+                    {
+                        "name": "action",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds a permission by resource type and action"
+            },
+            {
+                "name": "existsByName",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if a permission exists with the given name"
+            }
+        ]
+    },
+    {
+        "name": "UserProfileRepositoryImpl",
+        "package": "com.gradlemedium200.usermanagement.repository",
+        "type": "repository",
+        "description": "Implementation of the UserProfileRepository interface",
+        "dependencies": ["com.gradlemedium200.usermanagement.model.UserProfile", "com.gradlemedium200.usermanagement.repository.UserProfileRepository", "org.springframework.data.jpa.repository.JpaRepository"],
+        "implements": ["com.gradlemedium200.usermanagement.repository.UserProfileRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByUserId",
+                "returnType": "UserProfile",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds a user profile by user ID"
+            },
+            {
+                "name": "findByUserUsername",
+                "returnType": "UserProfile",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds a user profile by username"
+            },
+            {
+                "name": "existsByUserUsername",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if a user profile exists for a given username"
+            }
+        ]
+    },
+    {
+        "name": "RoleRepositoryImpl",
+        "package": "com.gradlemedium200.usermanagement.repository",
+        "type": "repository",
+        "description": "Implementation of the RoleRepository interface",
+        "dependencies": ["com.gradlemedium200.usermanagement.model.Role", "com.gradlemedium200.usermanagement.repository.RoleRepository", "org.springframework.data.jpa.repository.JpaRepository"],
+        "implements": ["com.gradlemedium200.usermanagement.repository.RoleRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByName",
+                "returnType": "Role",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds a role by name"
+            },
+            {
+                "name": "existsByName",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if a role exists with the given name"
+            }
+        ]
+    },
+    {
+        "name": "PermissionRepositoryImpl",
+        "package": "com.gradlemedium200.usermanagement.repository",
+        "type": "repository",
+        "description": "Implementation of the PermissionRepository interface",
+        "dependencies": ["com.gradlemedium200.usermanagement.model.Permission", "com.gradlemedium200.usermanagement.repository.PermissionRepository", "org.springframework.data.jpa.repository.JpaRepository"],
+        "implements": ["com.gradlemedium200.usermanagement.repository.PermissionRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByName",
+                "returnType": "Permission",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds a permission by name"
+            },
+            {
+                "name": "findByResourceTypeAndAction",
+                "returnType": "Permission",
+                "parameters": [
+                    {
+                        "name": "resourceType",
+                        "type": "String"
+                    },
+                    {
+                        "name": "action",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds a permission by resource type and action"
+            },
+            {
+                "name": "existsByName",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if a permission exists with the given name"
+            }
+        ]
+    },
+    {
+        "name": "AuthenticationService",
+        "package": "com.gradlemedium200.usermanagement.service",
+        "type": "service",
+        "description": "Interface for authentication-related operations",
+        "dependencies": ["com.gradlemedium200.usermanagement.dto.AuthenticationRequest", "com.gradlemedium200.usermanagement.dto.AuthenticationResponse"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "authenticate",
+                "returnType": "AuthenticationResponse",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "AuthenticationRequest"
+                    }
+                ],
+                "description": "Authenticates a user with credentials"
+            },
+            {
+                "name": "refreshToken",
+                "returnType": "AuthenticationResponse",
+                "parameters": [
+                    {
+                        "name": "refreshToken",
+                        "type": "String"
+                    }
+                ],
+                "description": "Refreshes an authentication token"
+            },
+            {
+                "name": "validateToken",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates an authentication token"
+            }
+        ]
+    },
+    {
+        "name": "UserService",
+        "package": "com.gradlemedium200.usermanagement.service",
+        "type": "service",
+        "description": "Interface for user management operations",
+        "dependencies": ["com.gradlemedium200.core.model.User", "com.gradlemedium200.usermanagement.dto.UserDTO"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "registerUser",
+                "returnType": "UserDTO",
+                "parameters": [
+                    {
+                        "name": "userDTO",
+                        "type": "UserDTO"
+                    }
+                ],
+                "description": "Registers a new user"
+            },
+            {
+                "name": "findByUsername",
+                "returnType": "UserDTO",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds a user by username"
+            },
+            {
+                "name": "findById",
+                "returnType": "UserDTO",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds a user by ID"
+            },
+            {
+                "name": "updateUser",
+                "returnType": "UserDTO",
+                "parameters": [
+                    {
+                        "name": "userDTO",
+                        "type": "UserDTO"
+                    }
+                ],
+                "description": "Updates user information"
+            },
+            {
+                "name": "deleteUser",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Deletes a user by ID"
+            },
+            {
+                "name": "assignRole",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Assigns a role to a user"
+            },
+            {
+                "name": "removeRole",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Removes a role from a user"
+            }
+        ]
+    },
+    {
+        "name": "RoleService",
+        "package": "com.gradlemedium200.usermanagement.service",
+        "type": "service",
+        "description": "Interface for role management operations",
+        "dependencies": ["com.gradlemedium200.usermanagement.model.Role"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "createRole",
+                "returnType": "Role",
+                "parameters": [
+                    {
+                        "name": "role",
+                        "type": "Role"
+                    }
+                ],
+                "description": "Creates a new role"
+            },
+            {
+                "name": "findByName",
+                "returnType": "Role",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds a role by name"
+            },
+            {
+                "name": "findById",
+                "returnType": "Role",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds a role by ID"
+            },
+            {
+                "name": "updateRole",
+                "returnType": "Role",
+                "parameters": [
+                    {
+                        "name": "role",
+                        "type": "Role"
+                    }
+                ],
+                "description": "Updates role information"
+            },
+            {
+                "name": "deleteRole",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Deletes a role"
+            },
+            {
+                "name": "assignPermission",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "permissionId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Assigns a permission to a role"
+            },
+            {
+                "name": "removePermission",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "permissionId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Removes a permission from a role"
+            }
+        ]
+    },
+    {
+        "name": "PermissionService",
+        "package": "com.gradlemedium200.usermanagement.service",
+        "type": "service",
+        "description": "Interface for permission management operations",
+        "dependencies": ["com.gradlemedium200.usermanagement.model.Permission"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "createPermission",
+                "returnType": "Permission",
+                "parameters": [
+                    {
+                        "name": "permission",
+                        "type": "Permission"
+                    }
+                ],
+                "description": "Creates a new permission"
+            },
+            {
+                "name": "findByName",
+                "returnType": "Permission",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds a permission by name"
+            },
+            {
+                "name": "findById",
+                "returnType": "Permission",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds a permission by ID"
+            },
+            {
+                "name": "updatePermission",
+                "returnType": "Permission",
+                "parameters": [
+                    {
+                        "name": "permission",
+                        "type": "Permission"
+                    }
+                ],
+                "description": "Updates permission information"
+            },
+            {
+                "name": "deletePermission",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "permissionId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Deletes a permission"
+            },
+            {
+                "name": "findByResourceTypeAndAction",
+                "returnType": "Permission",
+                "parameters": [
+                    {
+                        "name": "resourceType",
+                        "type": "String"
+                    },
+                    {
+                        "name": "action",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds permissions by resource type and action"
+            }
+        ]
+    },
+    {
+        "name": "TokenService",
+        "package": "com.gradlemedium200.usermanagement.service",
+        "type": "service",
+        "description": "Interface for token management operations",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "generateToken",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Generates a new token for a user"
+            },
+            {
+                "name": "validateToken",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates a token"
+            },
+            {
+                "name": "getUsernameFromToken",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Extracts username from a token"
+            },
+            {
+                "name": "invalidateToken",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Invalidates a token"
+            }
+        ]
+    }
+]

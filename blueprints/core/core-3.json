@@ -1,0 +1,585 @@
+[
+  {
+    "name": "SecurityContextImpl",
+    "package": "com.gradlemedium200.core.security",
+    "type": "security",
+    "description": "Implementation of SecurityContext interface",
+    "dependencies": [],
+    "implements": ["com.gradlemedium200.core.security.SecurityContext"],
+    "extends": "",
+    "fields": [
+      {
+        "name": "currentUsername",
+        "type": "ThreadLocal<String>",
+        "description": "ThreadLocal storage for the current username"
+      },
+      {
+        "name": "currentRoles",
+        "type": "ThreadLocal<Set<String>>",
+        "description": "ThreadLocal storage for the current user's roles"
+      },
+      {
+        "name": "authenticated",
+        "type": "ThreadLocal<Boolean>",
+        "description": "ThreadLocal storage for the authentication status"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getCurrentUsername",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the username of the currently authenticated user"
+      },
+      {
+        "name": "isAuthenticated",
+        "returnType": "boolean",
+        "parameters": [],
+        "description": "Check if the current user is authenticated"
+      },
+      {
+        "name": "hasRole",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "role",
+            "type": "String"
+          }
+        ],
+        "description": "Check if the current user has the specified role"
+      },
+      {
+        "name": "authenticate",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "username",
+            "type": "String"
+          },
+          {
+            "name": "password",
+            "type": "String"
+          }
+        ],
+        "description": "Authenticate a user with the specified username and password"
+      },
+      {
+        "name": "logout",
+        "returnType": "void",
+        "parameters": [],
+        "description": "Log out the current user"
+      },
+      {
+        "name": "setCurrentUser",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "username",
+            "type": "String"
+          },
+          {
+            "name": "roles",
+            "type": "Set<String>"
+          }
+        ],
+        "description": "Set the current user for testing or integration purposes"
+      },
+      {
+        "name": "clearContext",
+        "returnType": "void",
+        "parameters": [],
+        "description": "Clear the security context"
+      }
+    ]
+  },
+  {
+    "name": "JwtUtils",
+    "package": "com.gradlemedium200.core.security",
+    "type": "security",
+    "description": "Utility class for JWT token generation and validation",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "SECRET_KEY",
+        "type": "String",
+        "description": "Secret key for JWT token signing"
+      },
+      {
+        "name": "TOKEN_VALIDITY",
+        "type": "long",
+        "description": "Validity period of JWT tokens in milliseconds"
+      }
+    ],
+    "methods": [
+      {
+        "name": "generateToken",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "username",
+            "type": "String"
+          },
+          {
+            "name": "roles",
+            "type": "Set<String>"
+          }
+        ],
+        "description": "Generate a JWT token for the specified user"
+      },
+      {
+        "name": "validateToken",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "token",
+            "type": "String"
+          }
+        ],
+        "description": "Validate a JWT token"
+      },
+      {
+        "name": "getUsernameFromToken",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "token",
+            "type": "String"
+          }
+        ],
+        "description": "Extract the username from a JWT token"
+      },
+      {
+        "name": "getRolesFromToken",
+        "returnType": "Set<String>",
+        "parameters": [
+          {
+            "name": "token",
+            "type": "String"
+          }
+        ],
+        "description": "Extract the roles from a JWT token"
+      },
+      {
+        "name": "getExpirationDateFromToken",
+        "returnType": "Date",
+        "parameters": [
+          {
+            "name": "token",
+            "type": "String"
+          }
+        ],
+        "description": "Extract the expiration date from a JWT token"
+      }
+    ]
+  },
+  {
+    "name": "AuthenticationUtils",
+    "package": "com.gradlemedium200.core.security",
+    "type": "security",
+    "description": "Utility class for authentication-related operations",
+    "dependencies": ["com.gradlemedium200.core.exception.AuthenticationException"],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "hashPassword",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "password",
+            "type": "String"
+          }
+        ],
+        "description": "Hash a password using a secure hashing algorithm"
+      },
+      {
+        "name": "verifyPassword",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "plainPassword",
+            "type": "String"
+          },
+          {
+            "name": "hashedPassword",
+            "type": "String"
+          }
+        ],
+        "description": "Verify that a plain text password matches a hashed password"
+      },
+      {
+        "name": "generateRandomPassword",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "length",
+            "type": "int"
+          }
+        ],
+        "description": "Generate a random password of the specified length"
+      },
+      {
+        "name": "isPasswordStrong",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "password",
+            "type": "String"
+          }
+        ],
+        "description": "Check if a password meets the strength requirements"
+      }
+    ]
+  },
+  {
+    "name": "AuthorizationUtils",
+    "package": "com.gradlemedium200.core.security",
+    "type": "security",
+    "description": "Utility class for authorization-related operations",
+    "dependencies": ["com.gradlemedium200.core.exception.AuthorizationException"],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "requireRole",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "securityContext",
+            "type": "com.gradlemedium200.core.security.SecurityContext"
+          },
+          {
+            "name": "requiredRole",
+            "type": "String"
+          }
+        ],
+        "description": "Require that the current user has the specified role"
+      },
+      {
+        "name": "requireAnyRole",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "securityContext",
+            "type": "com.gradlemedium200.core.security.SecurityContext"
+          },
+          {
+            "name": "roles",
+            "type": "String[]"
+          }
+        ],
+        "description": "Require that the current user has any of the specified roles"
+      },
+      {
+        "name": "requireAllRoles",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "securityContext",
+            "type": "com.gradlemedium200.core.security.SecurityContext"
+          },
+          {
+            "name": "roles",
+            "type": "String[]"
+          }
+        ],
+        "description": "Require that the current user has all of the specified roles"
+      },
+      {
+        "name": "requireAuthentication",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "securityContext",
+            "type": "com.gradlemedium200.core.security.SecurityContext"
+          }
+        ],
+        "description": "Require that the current user is authenticated"
+      }
+    ]
+  },
+  {
+    "name": "EventPublisher",
+    "package": "com.gradlemedium200.core.event",
+    "type": "event",
+    "description": "Interface for publishing domain events",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "publish",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "event",
+            "type": "Object"
+          }
+        ],
+        "description": "Publish an event"
+      },
+      {
+        "name": "publishAsync",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "event",
+            "type": "Object"
+          }
+        ],
+        "description": "Publish an event asynchronously"
+      }
+    ]
+  },
+  {
+    "name": "EventPublisherImpl",
+    "package": "com.gradlemedium200.core.event",
+    "type": "event",
+    "description": "Implementation of EventPublisher interface",
+    "dependencies": [],
+    "implements": ["com.gradlemedium200.core.event.EventPublisher"],
+    "extends": "",
+    "fields": [
+      {
+        "name": "applicationEventPublisher",
+        "type": "org.springframework.context.ApplicationEventPublisher",
+        "description": "Spring's ApplicationEventPublisher for event publishing"
+      }
+    ],
+    "methods": [
+      {
+        "name": "publish",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "event",
+            "type": "Object"
+          }
+        ],
+        "description": "Publish an event"
+      },
+      {
+        "name": "publishAsync",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "event",
+            "type": "Object"
+          }
+        ],
+        "description": "Publish an event asynchronously"
+      }
+    ]
+  },
+  {
+    "name": "DomainEvent",
+    "package": "com.gradlemedium200.core.event",
+    "type": "event",
+    "description": "Base class for all domain events",
+    "dependencies": [],
+    "implements": ["java.io.Serializable"],
+    "extends": "",
+    "fields": [
+      {
+        "name": "eventId",
+        "type": "String",
+        "description": "Unique ID for the event"
+      },
+      {
+        "name": "timestamp",
+        "type": "long",
+        "description": "Timestamp when the event was created"
+      },
+      {
+        "name": "source",
+        "type": "String",
+        "description": "Source of the event"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getEventId",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the unique ID for the event"
+      },
+      {
+        "name": "getTimestamp",
+        "returnType": "long",
+        "parameters": [],
+        "description": "Get the timestamp when the event was created"
+      },
+      {
+        "name": "getSource",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the source of the event"
+      }
+    ]
+  },
+  {
+    "name": "UserCreatedEvent",
+    "package": "com.gradlemedium200.core.event",
+    "type": "event",
+    "description": "Event fired when a user is created",
+    "dependencies": ["com.gradlemedium200.core.model.User"],
+    "implements": [],
+    "extends": "com.gradlemedium200.core.event.DomainEvent",
+    "fields": [
+      {
+        "name": "userId",
+        "type": "Long",
+        "description": "ID of the created user"
+      },
+      {
+        "name": "username",
+        "type": "String",
+        "description": "Username of the created user"
+      },
+      {
+        "name": "email",
+        "type": "String",
+        "description": "Email of the created user"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getUserId",
+        "returnType": "Long",
+        "parameters": [],
+        "description": "Get the ID of the created user"
+      },
+      {
+        "name": "getUsername",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the username of the created user"
+      },
+      {
+        "name": "getEmail",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the email of the created user"
+      }
+    ]
+  },
+  {
+    "name": "ProductCreatedEvent",
+    "package": "com.gradlemedium200.core.event",
+    "type": "event",
+    "description": "Event fired when a product is created",
+    "dependencies": ["com.gradlemedium200.core.model.Product"],
+    "implements": [],
+    "extends": "com.gradlemedium200.core.event.DomainEvent",
+    "fields": [
+      {
+        "name": "productId",
+        "type": "Long",
+        "description": "ID of the created product"
+      },
+      {
+        "name": "productName",
+        "type": "String",
+        "description": "Name of the created product"
+      },
+      {
+        "name": "sku",
+        "type": "String",
+        "description": "SKU of the created product"
+      },
+      {
+        "name": "price",
+        "type": "java.math.BigDecimal",
+        "description": "Price of the created product"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getProductId",
+        "returnType": "Long",
+        "parameters": [],
+        "description": "Get the ID of the created product"
+      },
+      {
+        "name": "getProductName",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the name of the created product"
+      },
+      {
+        "name": "getSku",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the SKU of the created product"
+      },
+      {
+        "name": "getPrice",
+        "returnType": "java.math.BigDecimal",
+        "parameters": [],
+        "description": "Get the price of the created product"
+      }
+    ]
+  },
+  {
+    "name": "OrderCreatedEvent",
+    "package": "com.gradlemedium200.core.event",
+    "type": "event",
+    "description": "Event fired when an order is created",
+    "dependencies": ["com.gradlemedium200.core.model.Order"],
+    "implements": [],
+    "extends": "com.gradlemedium200.core.event.DomainEvent",
+    "fields": [
+      {
+        "name": "orderId",
+        "type": "Long",
+        "description": "ID of the created order"
+      },
+      {
+        "name": "orderNumber",
+        "type": "String",
+        "description": "Number of the created order"
+      },
+      {
+        "name": "userId",
+        "type": "Long",
+        "description": "ID of the user who placed the order"
+      },
+      {
+        "name": "totalAmount",
+        "type": "java.math.BigDecimal",
+        "description": "Total amount of the created order"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getOrderId",
+        "returnType": "Long",
+        "parameters": [],
+        "description": "Get the ID of the created order"
+      },
+      {
+        "name": "getOrderNumber",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the number of the created order"
+      },
+      {
+        "name": "getUserId",
+        "returnType": "Long",
+        "parameters": [],
+        "description": "Get the ID of the user who placed the order"
+      },
+      {
+        "name": "getTotalAmount",
+        "returnType": "java.math.BigDecimal",
+        "parameters": [],
+        "description": "Get the total amount of the created order"
+      }
+    ]
+  }
+]

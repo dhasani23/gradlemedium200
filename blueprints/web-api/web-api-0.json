@@ -1,0 +1,878 @@
+[
+  {
+    "name": "ApiResponse",
+    "package": "com.gradlemedium200.webapi.model",
+    "type": "model",
+    "description": "Standard response model for all API endpoints that ensures consistent response structure",
+    "dependencies": [],
+    "implements": [],
+    "extends": null,
+    "fields": [
+      {
+        "name": "status",
+        "type": "String",
+        "description": "Response status (success/error)"
+      },
+      {
+        "name": "message",
+        "type": "String",
+        "description": "Response message"
+      },
+      {
+        "name": "data",
+        "type": "Object",
+        "description": "Response payload data"
+      },
+      {
+        "name": "timestamp",
+        "type": "Long",
+        "description": "Response timestamp"
+      }
+    ],
+    "methods": [
+      {
+        "name": "ApiResponse",
+        "returnType": null,
+        "parameters": [],
+        "description": "Default constructor"
+      },
+      {
+        "name": "ApiResponse",
+        "returnType": null,
+        "parameters": [
+          {
+            "name": "status",
+            "type": "String"
+          },
+          {
+            "name": "message",
+            "type": "String"
+          },
+          {
+            "name": "data",
+            "type": "Object"
+          }
+        ],
+        "description": "Constructor with all fields"
+      },
+      {
+        "name": "getStatus",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the response status"
+      },
+      {
+        "name": "setStatus",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "status",
+            "type": "String"
+          }
+        ],
+        "description": "Set the response status"
+      },
+      {
+        "name": "getMessage",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the response message"
+      },
+      {
+        "name": "setMessage",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "String"
+          }
+        ],
+        "description": "Set the response message"
+      },
+      {
+        "name": "getData",
+        "returnType": "Object",
+        "parameters": [],
+        "description": "Get the response data"
+      },
+      {
+        "name": "setData",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "data",
+            "type": "Object"
+          }
+        ],
+        "description": "Set the response data"
+      },
+      {
+        "name": "getTimestamp",
+        "returnType": "Long",
+        "parameters": [],
+        "description": "Get the response timestamp"
+      },
+      {
+        "name": "setTimestamp",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "timestamp",
+            "type": "Long"
+          }
+        ],
+        "description": "Set the response timestamp"
+      }
+    ]
+  },
+  {
+    "name": "ErrorResponse",
+    "package": "com.gradlemedium200.webapi.model",
+    "type": "model",
+    "description": "Error response model for API error handling with details about the error",
+    "dependencies": [],
+    "implements": [],
+    "extends": null,
+    "fields": [
+      {
+        "name": "status",
+        "type": "int",
+        "description": "HTTP status code"
+      },
+      {
+        "name": "error",
+        "type": "String",
+        "description": "Error type"
+      },
+      {
+        "name": "message",
+        "type": "String",
+        "description": "Error message"
+      },
+      {
+        "name": "path",
+        "type": "String",
+        "description": "Request path that caused the error"
+      },
+      {
+        "name": "timestamp",
+        "type": "Long",
+        "description": "Error timestamp"
+      }
+    ],
+    "methods": [
+      {
+        "name": "ErrorResponse",
+        "returnType": null,
+        "parameters": [],
+        "description": "Default constructor"
+      },
+      {
+        "name": "ErrorResponse",
+        "returnType": null,
+        "parameters": [
+          {
+            "name": "status",
+            "type": "int"
+          },
+          {
+            "name": "error",
+            "type": "String"
+          },
+          {
+            "name": "message",
+            "type": "String"
+          },
+          {
+            "name": "path",
+            "type": "String"
+          }
+        ],
+        "description": "Constructor with all fields"
+      },
+      {
+        "name": "getStatus",
+        "returnType": "int",
+        "parameters": [],
+        "description": "Get the HTTP status code"
+      },
+      {
+        "name": "setStatus",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "status",
+            "type": "int"
+          }
+        ],
+        "description": "Set the HTTP status code"
+      },
+      {
+        "name": "getError",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the error type"
+      },
+      {
+        "name": "setError",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "error",
+            "type": "String"
+          }
+        ],
+        "description": "Set the error type"
+      },
+      {
+        "name": "getMessage",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the error message"
+      },
+      {
+        "name": "setMessage",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "String"
+          }
+        ],
+        "description": "Set the error message"
+      },
+      {
+        "name": "getPath",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the request path"
+      },
+      {
+        "name": "setPath",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "path",
+            "type": "String"
+          }
+        ],
+        "description": "Set the request path"
+      },
+      {
+        "name": "getTimestamp",
+        "returnType": "Long",
+        "parameters": [],
+        "description": "Get the error timestamp"
+      },
+      {
+        "name": "setTimestamp",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "timestamp",
+            "type": "Long"
+          }
+        ],
+        "description": "Set the error timestamp"
+      }
+    ]
+  },
+  {
+    "name": "ApiController",
+    "package": "com.gradlemedium200.webapi.controller",
+    "type": "interface",
+    "description": "Base interface for all API controllers to ensure consistent API structure and behavior",
+    "dependencies": [],
+    "implements": [],
+    "extends": null,
+    "fields": [],
+    "methods": [
+      {
+        "name": "getApiVersion",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the API version supported by this controller"
+      },
+      {
+        "name": "getBasePath",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the base request path for this controller"
+      }
+    ]
+  },
+  {
+    "name": "ApiSecurityService",
+    "package": "com.gradlemedium200.webapi.security",
+    "type": "interface",
+    "description": "Interface for API security operations to handle authentication and authorization",
+    "dependencies": [],
+    "implements": [],
+    "extends": null,
+    "fields": [],
+    "methods": [
+      {
+        "name": "authenticate",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "username",
+            "type": "String"
+          },
+          {
+            "name": "password",
+            "type": "String"
+          }
+        ],
+        "description": "Authenticate user and return JWT token"
+      },
+      {
+        "name": "validateToken",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "token",
+            "type": "String"
+          }
+        ],
+        "description": "Validate the JWT token"
+      },
+      {
+        "name": "getUsernameFromToken",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "token",
+            "type": "String"
+          }
+        ],
+        "description": "Extract username from JWT token"
+      },
+      {
+        "name": "checkPermission",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "username",
+            "type": "String"
+          },
+          {
+            "name": "permission",
+            "type": "String"
+          }
+        ],
+        "description": "Check if user has specific permission"
+      }
+    ]
+  },
+  {
+    "name": "JwtTokenProvider",
+    "package": "com.gradlemedium200.webapi.security",
+    "type": "security",
+    "description": "Utility class for JWT token generation and validation in API authentication flow",
+    "dependencies": ["io.jsonwebtoken.Jwts", "com.gradlemedium200.core.config.SecurityProperties"],
+    "implements": [],
+    "extends": null,
+    "fields": [
+      {
+        "name": "securityProperties",
+        "type": "com.gradlemedium200.core.config.SecurityProperties",
+        "description": "Security properties including JWT secret and expiration"
+      },
+      {
+        "name": "secret",
+        "type": "String",
+        "description": "JWT secret key for signing tokens"
+      },
+      {
+        "name": "validityInMilliseconds",
+        "type": "long",
+        "description": "Token validity period in milliseconds"
+      }
+    ],
+    "methods": [
+      {
+        "name": "JwtTokenProvider",
+        "returnType": null,
+        "parameters": [
+          {
+            "name": "securityProperties",
+            "type": "com.gradlemedium200.core.config.SecurityProperties"
+          }
+        ],
+        "description": "Constructor with security properties"
+      },
+      {
+        "name": "init",
+        "returnType": "void",
+        "parameters": [],
+        "description": "Initialize token provider after properties are set"
+      },
+      {
+        "name": "createToken",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "username",
+            "type": "String"
+          },
+          {
+            "name": "roles",
+            "type": "List<String>"
+          }
+        ],
+        "description": "Create a new JWT token for the given user"
+      },
+      {
+        "name": "getAuthentication",
+        "returnType": "Authentication",
+        "parameters": [
+          {
+            "name": "token",
+            "type": "String"
+          }
+        ],
+        "description": "Get Spring Security Authentication object from token"
+      },
+      {
+        "name": "getUsername",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "token",
+            "type": "String"
+          }
+        ],
+        "description": "Extract username from JWT token"
+      },
+      {
+        "name": "validateToken",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "token",
+            "type": "String"
+          }
+        ],
+        "description": "Validate token and check if it's expired"
+      },
+      {
+        "name": "resolveToken",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "HttpServletRequest"
+          }
+        ],
+        "description": "Extract token from HTTP request"
+      }
+    ]
+  },
+  {
+    "name": "ApiSecurityServiceImpl",
+    "package": "com.gradlemedium200.webapi.security",
+    "type": "security",
+    "description": "Implementation of API security service for authentication and authorization of API requests",
+    "dependencies": [
+      "com.gradlemedium200.usermanagement.service.UserService", 
+      "com.gradlemedium200.webapi.security.JwtTokenProvider"
+    ],
+    "implements": ["com.gradlemedium200.webapi.security.ApiSecurityService"],
+    "extends": null,
+    "fields": [
+      {
+        "name": "userService",
+        "type": "com.gradlemedium200.usermanagement.service.UserService",
+        "description": "User service for user data access"
+      },
+      {
+        "name": "jwtTokenProvider",
+        "type": "com.gradlemedium200.webapi.security.JwtTokenProvider",
+        "description": "JWT token provider for token operations"
+      },
+      {
+        "name": "authenticationManager",
+        "type": "AuthenticationManager",
+        "description": "Spring Security authentication manager"
+      }
+    ],
+    "methods": [
+      {
+        "name": "ApiSecurityServiceImpl",
+        "returnType": null,
+        "parameters": [
+          {
+            "name": "userService",
+            "type": "com.gradlemedium200.usermanagement.service.UserService"
+          },
+          {
+            "name": "jwtTokenProvider",
+            "type": "com.gradlemedium200.webapi.security.JwtTokenProvider"
+          },
+          {
+            "name": "authenticationManager",
+            "type": "AuthenticationManager"
+          }
+        ],
+        "description": "Constructor with all dependencies"
+      },
+      {
+        "name": "authenticate",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "username",
+            "type": "String"
+          },
+          {
+            "name": "password",
+            "type": "String"
+          }
+        ],
+        "description": "Authenticate user and return JWT token"
+      },
+      {
+        "name": "validateToken",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "token",
+            "type": "String"
+          }
+        ],
+        "description": "Validate the JWT token"
+      },
+      {
+        "name": "getUsernameFromToken",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "token",
+            "type": "String"
+          }
+        ],
+        "description": "Extract username from JWT token"
+      },
+      {
+        "name": "checkPermission",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "username",
+            "type": "String"
+          },
+          {
+            "name": "permission",
+            "type": "String"
+          }
+        ],
+        "description": "Check if user has specific permission"
+      },
+      {
+        "name": "getUserRoles",
+        "returnType": "List<String>",
+        "parameters": [
+          {
+            "name": "username",
+            "type": "String"
+          }
+        ],
+        "description": "Get user roles for token generation"
+      }
+    ]
+  },
+  {
+    "name": "JwtAuthenticationFilter",
+    "package": "com.gradlemedium200.webapi.security",
+    "type": "security",
+    "description": "JWT authentication filter for securing API endpoints by validating JWT tokens in request headers",
+    "dependencies": [
+      "org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter",
+      "com.gradlemedium200.webapi.security.JwtTokenProvider"
+    ],
+    "implements": [],
+    "extends": "org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter",
+    "fields": [
+      {
+        "name": "jwtTokenProvider",
+        "type": "com.gradlemedium200.webapi.security.JwtTokenProvider",
+        "description": "JWT token provider for token operations"
+      }
+    ],
+    "methods": [
+      {
+        "name": "JwtAuthenticationFilter",
+        "returnType": null,
+        "parameters": [
+          {
+            "name": "jwtTokenProvider",
+            "type": "com.gradlemedium200.webapi.security.JwtTokenProvider"
+          }
+        ],
+        "description": "Constructor with JWT token provider"
+      },
+      {
+        "name": "doFilterInternal",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "HttpServletRequest"
+          },
+          {
+            "name": "response",
+            "type": "HttpServletResponse"
+          },
+          {
+            "name": "filterChain",
+            "type": "FilterChain"
+          }
+        ],
+        "description": "Filter method to process requests and validate JWT tokens"
+      },
+      {
+        "name": "handleAuthenticationException",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "response",
+            "type": "HttpServletResponse"
+          },
+          {
+            "name": "ex",
+            "type": "AuthenticationException"
+          }
+        ],
+        "description": "Handle authentication exceptions"
+      }
+    ]
+  },
+  {
+    "name": "CorsFilter",
+    "package": "com.gradlemedium200.webapi.filter",
+    "type": "filter",
+    "description": "Filter for handling Cross-Origin Resource Sharing (CORS) to allow requests from specified origins",
+    "dependencies": ["org.springframework.web.filter.OncePerRequestFilter"],
+    "implements": [],
+    "extends": "org.springframework.web.filter.OncePerRequestFilter",
+    "fields": [
+      {
+        "name": "allowedOrigins",
+        "type": "List<String>",
+        "description": "List of allowed origins"
+      },
+      {
+        "name": "allowedMethods",
+        "type": "List<String>",
+        "description": "List of allowed HTTP methods"
+      },
+      {
+        "name": "allowedHeaders",
+        "type": "List<String>",
+        "description": "List of allowed HTTP headers"
+      },
+      {
+        "name": "exposedHeaders",
+        "type": "List<String>",
+        "description": "List of headers to expose to the client"
+      },
+      {
+        "name": "maxAge",
+        "type": "long",
+        "description": "Max age of CORS preflight response cache in seconds"
+      }
+    ],
+    "methods": [
+      {
+        "name": "CorsFilter",
+        "returnType": null,
+        "parameters": [],
+        "description": "Default constructor"
+      },
+      {
+        "name": "doFilterInternal",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "HttpServletRequest"
+          },
+          {
+            "name": "response",
+            "type": "HttpServletResponse"
+          },
+          {
+            "name": "filterChain",
+            "type": "FilterChain"
+          }
+        ],
+        "description": "Filter method to handle CORS headers"
+      },
+      {
+        "name": "isOriginAllowed",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "origin",
+            "type": "String"
+          }
+        ],
+        "description": "Check if the origin is allowed"
+      },
+      {
+        "name": "setAllowedOrigins",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "allowedOrigins",
+            "type": "List<String>"
+          }
+        ],
+        "description": "Set the list of allowed origins"
+      },
+      {
+        "name": "setAllowedMethods",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "allowedMethods",
+            "type": "List<String>"
+          }
+        ],
+        "description": "Set the list of allowed HTTP methods"
+      },
+      {
+        "name": "setAllowedHeaders",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "allowedHeaders",
+            "type": "List<String>"
+          }
+        ],
+        "description": "Set the list of allowed HTTP headers"
+      }
+    ]
+  },
+  {
+    "name": "ApiConfig",
+    "package": "com.gradlemedium200.webapi.config",
+    "type": "configuration",
+    "description": "Configuration class for the web API module, setting up beans and properties for API functionality",
+    "dependencies": [
+      "org.springframework.web.cors.CorsConfiguration", 
+      "org.springframework.context.annotation.Bean"
+    ],
+    "implements": [],
+    "extends": null,
+    "fields": [],
+    "methods": [
+      {
+        "name": "corsFilter",
+        "returnType": "com.gradlemedium200.webapi.filter.CorsFilter",
+        "parameters": [],
+        "description": "Create and configure CORS filter bean"
+      },
+      {
+        "name": "objectMapper",
+        "returnType": "com.fasterxml.jackson.databind.ObjectMapper",
+        "parameters": [],
+        "description": "Configure ObjectMapper for JSON serialization/deserialization"
+      },
+      {
+        "name": "restTemplate",
+        "returnType": "org.springframework.web.client.RestTemplate",
+        "parameters": [],
+        "description": "Configure RestTemplate for external API calls"
+      },
+      {
+        "name": "apiProperties",
+        "returnType": "com.gradlemedium200.webapi.config.ApiProperties",
+        "parameters": [],
+        "description": "Configure API properties"
+      }
+    ]
+  },
+  {
+    "name": "WebSecurityConfig",
+    "package": "com.gradlemedium200.webapi.config",
+    "type": "configuration",
+    "description": "Security configuration for the web API, handling authentication and authorization for API endpoints",
+    "dependencies": [
+      "org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter", 
+      "com.gradlemedium200.webapi.security.JwtAuthenticationFilter"
+    ],
+    "implements": [],
+    "extends": "org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter",
+    "fields": [
+      {
+        "name": "jwtTokenProvider",
+        "type": "com.gradlemedium200.webapi.security.JwtTokenProvider",
+        "description": "JWT token provider for token operations"
+      },
+      {
+        "name": "userService",
+        "type": "com.gradlemedium200.usermanagement.service.UserService",
+        "description": "User service for user data access"
+      }
+    ],
+    "methods": [
+      {
+        "name": "WebSecurityConfig",
+        "returnType": null,
+        "parameters": [
+          {
+            "name": "jwtTokenProvider",
+            "type": "com.gradlemedium200.webapi.security.JwtTokenProvider"
+          },
+          {
+            "name": "userService",
+            "type": "com.gradlemedium200.usermanagement.service.UserService"
+          }
+        ],
+        "description": "Constructor with JWT token provider and user service"
+      },
+      {
+        "name": "configure",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "http",
+            "type": "org.springframework.security.config.annotation.web.builders.HttpSecurity"
+          }
+        ],
+        "description": "Configure HTTP security"
+      },
+      {
+        "name": "configure",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "auth",
+            "type": "org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder"
+          }
+        ],
+        "description": "Configure authentication manager"
+      },
+      {
+        "name": "authenticationManagerBean",
+        "returnType": "org.springframework.security.authentication.AuthenticationManager",
+        "parameters": [],
+        "description": "Expose authentication manager bean"
+      },
+      {
+        "name": "passwordEncoder",
+        "returnType": "org.springframework.security.crypto.password.PasswordEncoder",
+        "parameters": [],
+        "description": "Configure password encoder"
+      },
+      {
+        "name": "jwtAuthenticationFilter",
+        "returnType": "com.gradlemedium200.webapi.security.JwtAuthenticationFilter",
+        "parameters": [],
+        "description": "Create JWT authentication filter bean"
+      }
+    ]
+  }
+]

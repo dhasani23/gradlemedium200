@@ -1,0 +1,94 @@
+/**
+ * Root build.gradle file for the gradlemedium200 project.
+ * This file defines common configurations, plugins, and dependency management for all submodules.
+ */
+
+// Apply the io.spring.dependency-management plugin to manage dependencies across subprojects
+plugins {
+    id 'io.spring.dependency-management' version '1.0.11.RELEASE' apply false
+    id 'org.springframework.boot' version '2.5.6' apply false
+    id 'java'
+}
+
+// Configure subprojects
+subprojects {
+    apply plugin: 'java'
+    apply plugin: 'io.spring.dependency-management'
+    
+    group = 'com.gradlemedium200'
+    version = '0.1.0-SNAPSHOT'
+    
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+    
+    repositories {
+        mavenCentral()
+        mavenLocal()
+    }
+    
+    // Common dependencies for all submodules
+    dependencies {
+        // Testing dependencies
+        testImplementation 'org.springframework.boot:spring-boot-starter-test'
+        testImplementation 'org.junit.jupiter:junit-jupiter-api'
+        testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
+        
+        // Logging
+        implementation 'org.slf4j:slf4j-api'
+        implementation 'ch.qos.logback:logback-classic'
+    }
+    
+    dependencyManagement {
+        imports {
+            mavenBom org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES
+        }
+        dependencies {
+            // Define common dependency versions here
+            dependency 'org.projectlombok:lombok:1.18.22'
+            dependency 'com.h2database:h2:1.4.200'
+        }
+    }
+    
+    test {
+        useJUnitPlatform()
+    }
+    
+    tasks.withType(JavaCompile) {
+        options.encoding = 'UTF-8'
+    }
+}
+
+// Configure the root project
+allprojects {
+    // Common tasks for all projects
+    gradle.projectsEvaluated {
+        tasks.withType(JavaCompile) {
+            options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation"
+        }
+    }
+}
+
+// Print project information when build starts
+// gradle.buildFinished {
+//     println ""
+//     println "===================== Project Information ====================="
+//     println "Project Name: gradlemedium200"
+//     println "Java Version: ${JavaVersion.VERSION_1_8}"
+//     println "Modules: ${subprojects.name.join(', ')}"
+//     println "=============================================================="
+//     println ""
+// }
+
+// Define task to check environment setup
+task checkEnvironment {
+    doLast {
+        println "Java version: ${System.getProperty('java.version')}"
+        println "Java home: ${System.getProperty('java.home')}"
+        println "Gradle version: ${gradle.gradleVersion}"
+        println "Project directory: ${project.projectDir}"
+    }
+}
+
+// TODO: Configure project-specific settings for CI/CD integration
+// TODO: Add custom tasks for common development workflows
+// FIXME: Evaluate dependency conflicts between modules

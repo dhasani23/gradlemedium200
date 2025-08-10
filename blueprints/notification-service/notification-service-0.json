@@ -1,0 +1,751 @@
+[
+  {
+    "name": "NotificationMessage",
+    "package": "com.gradlemedium200.notification.model",
+    "type": "model",
+    "description": "Core domain model representing a notification message with content and metadata",
+    "dependencies": [],
+    "fields": [
+      {
+        "name": "id",
+        "type": "Long",
+        "description": "Unique identifier for the notification message"
+      },
+      {
+        "name": "subject",
+        "type": "String",
+        "description": "Subject line of the notification"
+      },
+      {
+        "name": "content",
+        "type": "String",
+        "description": "Main body content of the notification"
+      },
+      {
+        "name": "recipientId",
+        "type": "Long",
+        "description": "ID of the user who should receive the notification"
+      },
+      {
+        "name": "channelType",
+        "type": "String",
+        "description": "Type of channel through which notification should be sent (EMAIL, SMS, IN_APP)"
+      },
+      {
+        "name": "status",
+        "type": "NotificationStatus",
+        "description": "Current status of the notification (PENDING, SENT, FAILED, DELIVERED)"
+      },
+      {
+        "name": "createdAt",
+        "type": "LocalDateTime",
+        "description": "Timestamp when the notification was created"
+      },
+      {
+        "name": "sentAt",
+        "type": "LocalDateTime",
+        "description": "Timestamp when the notification was sent"
+      },
+      {
+        "name": "priority",
+        "type": "NotificationPriority",
+        "description": "Priority level of the notification (HIGH, MEDIUM, LOW)"
+      },
+      {
+        "name": "metadata",
+        "type": "Map<String, Object>",
+        "description": "Additional metadata for the notification"
+      }
+    ],
+    "methods": [
+      {
+        "name": "isExpired",
+        "returnType": "boolean",
+        "parameters": [],
+        "description": "Checks if the notification has expired based on its creation time and TTL"
+      },
+      {
+        "name": "markAsSent",
+        "returnType": "void",
+        "parameters": [],
+        "description": "Updates the status of the notification to SENT and sets the sentAt timestamp"
+      },
+      {
+        "name": "markAsDelivered",
+        "returnType": "void",
+        "parameters": [],
+        "description": "Updates the status of the notification to DELIVERED"
+      },
+      {
+        "name": "markAsFailed",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "failureReason",
+            "type": "String"
+          }
+        ],
+        "description": "Updates the status of the notification to FAILED with a failure reason"
+      }
+    ]
+  },
+  {
+    "name": "NotificationPreference",
+    "package": "com.gradlemedium200.notification.model",
+    "type": "model",
+    "description": "Model representing user preferences for notifications including opted-in channels and frequency",
+    "dependencies": [],
+    "fields": [
+      {
+        "name": "id",
+        "type": "Long",
+        "description": "Unique identifier for the notification preference"
+      },
+      {
+        "name": "userId",
+        "type": "Long",
+        "description": "ID of the user this preference belongs to"
+      },
+      {
+        "name": "emailEnabled",
+        "type": "boolean",
+        "description": "Whether email notifications are enabled for this user"
+      },
+      {
+        "name": "smsEnabled",
+        "type": "boolean",
+        "description": "Whether SMS notifications are enabled for this user"
+      },
+      {
+        "name": "inAppEnabled",
+        "type": "boolean",
+        "description": "Whether in-app notifications are enabled for this user"
+      },
+      {
+        "name": "notificationTypes",
+        "type": "Map<String, Set<String>>",
+        "description": "Map of notification types to enabled channels for each type"
+      },
+      {
+        "name": "frequency",
+        "type": "NotificationFrequency",
+        "description": "Frequency preference for non-urgent notifications (IMMEDIATE, DAILY_DIGEST, WEEKLY_DIGEST)"
+      },
+      {
+        "name": "doNotDisturbStart",
+        "type": "LocalTime",
+        "description": "Start time for do-not-disturb period"
+      },
+      {
+        "name": "doNotDisturbEnd",
+        "type": "LocalTime",
+        "description": "End time for do-not-disturb period"
+      },
+      {
+        "name": "lastUpdated",
+        "type": "LocalDateTime",
+        "description": "When the preferences were last updated"
+      }
+    ],
+    "methods": [
+      {
+        "name": "isChannelEnabledForType",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "notificationType",
+            "type": "String"
+          },
+          {
+            "name": "channel",
+            "type": "String"
+          }
+        ],
+        "description": "Checks if a specific channel is enabled for a notification type"
+      },
+      {
+        "name": "isDuringDoNotDisturb",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "time",
+            "type": "LocalTime"
+          }
+        ],
+        "description": "Checks if a given time falls within the do-not-disturb period"
+      },
+      {
+        "name": "enableChannel",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "channel",
+            "type": "String"
+          }
+        ],
+        "description": "Enables a notification channel for all notification types"
+      },
+      {
+        "name": "disableChannel",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "channel",
+            "type": "String"
+          }
+        ],
+        "description": "Disables a notification channel for all notification types"
+      }
+    ]
+  },
+  {
+    "name": "NotificationTemplate",
+    "package": "com.gradlemedium200.notification.model",
+    "type": "model",
+    "description": "Model representing a template for notifications with placeholders for dynamic content",
+    "dependencies": [],
+    "fields": [
+      {
+        "name": "id",
+        "type": "Long",
+        "description": "Unique identifier for the template"
+      },
+      {
+        "name": "name",
+        "type": "String",
+        "description": "Name of the template for identification"
+      },
+      {
+        "name": "description",
+        "type": "String",
+        "description": "Description of what the template is used for"
+      },
+      {
+        "name": "subjectTemplate",
+        "type": "String",
+        "description": "Template string for the notification subject with placeholders"
+      },
+      {
+        "name": "contentTemplate",
+        "type": "String",
+        "description": "Template string for the notification content with placeholders"
+      },
+      {
+        "name": "channels",
+        "type": "Set<String>",
+        "description": "Set of channels this template is applicable for"
+      },
+      {
+        "name": "placeholders",
+        "type": "Set<String>",
+        "description": "Set of placeholder names used in the template"
+      },
+      {
+        "name": "version",
+        "type": "Integer",
+        "description": "Version number of the template"
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "description": "Whether this template is currently active"
+      },
+      {
+        "name": "lastUpdated",
+        "type": "LocalDateTime",
+        "description": "When the template was last updated"
+      }
+    ],
+    "methods": [
+      {
+        "name": "isApplicableForChannel",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "channel",
+            "type": "String"
+          }
+        ],
+        "description": "Checks if this template is applicable for the specified channel"
+      },
+      {
+        "name": "validatePlaceholders",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "providedPlaceholders",
+            "type": "Set<String>"
+          }
+        ],
+        "description": "Validates if all required placeholders are provided"
+      },
+      {
+        "name": "getMissingPlaceholders",
+        "returnType": "Set<String>",
+        "parameters": [
+          {
+            "name": "providedPlaceholders",
+            "type": "Set<String>"
+          }
+        ],
+        "description": "Returns a set of required placeholders that are not provided"
+      }
+    ]
+  },
+  {
+    "name": "EmailConfig",
+    "package": "com.gradlemedium200.notification.config",
+    "type": "configuration",
+    "description": "Configuration properties and beans for email notification delivery",
+    "dependencies": [],
+    "fields": [
+      {
+        "name": "smtpHost",
+        "type": "String",
+        "description": "SMTP server hostname"
+      },
+      {
+        "name": "smtpPort",
+        "type": "Integer",
+        "description": "SMTP server port"
+      },
+      {
+        "name": "username",
+        "type": "String",
+        "description": "Username for SMTP authentication"
+      },
+      {
+        "name": "password",
+        "type": "String",
+        "description": "Password for SMTP authentication"
+      },
+      {
+        "name": "fromAddress",
+        "type": "String",
+        "description": "Default from email address"
+      },
+      {
+        "name": "replyToAddress",
+        "type": "String",
+        "description": "Default reply-to email address"
+      },
+      {
+        "name": "sslEnabled",
+        "type": "boolean",
+        "description": "Whether SSL is enabled for SMTP connection"
+      },
+      {
+        "name": "connectionTimeout",
+        "type": "Integer",
+        "description": "Connection timeout in milliseconds"
+      }
+    ],
+    "methods": [
+      {
+        "name": "javaMailSender",
+        "returnType": "JavaMailSender",
+        "parameters": [],
+        "description": "Creates and configures the JavaMailSender bean"
+      },
+      {
+        "name": "emailTemplateResolver",
+        "returnType": "SpringTemplateEngine",
+        "parameters": [],
+        "description": "Creates and configures the template resolver for email templates"
+      }
+    ]
+  },
+  {
+    "name": "SmsConfig",
+    "package": "com.gradlemedium200.notification.config",
+    "type": "configuration",
+    "description": "Configuration properties and beans for SMS notification delivery",
+    "dependencies": [],
+    "fields": [
+      {
+        "name": "providerUrl",
+        "type": "String",
+        "description": "URL for the SMS service provider API"
+      },
+      {
+        "name": "apiKey",
+        "type": "String",
+        "description": "API key for authenticating with the SMS service"
+      },
+      {
+        "name": "senderId",
+        "type": "String",
+        "description": "Sender ID or phone number to appear as the sender"
+      },
+      {
+        "name": "maxRetries",
+        "type": "Integer",
+        "description": "Maximum number of retry attempts for failed SMS"
+      },
+      {
+        "name": "retryIntervalSeconds",
+        "type": "Integer",
+        "description": "Interval between retry attempts in seconds"
+      },
+      {
+        "name": "connectionTimeout",
+        "type": "Integer",
+        "description": "Connection timeout for SMS API requests"
+      }
+    ],
+    "methods": [
+      {
+        "name": "smsClient",
+        "returnType": "RestTemplate",
+        "parameters": [],
+        "description": "Creates and configures the RestTemplate for SMS API communication"
+      },
+      {
+        "name": "smsRetryPolicy",
+        "returnType": "RetryPolicy",
+        "parameters": [],
+        "description": "Configures the retry policy for SMS delivery attempts"
+      }
+    ]
+  },
+  {
+    "name": "NotificationRepository",
+    "package": "com.gradlemedium200.notification.repository",
+    "type": "repository",
+    "description": "Repository for persisting and retrieving notification data",
+    "dependencies": ["com.gradlemedium200.notification.model.NotificationMessage"],
+    "implements": ["org.springframework.data.jpa.repository.JpaRepository<NotificationMessage, Long>"],
+    "fields": [],
+    "methods": [
+      {
+        "name": "findByRecipientId",
+        "returnType": "List<NotificationMessage>",
+        "parameters": [
+          {
+            "name": "recipientId",
+            "type": "Long"
+          }
+        ],
+        "description": "Finds all notifications for a specific recipient"
+      },
+      {
+        "name": "findByStatus",
+        "returnType": "List<NotificationMessage>",
+        "parameters": [
+          {
+            "name": "status",
+            "type": "NotificationStatus"
+          }
+        ],
+        "description": "Finds all notifications with a specific status"
+      },
+      {
+        "name": "findByStatusAndChannelType",
+        "returnType": "List<NotificationMessage>",
+        "parameters": [
+          {
+            "name": "status",
+            "type": "NotificationStatus"
+          },
+          {
+            "name": "channelType",
+            "type": "String"
+          }
+        ],
+        "description": "Finds all notifications with a specific status and channel type"
+      },
+      {
+        "name": "findByRecipientIdAndCreatedAtAfter",
+        "returnType": "List<NotificationMessage>",
+        "parameters": [
+          {
+            "name": "recipientId",
+            "type": "Long"
+          },
+          {
+            "name": "createdAt",
+            "type": "LocalDateTime"
+          }
+        ],
+        "description": "Finds all notifications for a recipient created after a specific time"
+      },
+      {
+        "name": "countUnreadByRecipientId",
+        "returnType": "Integer",
+        "parameters": [
+          {
+            "name": "recipientId",
+            "type": "Long"
+          }
+        ],
+        "description": "Counts unread notifications for a specific recipient"
+      }
+    ]
+  },
+  {
+    "name": "TemplateRepository",
+    "package": "com.gradlemedium200.notification.template",
+    "type": "repository",
+    "description": "Repository for managing notification templates",
+    "dependencies": ["com.gradlemedium200.notification.model.NotificationTemplate"],
+    "implements": ["org.springframework.data.jpa.repository.JpaRepository<NotificationTemplate, Long>"],
+    "fields": [],
+    "methods": [
+      {
+        "name": "findByName",
+        "returnType": "NotificationTemplate",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "String"
+          }
+        ],
+        "description": "Finds a template by its name"
+      },
+      {
+        "name": "findByNameAndVersion",
+        "returnType": "NotificationTemplate",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "String"
+          },
+          {
+            "name": "version",
+            "type": "Integer"
+          }
+        ],
+        "description": "Finds a specific version of a template"
+      },
+      {
+        "name": "findByNameAndActiveTrue",
+        "returnType": "NotificationTemplate",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "String"
+          }
+        ],
+        "description": "Finds the active version of a template by name"
+      },
+      {
+        "name": "findByChannelsContains",
+        "returnType": "List<NotificationTemplate>",
+        "parameters": [
+          {
+            "name": "channel",
+            "type": "String"
+          }
+        ],
+        "description": "Finds templates applicable for a specific channel"
+      }
+    ]
+  },
+  {
+    "name": "NotificationChannel",
+    "package": "com.gradlemedium200.notification.channel",
+    "type": "interface",
+    "description": "Interface for different notification channels that can deliver messages",
+    "dependencies": ["com.gradlemedium200.notification.model.NotificationMessage"],
+    "fields": [],
+    "methods": [
+      {
+        "name": "send",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "NotificationMessage"
+          }
+        ],
+        "description": "Sends a notification through this channel"
+      },
+      {
+        "name": "getChannelType",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Returns the type identifier for this channel"
+      },
+      {
+        "name": "supportsMessage",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "NotificationMessage"
+          }
+        ],
+        "description": "Checks if this channel can handle the given message"
+      },
+      {
+        "name": "formatMessage",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "NotificationMessage"
+          }
+        ],
+        "description": "Formats the notification message for this specific channel"
+      }
+    ]
+  },
+  {
+    "name": "EmailNotificationChannel",
+    "package": "com.gradlemedium200.notification.channel.impl",
+    "type": "service",
+    "description": "Email-specific notification channel implementation that sends notifications via email",
+    "dependencies": ["com.gradlemedium200.notification.config.EmailConfig", "com.gradlemedium200.notification.model.NotificationMessage"],
+    "implements": ["com.gradlemedium200.notification.channel.NotificationChannel"],
+    "fields": [
+      {
+        "name": "javaMailSender",
+        "type": "JavaMailSender",
+        "description": "Spring's mail sender service"
+      },
+      {
+        "name": "templateEngine",
+        "type": "SpringTemplateEngine",
+        "description": "Template engine for processing email templates"
+      },
+      {
+        "name": "emailConfig",
+        "type": "EmailConfig",
+        "description": "Configuration for email sending"
+      }
+    ],
+    "methods": [
+      {
+        "name": "send",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "NotificationMessage"
+          }
+        ],
+        "description": "Sends a notification as an email"
+      },
+      {
+        "name": "getChannelType",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Returns 'EMAIL' as the channel type"
+      },
+      {
+        "name": "supportsMessage",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "NotificationMessage"
+          }
+        ],
+        "description": "Checks if the message is intended for email channel"
+      },
+      {
+        "name": "formatMessage",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "NotificationMessage"
+          }
+        ],
+        "description": "Formats the notification message for email delivery"
+      },
+      {
+        "name": "prepareEmailMessage",
+        "returnType": "MimeMessage",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "NotificationMessage"
+          }
+        ],
+        "description": "Prepares a MIME message from a notification message"
+      }
+    ]
+  },
+  {
+    "name": "SmsNotificationChannel",
+    "package": "com.gradlemedium200.notification.channel.impl",
+    "type": "service",
+    "description": "SMS-specific notification channel implementation that sends notifications via SMS",
+    "dependencies": ["com.gradlemedium200.notification.config.SmsConfig", "com.gradlemedium200.notification.model.NotificationMessage"],
+    "implements": ["com.gradlemedium200.notification.channel.NotificationChannel"],
+    "fields": [
+      {
+        "name": "smsClient",
+        "type": "RestTemplate",
+        "description": "REST client for SMS API communication"
+      },
+      {
+        "name": "smsConfig",
+        "type": "SmsConfig",
+        "description": "Configuration for SMS sending"
+      },
+      {
+        "name": "retryTemplate",
+        "type": "RetryTemplate",
+        "description": "Template for retry logic on failed SMS delivery"
+      }
+    ],
+    "methods": [
+      {
+        "name": "send",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "NotificationMessage"
+          }
+        ],
+        "description": "Sends a notification as an SMS"
+      },
+      {
+        "name": "getChannelType",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Returns 'SMS' as the channel type"
+      },
+      {
+        "name": "supportsMessage",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "NotificationMessage"
+          }
+        ],
+        "description": "Checks if the message is intended for SMS channel"
+      },
+      {
+        "name": "formatMessage",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "NotificationMessage"
+          }
+        ],
+        "description": "Formats the notification message for SMS delivery"
+      },
+      {
+        "name": "buildSmsRequest",
+        "returnType": "HttpEntity<Map<String, Object>>",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "NotificationMessage"
+          },
+          {
+            "name": "formattedContent",
+            "type": "String"
+          }
+        ],
+        "description": "Builds an HTTP request for the SMS API"
+      }
+    ]
+  }
+]

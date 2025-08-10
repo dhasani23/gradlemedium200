@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+  Email Templates Configuration for the Notification Service
+  Project: gradlemedium200
+  Module: notification-service
+-->
+<email-templates xmlns="http://www.gradlemedium200.com/notification/templates"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:schemaLocation="http://www.gradlemedium200.com/notification/templates email-templates.xsd">
+
+    <!-- Default configuration for all templates -->
+    <default-config>
+        <sender>noreply@gradlemedium200.com</sender>
+        <reply-to>support@gradlemedium200.com</reply-to>
+        <template-engine>thymeleaf</template-engine>
+        <character-encoding>UTF-8</character-encoding>
+        <include-footer>true</include-footer>
+        <company-name>GradleMedium200</company-name>
+        <support-url>https://gradlemedium200.com/support</support-url>
+        <logo-url>https://gradlemedium200.com/assets/logo.png</logo-url>
+    </default-config>
+
+    <!-- Template definitions -->
+    <template>
+        <id>welcome-email</id>
+        <name>Welcome Email</name>
+        <description>Sent to users when they first register</description>
+        <subject>Welcome to GradleMedium200!</subject>
+        <file>welcome-email.html</file>
+        <content-type>text/html</content-type>
+        <priority>HIGH</priority>
+        <send-immediately>true</send-immediately>
+        <required-parameters>
+            <parameter>userName</parameter>
+            <parameter>loginUrl</parameter>
+            <parameter>currentYear</parameter>
+        </required-parameters>
+        <optional-parameters>
+            <parameter>supportUrl</parameter>
+        </optional-parameters>
+    </template>
+
+    <template>
+        <id>password-reset</id>
+        <name>Password Reset</name>
+        <description>Sent to users when they request a password reset</description>
+        <subject>Password Reset Request</subject>
+        <file>password-reset.html</file>
+        <content-type>text/html</content-type>
+        <priority>HIGH</priority>
+        <expiration-hours>24</expiration-hours>
+        <send-immediately>true</send-immediately>
+        <required-parameters>
+            <parameter>userName</parameter>
+            <parameter>resetUrl</parameter>
+            <parameter>expiryHours</parameter>
+            <parameter>currentYear</parameter>
+        </required-parameters>
+    </template>
+
+    <template>
+        <id>notification-alert</id>
+        <name>Notification Alert</name>
+        <description>Generic notification alert template</description>
+        <subject>New Notification: ${notificationTitle}</subject>
+        <file>notification-alert.html</file>
+        <content-type>text/html</content-type>
+        <priority>DYNAMIC</priority>
+        <required-parameters>
+            <parameter>userName</parameter>
+            <parameter>notificationTitle</parameter>
+            <parameter>notificationMessage</parameter>
+            <parameter>notificationPriority</parameter>
+            <parameter>notificationCenterUrl</parameter>
+            <parameter>currentYear</parameter>
+        </required-parameters>
+        <optional-parameters>
+            <parameter>actionRequired</parameter>
+            <parameter>actionUrl</parameter>
+            <parameter>actionText</parameter>
+            <parameter>preferencesUrl</parameter>
+        </optional-parameters>
+    </template>
+
+    <template>
+        <id>account-verification</id>
+        <name>Account Verification</name>
+        <description>Email sent to verify user's email address</description>
+        <subject>Please Verify Your Email Address</subject>
+        <file>account-verification.html</file>
+        <content-type>text/html</content-type>
+        <priority>HIGH</priority>
+        <expiration-hours>24</expiration-hours>
+        <send-immediately>true</send-immediately>
+        <required-parameters>
+            <parameter>userName</parameter>
+            <parameter>verificationUrl</parameter>
+            <parameter>verificationCode</parameter>
+            <parameter>expiryHours</parameter>
+            <parameter>currentYear</parameter>
+        </required-parameters>
+    </template>
+
+    <!-- Email delivery configuration -->
+    <delivery-config>
+        <!-- TODO: Move these properties to application-specific config files -->
+        <retry-attempts>3</retry-attempts>
+        <retry-delay-seconds>300</retry-delay-seconds>
+        <max-batch-size>50</max-batch-size>
+        <throttle-limit>100</throttle-limit>
+        <throttle-period-seconds>60</throttle-period-seconds>
+    </delivery-config>
+    
+    <!-- Placeholder formats for dynamic content -->
+    <placeholder-formats>
+        <date-format>yyyy-MM-dd</date-format>
+        <time-format>HH:mm:ss</time-format>
+        <currency-format>$#,##0.00</currency-format>
+        <number-format>#,##0.##</number-format>
+    </placeholder-formats>
+</email-templates>

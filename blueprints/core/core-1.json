@@ -1,0 +1,763 @@
+[
+  {
+    "name": "BaseRepositoryImpl",
+    "package": "com.gradlemedium200.core.repository",
+    "type": "repository",
+    "description": "Generic implementation of BaseRepository interface",
+    "dependencies": [],
+    "implements": ["com.gradlemedium200.core.repository.BaseRepository"],
+    "extends": "",
+    "fields": [
+      {
+        "name": "entityManager",
+        "type": "javax.persistence.EntityManager",
+        "description": "JPA EntityManager for database operations"
+      },
+      {
+        "name": "entityClass",
+        "type": "Class<T>",
+        "description": "Class type of the entity being managed"
+      }
+    ],
+    "methods": [
+      {
+        "name": "findById",
+        "returnType": "Optional<T>",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "ID"
+          }
+        ],
+        "description": "Find an entity by its ID"
+      },
+      {
+        "name": "findAll",
+        "returnType": "List<T>",
+        "parameters": [],
+        "description": "Find all entities"
+      },
+      {
+        "name": "save",
+        "returnType": "T",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "T"
+          }
+        ],
+        "description": "Save an entity"
+      },
+      {
+        "name": "delete",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "T"
+          }
+        ],
+        "description": "Delete an entity"
+      },
+      {
+        "name": "deleteById",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "ID"
+          }
+        ],
+        "description": "Delete an entity by its ID"
+      },
+      {
+        "name": "count",
+        "returnType": "long",
+        "parameters": [],
+        "description": "Count all entities"
+      }
+    ]
+  },
+  {
+    "name": "BaseService",
+    "package": "com.gradlemedium200.core.service",
+    "type": "service",
+    "description": "Generic service interface that defines common business operations",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "findById",
+        "returnType": "Optional<T>",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "ID"
+          }
+        ],
+        "description": "Find an entity by its ID"
+      },
+      {
+        "name": "findAll",
+        "returnType": "List<T>",
+        "parameters": [],
+        "description": "Find all entities"
+      },
+      {
+        "name": "save",
+        "returnType": "T",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "T"
+          }
+        ],
+        "description": "Save an entity"
+      },
+      {
+        "name": "update",
+        "returnType": "T",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "T"
+          }
+        ],
+        "description": "Update an entity"
+      },
+      {
+        "name": "delete",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "T"
+          }
+        ],
+        "description": "Delete an entity"
+      },
+      {
+        "name": "deleteById",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "ID"
+          }
+        ],
+        "description": "Delete an entity by its ID"
+      }
+    ]
+  },
+  {
+    "name": "BaseServiceImpl",
+    "package": "com.gradlemedium200.core.service",
+    "type": "service",
+    "description": "Generic implementation of BaseService interface",
+    "dependencies": ["com.gradlemedium200.core.repository.BaseRepository"],
+    "implements": ["com.gradlemedium200.core.service.BaseService"],
+    "extends": "",
+    "fields": [
+      {
+        "name": "repository",
+        "type": "com.gradlemedium200.core.repository.BaseRepository<T, ID>",
+        "description": "Repository for database operations"
+      }
+    ],
+    "methods": [
+      {
+        "name": "findById",
+        "returnType": "Optional<T>",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "ID"
+          }
+        ],
+        "description": "Find an entity by its ID"
+      },
+      {
+        "name": "findAll",
+        "returnType": "List<T>",
+        "parameters": [],
+        "description": "Find all entities"
+      },
+      {
+        "name": "save",
+        "returnType": "T",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "T"
+          }
+        ],
+        "description": "Save an entity"
+      },
+      {
+        "name": "update",
+        "returnType": "T",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "T"
+          }
+        ],
+        "description": "Update an entity"
+      },
+      {
+        "name": "delete",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "T"
+          }
+        ],
+        "description": "Delete an entity"
+      },
+      {
+        "name": "deleteById",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "ID"
+          }
+        ],
+        "description": "Delete an entity by its ID"
+      }
+    ]
+  },
+  {
+    "name": "ValidationException",
+    "package": "com.gradlemedium200.core.exception",
+    "type": "exception",
+    "description": "Exception thrown when validation fails",
+    "dependencies": [],
+    "implements": [],
+    "extends": "java.lang.RuntimeException",
+    "fields": [
+      {
+        "name": "violations",
+        "type": "java.util.Map<String, String>",
+        "description": "Map of validation violations (field name -> error message)"
+      }
+    ],
+    "methods": [
+      {
+        "name": "ValidationException",
+        "returnType": "",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "String"
+          }
+        ],
+        "description": "Constructor with message"
+      },
+      {
+        "name": "ValidationException",
+        "returnType": "",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "String"
+          },
+          {
+            "name": "violations",
+            "type": "java.util.Map<String, String>"
+          }
+        ],
+        "description": "Constructor with message and violations map"
+      },
+      {
+        "name": "getViolations",
+        "returnType": "java.util.Map<String, String>",
+        "parameters": [],
+        "description": "Get the map of validation violations"
+      },
+      {
+        "name": "addViolation",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "field",
+            "type": "String"
+          },
+          {
+            "name": "message",
+            "type": "String"
+          }
+        ],
+        "description": "Add a validation violation"
+      }
+    ]
+  },
+  {
+    "name": "ResourceNotFoundException",
+    "package": "com.gradlemedium200.core.exception",
+    "type": "exception",
+    "description": "Exception thrown when a requested resource is not found",
+    "dependencies": [],
+    "implements": [],
+    "extends": "java.lang.RuntimeException",
+    "fields": [
+      {
+        "name": "resourceType",
+        "type": "String",
+        "description": "Type of resource that was not found"
+      },
+      {
+        "name": "resourceId",
+        "type": "Object",
+        "description": "ID of the resource that was not found"
+      }
+    ],
+    "methods": [
+      {
+        "name": "ResourceNotFoundException",
+        "returnType": "",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "String"
+          }
+        ],
+        "description": "Constructor with message"
+      },
+      {
+        "name": "ResourceNotFoundException",
+        "returnType": "",
+        "parameters": [
+          {
+            "name": "resourceType",
+            "type": "String"
+          },
+          {
+            "name": "resourceId",
+            "type": "Object"
+          }
+        ],
+        "description": "Constructor with resource type and ID"
+      },
+      {
+        "name": "getResourceType",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the type of resource that was not found"
+      },
+      {
+        "name": "getResourceId",
+        "returnType": "Object",
+        "parameters": [],
+        "description": "Get the ID of the resource that was not found"
+      }
+    ]
+  },
+  {
+    "name": "AuthenticationException",
+    "package": "com.gradlemedium200.core.exception",
+    "type": "exception",
+    "description": "Exception thrown when authentication fails",
+    "dependencies": [],
+    "implements": [],
+    "extends": "java.lang.RuntimeException",
+    "fields": [],
+    "methods": [
+      {
+        "name": "AuthenticationException",
+        "returnType": "",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "String"
+          }
+        ],
+        "description": "Constructor with message"
+      },
+      {
+        "name": "AuthenticationException",
+        "returnType": "",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "String"
+          },
+          {
+            "name": "cause",
+            "type": "Throwable"
+          }
+        ],
+        "description": "Constructor with message and cause"
+      }
+    ]
+  },
+  {
+    "name": "AuthorizationException",
+    "package": "com.gradlemedium200.core.exception",
+    "type": "exception",
+    "description": "Exception thrown when authorization fails",
+    "dependencies": [],
+    "implements": [],
+    "extends": "java.lang.RuntimeException",
+    "fields": [
+      {
+        "name": "requiredRole",
+        "type": "String",
+        "description": "Role required for the operation"
+      },
+      {
+        "name": "username",
+        "type": "String",
+        "description": "Username of the user who was not authorized"
+      }
+    ],
+    "methods": [
+      {
+        "name": "AuthorizationException",
+        "returnType": "",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "String"
+          }
+        ],
+        "description": "Constructor with message"
+      },
+      {
+        "name": "AuthorizationException",
+        "returnType": "",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "String"
+          },
+          {
+            "name": "requiredRole",
+            "type": "String"
+          },
+          {
+            "name": "username",
+            "type": "String"
+          }
+        ],
+        "description": "Constructor with message, required role and username"
+      },
+      {
+        "name": "getRequiredRole",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the role required for the operation"
+      },
+      {
+        "name": "getUsername",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the username of the user who was not authorized"
+      }
+    ]
+  },
+  {
+    "name": "BusinessException",
+    "package": "com.gradlemedium200.core.exception",
+    "type": "exception",
+    "description": "Exception thrown when a business rule is violated",
+    "dependencies": [],
+    "implements": [],
+    "extends": "java.lang.RuntimeException",
+    "fields": [
+      {
+        "name": "errorCode",
+        "type": "String",
+        "description": "Error code for the business exception"
+      }
+    ],
+    "methods": [
+      {
+        "name": "BusinessException",
+        "returnType": "",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "String"
+          }
+        ],
+        "description": "Constructor with message"
+      },
+      {
+        "name": "BusinessException",
+        "returnType": "",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "String"
+          },
+          {
+            "name": "errorCode",
+            "type": "String"
+          }
+        ],
+        "description": "Constructor with message and error code"
+      },
+      {
+        "name": "getErrorCode",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Get the error code for the business exception"
+      }
+    ]
+  },
+  {
+    "name": "ExceptionTranslator",
+    "package": "com.gradlemedium200.core.exception",
+    "type": "handler",
+    "description": "Class for translating exceptions to appropriate HTTP responses",
+    "dependencies": [
+      "com.gradlemedium200.core.exception.ValidationException",
+      "com.gradlemedium200.core.exception.ResourceNotFoundException",
+      "com.gradlemedium200.core.exception.AuthenticationException",
+      "com.gradlemedium200.core.exception.AuthorizationException"
+    ],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "handleValidationException",
+        "returnType": "ResponseEntity<ErrorResponse>",
+        "parameters": [
+          {
+            "name": "ex",
+            "type": "com.gradlemedium200.core.exception.ValidationException"
+          }
+        ],
+        "description": "Handle validation exceptions"
+      },
+      {
+        "name": "handleResourceNotFoundException",
+        "returnType": "ResponseEntity<ErrorResponse>",
+        "parameters": [
+          {
+            "name": "ex",
+            "type": "com.gradlemedium200.core.exception.ResourceNotFoundException"
+          }
+        ],
+        "description": "Handle resource not found exceptions"
+      },
+      {
+        "name": "handleAuthenticationException",
+        "returnType": "ResponseEntity<ErrorResponse>",
+        "parameters": [
+          {
+            "name": "ex",
+            "type": "com.gradlemedium200.core.exception.AuthenticationException"
+          }
+        ],
+        "description": "Handle authentication exceptions"
+      },
+      {
+        "name": "handleAuthorizationException",
+        "returnType": "ResponseEntity<ErrorResponse>",
+        "parameters": [
+          {
+            "name": "ex",
+            "type": "com.gradlemedium200.core.exception.AuthorizationException"
+          }
+        ],
+        "description": "Handle authorization exceptions"
+      },
+      {
+        "name": "handleBusinessException",
+        "returnType": "ResponseEntity<ErrorResponse>",
+        "parameters": [
+          {
+            "name": "ex",
+            "type": "com.gradlemedium200.core.exception.BusinessException"
+          }
+        ],
+        "description": "Handle business exceptions"
+      },
+      {
+        "name": "handleGenericException",
+        "returnType": "ResponseEntity<ErrorResponse>",
+        "parameters": [
+          {
+            "name": "ex",
+            "type": "Exception"
+          }
+        ],
+        "description": "Handle all other exceptions"
+      }
+    ]
+  },
+  {
+    "name": "StringUtils",
+    "package": "com.gradlemedium200.core.util",
+    "type": "utility",
+    "description": "Utility class for string manipulation and validation",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "isNullOrEmpty",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "str",
+            "type": "String"
+          }
+        ],
+        "description": "Check if a string is null or empty"
+      },
+      {
+        "name": "isNullOrBlank",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "str",
+            "type": "String"
+          }
+        ],
+        "description": "Check if a string is null or blank"
+      },
+      {
+        "name": "truncate",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "str",
+            "type": "String"
+          },
+          {
+            "name": "maxLength",
+            "type": "int"
+          }
+        ],
+        "description": "Truncate a string to a maximum length"
+      },
+      {
+        "name": "toSlug",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "String"
+          }
+        ],
+        "description": "Convert a string to a URL-friendly slug"
+      },
+      {
+        "name": "capitalize",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "str",
+            "type": "String"
+          }
+        ],
+        "description": "Capitalize the first letter of a string"
+      }
+    ]
+  },
+  {
+    "name": "DateUtils",
+    "package": "com.gradlemedium200.core.util",
+    "type": "utility",
+    "description": "Utility class for date manipulation and formatting",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "DEFAULT_DATE_FORMAT",
+        "type": "String",
+        "description": "Default date format pattern"
+      },
+      {
+        "name": "DEFAULT_DATETIME_FORMAT",
+        "type": "String",
+        "description": "Default datetime format pattern"
+      }
+    ],
+    "methods": [
+      {
+        "name": "formatDate",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "date",
+            "type": "java.time.LocalDate"
+          }
+        ],
+        "description": "Format a date using the default date format"
+      },
+      {
+        "name": "formatDate",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "date",
+            "type": "java.time.LocalDate"
+          },
+          {
+            "name": "pattern",
+            "type": "String"
+          }
+        ],
+        "description": "Format a date using the specified pattern"
+      },
+      {
+        "name": "formatDateTime",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "dateTime",
+            "type": "java.time.LocalDateTime"
+          }
+        ],
+        "description": "Format a datetime using the default datetime format"
+      },
+      {
+        "name": "formatDateTime",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "dateTime",
+            "type": "java.time.LocalDateTime"
+          },
+          {
+            "name": "pattern",
+            "type": "String"
+          }
+        ],
+        "description": "Format a datetime using the specified pattern"
+      },
+      {
+        "name": "parseDate",
+        "returnType": "java.time.LocalDate",
+        "parameters": [
+          {
+            "name": "dateStr",
+            "type": "String"
+          }
+        ],
+        "description": "Parse a date string using the default date format"
+      },
+      {
+        "name": "parseDateTime",
+        "returnType": "java.time.LocalDateTime",
+        "parameters": [
+          {
+            "name": "dateTimeStr",
+            "type": "String"
+          }
+        ],
+        "description": "Parse a datetime string using the default datetime format"
+      }
+    ]
+  }
+]

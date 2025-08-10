@@ -1,0 +1,349 @@
+{
+    "module": "payment-service",
+    "description": "Handles payment processing, integrations with payment gateways, and transaction records. This module provides abstractions for different payment methods, implements payment gateway adapters, manages payment transactions, and handles payment verification. It includes strategies for handling payment failures and retries.",
+    "file_count": 25,
+    "module_path": "payment-service",
+    "interfaces": [
+        "com.gradlemedium200.payment.api.PaymentService",
+        "com.gradlemedium200.payment.api.PaymentGateway",
+        "com.gradlemedium200.payment.api.PaymentProcessor",
+        "com.gradlemedium200.payment.api.TransactionManager",
+        "com.gradlemedium200.payment.api.PaymentStrategy"
+    ],
+    "dependencies": [
+        "core",
+        "order-management"
+    ],
+    "classes": [
+        {
+            "name": "PaymentServiceImpl",
+            "package": "com.gradlemedium200.payment.service",
+            "type": "service",
+            "description": "Main implementation of the payment service interface that orchestrates payment processing workflows",
+            "dependencies": [
+                "com.gradlemedium200.payment.api.PaymentProcessor",
+                "com.gradlemedium200.payment.api.TransactionManager",
+                "com.gradlemedium200.payment.api.PaymentStrategy",
+                "com.gradlemedium200.payment.model.Payment",
+                "com.gradlemedium200.core.exception.BusinessException"
+            ],
+            "implements": ["com.gradlemedium200.payment.api.PaymentService"],
+            "extends": null
+        },
+        {
+            "name": "PaymentController",
+            "package": "com.gradlemedium200.payment.controller",
+            "type": "controller",
+            "description": "REST controller that exposes payment processing endpoints",
+            "dependencies": [
+                "com.gradlemedium200.payment.api.PaymentService",
+                "com.gradlemedium200.payment.dto.PaymentRequest",
+                "com.gradlemedium200.payment.dto.PaymentResponse"
+            ],
+            "implements": [],
+            "extends": null
+        },
+        {
+            "name": "Payment",
+            "package": "com.gradlemedium200.payment.model",
+            "type": "model",
+            "description": "Core domain entity representing a payment in the system",
+            "dependencies": [
+                "com.gradlemedium200.payment.model.PaymentStatus",
+                "com.gradlemedium200.payment.model.PaymentMethod"
+            ],
+            "implements": [],
+            "extends": null
+        },
+        {
+            "name": "PaymentStatus",
+            "package": "com.gradlemedium200.payment.model",
+            "type": "enum",
+            "description": "Enumeration of possible payment statuses (PENDING, PROCESSING, COMPLETED, FAILED)",
+            "dependencies": [],
+            "implements": [],
+            "extends": null
+        },
+        {
+            "name": "PaymentMethod",
+            "package": "com.gradlemedium200.payment.model",
+            "type": "enum",
+            "description": "Enumeration of supported payment methods (CREDIT_CARD, DEBIT_CARD, PAYPAL, BANK_TRANSFER)",
+            "dependencies": [],
+            "implements": [],
+            "extends": null
+        },
+        {
+            "name": "Transaction",
+            "package": "com.gradlemedium200.payment.model",
+            "type": "model",
+            "description": "Entity that represents a payment transaction record with gateway information",
+            "dependencies": [
+                "com.gradlemedium200.payment.model.TransactionStatus",
+                "com.gradlemedium200.payment.model.Payment"
+            ],
+            "implements": [],
+            "extends": null
+        },
+        {
+            "name": "TransactionStatus",
+            "package": "com.gradlemedium200.payment.model",
+            "type": "enum",
+            "description": "Enumeration of transaction statuses (INITIATED, PROCESSING, COMPLETED, FAILED, REFUNDED)",
+            "dependencies": [],
+            "implements": [],
+            "extends": null
+        },
+        {
+            "name": "PaymentRequest",
+            "package": "com.gradlemedium200.payment.dto",
+            "type": "dto",
+            "description": "Data Transfer Object for payment request information",
+            "dependencies": [
+                "com.gradlemedium200.payment.model.PaymentMethod"
+            ],
+            "implements": [],
+            "extends": null
+        },
+        {
+            "name": "PaymentResponse",
+            "package": "com.gradlemedium200.payment.dto",
+            "type": "dto",
+            "description": "Data Transfer Object for payment response information",
+            "dependencies": [
+                "com.gradlemedium200.payment.model.PaymentStatus"
+            ],
+            "implements": [],
+            "extends": null
+        },
+        {
+            "name": "TransactionManagerImpl",
+            "package": "com.gradlemedium200.payment.service",
+            "type": "service",
+            "description": "Implementation of transaction manager that handles recording and querying transactions",
+            "dependencies": [
+                "com.gradlemedium200.payment.model.Transaction",
+                "com.gradlemedium200.payment.repository.TransactionRepository"
+            ],
+            "implements": ["com.gradlemedium200.payment.api.TransactionManager"],
+            "extends": null
+        },
+        {
+            "name": "PayPalGateway",
+            "package": "com.gradlemedium200.payment.gateway",
+            "type": "gateway",
+            "description": "Implementation of PayPal payment gateway integration",
+            "dependencies": [
+                "com.gradlemedium200.payment.config.PayPalConfig",
+                "com.gradlemedium200.payment.model.Transaction"
+            ],
+            "implements": ["com.gradlemedium200.payment.api.PaymentGateway"],
+            "extends": null
+        },
+        {
+            "name": "StripeGateway",
+            "package": "com.gradlemedium200.payment.gateway",
+            "type": "gateway",
+            "description": "Implementation of Stripe payment gateway integration",
+            "dependencies": [
+                "com.gradlemedium200.payment.config.StripeConfig",
+                "com.gradlemedium200.payment.model.Transaction"
+            ],
+            "implements": ["com.gradlemedium200.payment.api.PaymentGateway"],
+            "extends": null
+        },
+        {
+            "name": "GatewayFactory",
+            "package": "com.gradlemedium200.payment.factory",
+            "type": "factory",
+            "description": "Factory class that creates appropriate payment gateway instances based on payment method",
+            "dependencies": [
+                "com.gradlemedium200.payment.api.PaymentGateway",
+                "com.gradlemedium200.payment.gateway.PayPalGateway",
+                "com.gradlemedium200.payment.gateway.StripeGateway",
+                "com.gradlemedium200.payment.model.PaymentMethod"
+            ],
+            "implements": [],
+            "extends": null
+        },
+        {
+            "name": "PaymentProcessorImpl",
+            "package": "com.gradlemedium200.payment.service",
+            "type": "service",
+            "description": "Implementation of payment processor that handles the core payment processing logic",
+            "dependencies": [
+                "com.gradlemedium200.payment.api.PaymentGateway",
+                "com.gradlemedium200.payment.factory.GatewayFactory",
+                "com.gradlemedium200.payment.model.Payment",
+                "com.gradlemedium200.payment.model.Transaction"
+            ],
+            "implements": ["com.gradlemedium200.payment.api.PaymentProcessor"],
+            "extends": null
+        },
+        {
+            "name": "PaymentRepository",
+            "package": "com.gradlemedium200.payment.repository",
+            "type": "repository",
+            "description": "Spring Data repository for Payment entity persistence",
+            "dependencies": [
+                "com.gradlemedium200.payment.model.Payment",
+                "org.springframework.data.jpa.repository.JpaRepository"
+            ],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository<Payment, Long>"
+        },
+        {
+            "name": "TransactionRepository",
+            "package": "com.gradlemedium200.payment.repository",
+            "type": "repository",
+            "description": "Spring Data repository for Transaction entity persistence",
+            "dependencies": [
+                "com.gradlemedium200.payment.model.Transaction",
+                "org.springframework.data.jpa.repository.JpaRepository"
+            ],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository<Transaction, Long>"
+        },
+        {
+            "name": "PaymentConfig",
+            "package": "com.gradlemedium200.payment.config",
+            "type": "configuration",
+            "description": "Configuration class for payment service settings",
+            "dependencies": [],
+            "implements": [],
+            "extends": null
+        },
+        {
+            "name": "PayPalConfig",
+            "package": "com.gradlemedium200.payment.config",
+            "type": "configuration",
+            "description": "Configuration properties for PayPal integration",
+            "dependencies": [],
+            "implements": [],
+            "extends": null
+        },
+        {
+            "name": "StripeConfig",
+            "package": "com.gradlemedium200.payment.config",
+            "type": "configuration",
+            "description": "Configuration properties for Stripe integration",
+            "dependencies": [],
+            "implements": [],
+            "extends": null
+        },
+        {
+            "name": "DefaultPaymentStrategy",
+            "package": "com.gradlemedium200.payment.strategy",
+            "type": "strategy",
+            "description": "Default implementation of payment strategy using standard processing approach",
+            "dependencies": [
+                "com.gradlemedium200.payment.api.PaymentGateway",
+                "com.gradlemedium200.payment.model.Payment"
+            ],
+            "implements": ["com.gradlemedium200.payment.api.PaymentStrategy"],
+            "extends": null
+        },
+        {
+            "name": "RetryPaymentStrategy",
+            "package": "com.gradlemedium200.payment.strategy",
+            "type": "strategy",
+            "description": "Payment strategy that implements retry logic for failed payments",
+            "dependencies": [
+                "com.gradlemedium200.payment.api.PaymentGateway",
+                "com.gradlemedium200.payment.model.Payment"
+            ],
+            "implements": ["com.gradlemedium200.payment.api.PaymentStrategy"],
+            "extends": null
+        },
+        {
+            "name": "PaymentStrategyFactory",
+            "package": "com.gradlemedium200.payment.factory",
+            "type": "factory",
+            "description": "Factory that creates appropriate payment strategy based on payment details and configuration",
+            "dependencies": [
+                "com.gradlemedium200.payment.api.PaymentStrategy",
+                "com.gradlemedium200.payment.strategy.DefaultPaymentStrategy",
+                "com.gradlemedium200.payment.strategy.RetryPaymentStrategy"
+            ],
+            "implements": [],
+            "extends": null
+        },
+        {
+            "name": "PaymentValidator",
+            "package": "com.gradlemedium200.payment.validation",
+            "type": "validator",
+            "description": "Validator for payment requests that ensures data integrity and business rules",
+            "dependencies": [
+                "com.gradlemedium200.payment.dto.PaymentRequest",
+                "com.gradlemedium200.core.exception.ValidationException"
+            ],
+            "implements": [],
+            "extends": null
+        },
+        {
+            "name": "PaymentEventPublisher",
+            "package": "com.gradlemedium200.payment.event",
+            "type": "event",
+            "description": "Publisher for payment-related events that other services can subscribe to",
+            "dependencies": [
+                "com.gradlemedium200.payment.event.PaymentEvent",
+                "org.springframework.context.ApplicationEventPublisher"
+            ],
+            "implements": [],
+            "extends": null
+        },
+        {
+            "name": "PaymentEvent",
+            "package": "com.gradlemedium200.payment.event",
+            "type": "event",
+            "description": "Event class for payment status changes and notifications",
+            "dependencies": [
+                "com.gradlemedium200.payment.model.Payment"
+            ],
+            "implements": [],
+            "extends": "org.springframework.context.ApplicationEvent"
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "payment-service/build.gradle",
+            "description": "Gradle build file for the payment-service module"
+        },
+        {
+            "path": "payment-service/src/main/resources/application-payment.yml",
+            "description": "Configuration properties for the payment-service module"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium200.payment.model.PaymentStatus",
+        "com.gradlemedium200.payment.model.PaymentMethod", 
+        "com.gradlemedium200.payment.model.TransactionStatus",
+        "com.gradlemedium200.payment.model.Payment",
+        "com.gradlemedium200.payment.model.Transaction",
+        "com.gradlemedium200.payment.dto.PaymentRequest",
+        "com.gradlemedium200.payment.dto.PaymentResponse",
+        "com.gradlemedium200.payment.repository.PaymentRepository",
+        "com.gradlemedium200.payment.repository.TransactionRepository",
+        "com.gradlemedium200.payment.api.PaymentGateway",
+        "com.gradlemedium200.payment.api.TransactionManager",
+        "com.gradlemedium200.payment.api.PaymentProcessor",
+        "com.gradlemedium200.payment.api.PaymentStrategy",
+        "com.gradlemedium200.payment.api.PaymentService",
+        "com.gradlemedium200.payment.config.PaymentConfig",
+        "com.gradlemedium200.payment.config.PayPalConfig",
+        "com.gradlemedium200.payment.config.StripeConfig",
+        "com.gradlemedium200.payment.gateway.PayPalGateway",
+        "com.gradlemedium200.payment.gateway.StripeGateway",
+        "com.gradlemedium200.payment.factory.GatewayFactory",
+        "com.gradlemedium200.payment.strategy.DefaultPaymentStrategy",
+        "com.gradlemedium200.payment.strategy.RetryPaymentStrategy",
+        "com.gradlemedium200.payment.factory.PaymentStrategyFactory",
+        "com.gradlemedium200.payment.event.PaymentEvent",
+        "com.gradlemedium200.payment.event.PaymentEventPublisher",
+        "com.gradlemedium200.payment.validation.PaymentValidator",
+        "com.gradlemedium200.payment.service.TransactionManagerImpl",
+        "com.gradlemedium200.payment.service.PaymentProcessorImpl",
+        "com.gradlemedium200.payment.service.PaymentServiceImpl",
+        "com.gradlemedium200.payment.controller.PaymentController"
+    ]
+}

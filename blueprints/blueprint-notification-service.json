@@ -1,0 +1,174 @@
+{
+  "module": "notification-service",
+  "description": "Manages notifications through various channels like email, SMS, and in-app messages. This module implements templates for different types of notifications, notification delivery strategies, and notification preferences. It integrates with third-party notification services and implements queueing mechanisms for reliable delivery.",
+  "file_count": 15,
+  "module_path": "notification-service",
+  "interfaces": {
+    "com.gradlemedium200.notification.service.NotificationService": "Defines the core notification operations",
+    "com.gradlemedium200.notification.channel.NotificationChannel": "Interface for different notification channels",
+    "com.gradlemedium200.notification.template.TemplateEngine": "Interface for processing notification templates",
+    "com.gradlemedium200.notification.queue.NotificationQueue": "Interface for notification queuing mechanism"
+  },
+  "dependencies": {
+    "core": "For common utility functions and base classes",
+    "user-management": "For user preferences and contact information"
+  },
+  "classes": [
+    {
+      "name": "NotificationServiceImpl",
+      "package": "com.gradlemedium200.notification.service",
+      "type": "service",
+      "description": "Main service implementation that orchestrates notification creation, formatting, and delivery across channels",
+      "dependencies": ["com.gradlemedium200.notification.channel.NotificationChannel", "com.gradlemedium200.notification.template.TemplateEngine", "com.gradlemedium200.notification.queue.NotificationQueue"],
+      "implements": ["com.gradlemedium200.notification.service.NotificationService"]
+    },
+    {
+      "name": "EmailNotificationChannel",
+      "package": "com.gradlemedium200.notification.channel.impl",
+      "type": "service",
+      "description": "Email-specific notification channel implementation that sends notifications via email",
+      "dependencies": ["com.gradlemedium200.notification.config.EmailConfig"],
+      "implements": ["com.gradlemedium200.notification.channel.NotificationChannel"]
+    },
+    {
+      "name": "SmsNotificationChannel",
+      "package": "com.gradlemedium200.notification.channel.impl",
+      "type": "service",
+      "description": "SMS-specific notification channel implementation that sends notifications via SMS",
+      "dependencies": ["com.gradlemedium200.notification.config.SmsConfig"],
+      "implements": ["com.gradlemedium200.notification.channel.NotificationChannel"]
+    },
+    {
+      "name": "InAppNotificationChannel",
+      "package": "com.gradlemedium200.notification.channel.impl",
+      "type": "service",
+      "description": "In-app notification channel implementation that sends notifications to user's app inbox",
+      "dependencies": ["com.gradlemedium200.notification.repository.NotificationRepository"],
+      "implements": ["com.gradlemedium200.notification.channel.NotificationChannel"]
+    },
+    {
+      "name": "NotificationTemplateEngineImpl",
+      "package": "com.gradlemedium200.notification.template",
+      "type": "service",
+      "description": "Service that processes templates with dynamic content for notifications",
+      "dependencies": ["com.gradlemedium200.notification.template.TemplateRepository"],
+      "implements": ["com.gradlemedium200.notification.template.TemplateEngine"]
+    },
+    {
+      "name": "NotificationQueueServiceImpl",
+      "package": "com.gradlemedium200.notification.queue",
+      "type": "service",
+      "description": "Service that handles queuing of notifications for reliable delivery and retry logic",
+      "dependencies": ["com.gradlemedium200.notification.model.NotificationMessage"],
+      "implements": ["com.gradlemedium200.notification.queue.NotificationQueue"]
+    },
+    {
+      "name": "NotificationMessage",
+      "package": "com.gradlemedium200.notification.model",
+      "type": "model",
+      "description": "Core domain model representing a notification message with content and metadata",
+      "dependencies": []
+    },
+    {
+      "name": "NotificationPreference",
+      "package": "com.gradlemedium200.notification.model",
+      "type": "model",
+      "description": "Model representing user preferences for notifications including opted-in channels and frequency",
+      "dependencies": []
+    },
+    {
+      "name": "NotificationTemplate",
+      "package": "com.gradlemedium200.notification.model",
+      "type": "model",
+      "description": "Model representing a template for notifications with placeholders for dynamic content",
+      "dependencies": []
+    },
+    {
+      "name": "NotificationController",
+      "package": "com.gradlemedium200.notification.controller",
+      "type": "controller",
+      "description": "REST controller for notification operations like sending notifications and managing preferences",
+      "dependencies": ["com.gradlemedium200.notification.service.NotificationService", "com.gradlemedium200.notification.service.NotificationPreferenceService"],
+      "implements": []
+    },
+    {
+      "name": "NotificationRepository",
+      "package": "com.gradlemedium200.notification.repository",
+      "type": "repository",
+      "description": "Repository for persisting and retrieving notification data",
+      "dependencies": ["com.gradlemedium200.notification.model.NotificationMessage"],
+      "implements": ["org.springframework.data.jpa.repository.JpaRepository<NotificationMessage, Long>"]
+    },
+    {
+      "name": "TemplateRepository",
+      "package": "com.gradlemedium200.notification.template",
+      "type": "repository",
+      "description": "Repository for managing notification templates",
+      "dependencies": ["com.gradlemedium200.notification.model.NotificationTemplate"],
+      "implements": ["org.springframework.data.jpa.repository.JpaRepository<NotificationTemplate, Long>"]
+    },
+    {
+      "name": "NotificationPreferenceService",
+      "package": "com.gradlemedium200.notification.service",
+      "type": "service",
+      "description": "Service for managing user notification preferences",
+      "dependencies": ["com.gradlemedium200.notification.model.NotificationPreference", "com.gradlemedium200.user.service.UserService"],
+      "implements": []
+    },
+    {
+      "name": "EmailConfig",
+      "package": "com.gradlemedium200.notification.config",
+      "type": "configuration",
+      "description": "Configuration properties and beans for email notification delivery",
+      "dependencies": [],
+      "implements": []
+    },
+    {
+      "name": "SmsConfig",
+      "package": "com.gradlemedium200.notification.config",
+      "type": "configuration",
+      "description": "Configuration properties and beans for SMS notification delivery",
+      "dependencies": [],
+      "implements": []
+    }
+  ],
+  "configFiles": [
+    {
+      "path": "notification-service/build.gradle",
+      "description": "Build file for the notification-service module"
+    },
+    {
+      "path": "notification-service/src/main/resources/application.properties",
+      "description": "Configuration properties for the notification-service module"
+    },
+    {
+      "path": "notification-service/src/main/resources/templates/email-templates",
+      "description": "Directory containing email notification templates"
+    },
+    {
+      "path": "notification-service/src/main/resources/templates/sms-templates",
+      "description": "Directory containing SMS notification templates"
+    }
+  ],
+  "generationOrder": [
+    "com.gradlemedium200.notification.model.NotificationMessage",
+    "com.gradlemedium200.notification.model.NotificationPreference",
+    "com.gradlemedium200.notification.model.NotificationTemplate",
+    "com.gradlemedium200.notification.config.EmailConfig",
+    "com.gradlemedium200.notification.config.SmsConfig",
+    "com.gradlemedium200.notification.repository.NotificationRepository",
+    "com.gradlemedium200.notification.template.TemplateRepository",
+    "com.gradlemedium200.notification.channel.NotificationChannel",
+    "com.gradlemedium200.notification.channel.impl.EmailNotificationChannel",
+    "com.gradlemedium200.notification.channel.impl.SmsNotificationChannel",
+    "com.gradlemedium200.notification.channel.impl.InAppNotificationChannel",
+    "com.gradlemedium200.notification.template.TemplateEngine",
+    "com.gradlemedium200.notification.template.NotificationTemplateEngineImpl",
+    "com.gradlemedium200.notification.queue.NotificationQueue",
+    "com.gradlemedium200.notification.queue.NotificationQueueServiceImpl",
+    "com.gradlemedium200.notification.service.NotificationPreferenceService",
+    "com.gradlemedium200.notification.service.NotificationService",
+    "com.gradlemedium200.notification.service.NotificationServiceImpl",
+    "com.gradlemedium200.notification.controller.NotificationController"
+  ]
+}

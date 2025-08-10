@@ -1,0 +1,349 @@
+{
+    "module": "user-management",
+    "description": "Handles user registration, authentication, authorization, and profile management. This module implements Spring Security for authentication flows, user roles and permissions management, JWT token handling, password encryption, and user profile CRUD operations. It depends on the core module for basic user entity definitions and repository interfaces.",
+    "file_count": 30,
+    "module_path": "user-management",
+    "interfaces": [
+        "com.gradlemedium200.usermanagement.service.AuthenticationService",
+        "com.gradlemedium200.usermanagement.service.UserService",
+        "com.gradlemedium200.usermanagement.service.RoleService",
+        "com.gradlemedium200.usermanagement.service.PermissionService",
+        "com.gradlemedium200.usermanagement.service.TokenService",
+        "com.gradlemedium200.usermanagement.service.UserProfileService",
+        "com.gradlemedium200.usermanagement.repository.UserProfileRepository",
+        "com.gradlemedium200.usermanagement.repository.RoleRepository",
+        "com.gradlemedium200.usermanagement.repository.PermissionRepository"
+    ],
+    "dependencies": {
+        "core": "Basic user entity definitions and repository interfaces",
+        "spring-security-core": "Core Spring Security functionality",
+        "spring-security-web": "Web security components",
+        "spring-security-config": "Security configuration",
+        "jjwt": "JWT token creation and validation",
+        "spring-boot-starter-data-jpa": "JPA data access",
+        "spring-boot-starter-validation": "Input validation"
+    },
+    "classes": [
+        {
+            "name": "UserManagementApplication",
+            "package": "com.gradlemedium200.usermanagement",
+            "type": "application",
+            "description": "Spring Boot application entry point for the user management module",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserDetailsImpl",
+            "package": "com.gradlemedium200.usermanagement.security",
+            "type": "model",
+            "description": "Implementation of UserDetails interface from Spring Security to provide core user information",
+            "dependencies": ["com.gradlemedium200.core.model.User", "org.springframework.security.core.userdetails.UserDetails"],
+            "implements": ["org.springframework.security.core.userdetails.UserDetails"],
+            "extends": ""
+        },
+        {
+            "name": "JwtTokenProvider",
+            "package": "com.gradlemedium200.usermanagement.security",
+            "type": "service",
+            "description": "Service for generating and validating JWT tokens",
+            "dependencies": ["io.jsonwebtoken.Jwts", "com.gradlemedium200.usermanagement.config.JwtConfig"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "JwtAuthenticationFilter",
+            "package": "com.gradlemedium200.usermanagement.security",
+            "type": "security",
+            "description": "Filter for processing JWT authentication tokens from requests",
+            "dependencies": ["com.gradlemedium200.usermanagement.security.JwtTokenProvider", "org.springframework.security.core.userdetails.UserDetailsService"],
+            "implements": [],
+            "extends": "org.springframework.web.filter.OncePerRequestFilter"
+        },
+        {
+            "name": "SecurityConfig",
+            "package": "com.gradlemedium200.usermanagement.config",
+            "type": "config",
+            "description": "Spring Security configuration for authentication and authorization",
+            "dependencies": ["com.gradlemedium200.usermanagement.security.JwtAuthenticationFilter", "org.springframework.security.authentication.AuthenticationManager"],
+            "implements": [],
+            "extends": "org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter"
+        },
+        {
+            "name": "JwtConfig",
+            "package": "com.gradlemedium200.usermanagement.config",
+            "type": "config",
+            "description": "Configuration properties for JWT token generation and validation",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserProfile",
+            "package": "com.gradlemedium200.usermanagement.model",
+            "type": "model",
+            "description": "Entity representing extended user profile information",
+            "dependencies": ["com.gradlemedium200.core.model.User", "javax.persistence.Entity"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "Role",
+            "package": "com.gradlemedium200.usermanagement.model",
+            "type": "model",
+            "description": "Entity representing user roles in the system",
+            "dependencies": ["javax.persistence.Entity", "com.gradlemedium200.usermanagement.model.Permission"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "Permission",
+            "package": "com.gradlemedium200.usermanagement.model",
+            "type": "model",
+            "description": "Entity representing granular permissions in the system",
+            "dependencies": ["javax.persistence.Entity"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserProfileRepositoryImpl",
+            "package": "com.gradlemedium200.usermanagement.repository",
+            "type": "repository",
+            "description": "Implementation of the UserProfileRepository interface",
+            "dependencies": ["com.gradlemedium200.usermanagement.model.UserProfile", "org.springframework.data.jpa.repository.JpaRepository"],
+            "implements": ["com.gradlemedium200.usermanagement.repository.UserProfileRepository"],
+            "extends": ""
+        },
+        {
+            "name": "RoleRepositoryImpl",
+            "package": "com.gradlemedium200.usermanagement.repository",
+            "type": "repository",
+            "description": "Implementation of the RoleRepository interface",
+            "dependencies": ["com.gradlemedium200.usermanagement.model.Role", "org.springframework.data.jpa.repository.JpaRepository"],
+            "implements": ["com.gradlemedium200.usermanagement.repository.RoleRepository"],
+            "extends": ""
+        },
+        {
+            "name": "PermissionRepositoryImpl",
+            "package": "com.gradlemedium200.usermanagement.repository",
+            "type": "repository",
+            "description": "Implementation of the PermissionRepository interface",
+            "dependencies": ["com.gradlemedium200.usermanagement.model.Permission", "org.springframework.data.jpa.repository.JpaRepository"],
+            "implements": ["com.gradlemedium200.usermanagement.repository.PermissionRepository"],
+            "extends": ""
+        },
+        {
+            "name": "AuthenticationServiceImpl",
+            "package": "com.gradlemedium200.usermanagement.service",
+            "type": "service",
+            "description": "Implementation of authentication-related operations",
+            "dependencies": ["com.gradlemedium200.usermanagement.security.JwtTokenProvider", "org.springframework.security.authentication.AuthenticationManager", "org.springframework.security.crypto.password.PasswordEncoder"],
+            "implements": ["com.gradlemedium200.usermanagement.service.AuthenticationService"],
+            "extends": ""
+        },
+        {
+            "name": "UserServiceImpl",
+            "package": "com.gradlemedium200.usermanagement.service",
+            "type": "service",
+            "description": "Implementation of user management operations",
+            "dependencies": ["com.gradlemedium200.core.repository.UserRepository", "org.springframework.security.crypto.password.PasswordEncoder"],
+            "implements": ["com.gradlemedium200.usermanagement.service.UserService", "org.springframework.security.core.userdetails.UserDetailsService"],
+            "extends": ""
+        },
+        {
+            "name": "RoleServiceImpl",
+            "package": "com.gradlemedium200.usermanagement.service",
+            "type": "service",
+            "description": "Implementation of role management operations",
+            "dependencies": ["com.gradlemedium200.usermanagement.repository.RoleRepository"],
+            "implements": ["com.gradlemedium200.usermanagement.service.RoleService"],
+            "extends": ""
+        },
+        {
+            "name": "PermissionServiceImpl",
+            "package": "com.gradlemedium200.usermanagement.service",
+            "type": "service",
+            "description": "Implementation of permission management operations",
+            "dependencies": ["com.gradlemedium200.usermanagement.repository.PermissionRepository"],
+            "implements": ["com.gradlemedium200.usermanagement.service.PermissionService"],
+            "extends": ""
+        },
+        {
+            "name": "TokenServiceImpl",
+            "package": "com.gradlemedium200.usermanagement.service",
+            "type": "service",
+            "description": "Implementation of token management operations",
+            "dependencies": ["com.gradlemedium200.usermanagement.security.JwtTokenProvider"],
+            "implements": ["com.gradlemedium200.usermanagement.service.TokenService"],
+            "extends": ""
+        },
+        {
+            "name": "UserProfileServiceImpl",
+            "package": "com.gradlemedium200.usermanagement.service",
+            "type": "service",
+            "description": "Implementation of user profile management operations",
+            "dependencies": ["com.gradlemedium200.usermanagement.repository.UserProfileRepository", "com.gradlemedium200.core.repository.UserRepository"],
+            "implements": ["com.gradlemedium200.usermanagement.service.UserProfileService"],
+            "extends": ""
+        },
+        {
+            "name": "AuthenticationController",
+            "package": "com.gradlemedium200.usermanagement.controller",
+            "type": "controller",
+            "description": "REST controller for authentication operations",
+            "dependencies": ["com.gradlemedium200.usermanagement.service.AuthenticationService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserController",
+            "package": "com.gradlemedium200.usermanagement.controller",
+            "type": "controller",
+            "description": "REST controller for user management operations",
+            "dependencies": ["com.gradlemedium200.usermanagement.service.UserService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "RoleController",
+            "package": "com.gradlemedium200.usermanagement.controller",
+            "type": "controller",
+            "description": "REST controller for role management operations",
+            "dependencies": ["com.gradlemedium200.usermanagement.service.RoleService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PermissionController",
+            "package": "com.gradlemedium200.usermanagement.controller",
+            "type": "controller",
+            "description": "REST controller for permission management operations",
+            "dependencies": ["com.gradlemedium200.usermanagement.service.PermissionService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserProfileController",
+            "package": "com.gradlemedium200.usermanagement.controller",
+            "type": "controller",
+            "description": "REST controller for user profile management operations",
+            "dependencies": ["com.gradlemedium200.usermanagement.service.UserProfileService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserDTO",
+            "package": "com.gradlemedium200.usermanagement.dto",
+            "type": "dto",
+            "description": "Data Transfer Object for user data",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserProfileDTO",
+            "package": "com.gradlemedium200.usermanagement.dto",
+            "type": "dto",
+            "description": "Data Transfer Object for user profile data",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AuthenticationRequest",
+            "package": "com.gradlemedium200.usermanagement.dto",
+            "type": "dto",
+            "description": "Data Transfer Object for authentication requests",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AuthenticationResponse",
+            "package": "com.gradlemedium200.usermanagement.dto",
+            "type": "dto",
+            "description": "Data Transfer Object for authentication responses containing JWT tokens",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PasswordEncoder",
+            "package": "com.gradlemedium200.usermanagement.config",
+            "type": "config",
+            "description": "Configuration for password encryption",
+            "dependencies": ["org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserManagementExceptionHandler",
+            "package": "com.gradlemedium200.usermanagement.exception",
+            "type": "exception",
+            "description": "Global exception handler for the user management module",
+            "dependencies": ["org.springframework.web.bind.annotation.ControllerAdvice"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserManagementException",
+            "package": "com.gradlemedium200.usermanagement.exception",
+            "type": "exception",
+            "description": "Custom exception for user management related errors",
+            "dependencies": [],
+            "implements": [],
+            "extends": "java.lang.RuntimeException"
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "user-management/build.gradle",
+            "description": "Gradle build file for the user-management module"
+        },
+        {
+            "path": "user-management/src/main/resources/application.properties",
+            "description": "Configuration properties for the user-management module"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium200.usermanagement.exception.UserManagementException",
+        "com.gradlemedium200.usermanagement.dto.UserDTO",
+        "com.gradlemedium200.usermanagement.dto.UserProfileDTO",
+        "com.gradlemedium200.usermanagement.dto.AuthenticationRequest",
+        "com.gradlemedium200.usermanagement.dto.AuthenticationResponse",
+        "com.gradlemedium200.usermanagement.model.Permission",
+        "com.gradlemedium200.usermanagement.model.Role",
+        "com.gradlemedium200.usermanagement.model.UserProfile",
+        "com.gradlemedium200.usermanagement.config.JwtConfig",
+        "com.gradlemedium200.usermanagement.config.PasswordEncoder",
+        "com.gradlemedium200.usermanagement.repository.UserProfileRepository",
+        "com.gradlemedium200.usermanagement.repository.RoleRepository",
+        "com.gradlemedium200.usermanagement.repository.PermissionRepository",
+        "com.gradlemedium200.usermanagement.repository.UserProfileRepositoryImpl",
+        "com.gradlemedium200.usermanagement.repository.RoleRepositoryImpl",
+        "com.gradlemedium200.usermanagement.repository.PermissionRepositoryImpl",
+        "com.gradlemedium200.usermanagement.security.JwtTokenProvider",
+        "com.gradlemedium200.usermanagement.security.UserDetailsImpl",
+        "com.gradlemedium200.usermanagement.security.JwtAuthenticationFilter",
+        "com.gradlemedium200.usermanagement.service.AuthenticationService",
+        "com.gradlemedium200.usermanagement.service.UserService",
+        "com.gradlemedium200.usermanagement.service.RoleService",
+        "com.gradlemedium200.usermanagement.service.PermissionService",
+        "com.gradlemedium200.usermanagement.service.TokenService",
+        "com.gradlemedium200.usermanagement.service.UserProfileService",
+        "com.gradlemedium200.usermanagement.service.AuthenticationServiceImpl",
+        "com.gradlemedium200.usermanagement.service.UserServiceImpl",
+        "com.gradlemedium200.usermanagement.service.RoleServiceImpl",
+        "com.gradlemedium200.usermanagement.service.PermissionServiceImpl",
+        "com.gradlemedium200.usermanagement.service.TokenServiceImpl",
+        "com.gradlemedium200.usermanagement.service.UserProfileServiceImpl",
+        "com.gradlemedium200.usermanagement.config.SecurityConfig",
+        "com.gradlemedium200.usermanagement.controller.AuthenticationController",
+        "com.gradlemedium200.usermanagement.controller.UserController",
+        "com.gradlemedium200.usermanagement.controller.RoleController",
+        "com.gradlemedium200.usermanagement.controller.PermissionController",
+        "com.gradlemedium200.usermanagement.controller.UserProfileController",
+        "com.gradlemedium200.usermanagement.exception.UserManagementExceptionHandler",
+        "com.gradlemedium200.usermanagement.UserManagementApplication"
+    ]
+}

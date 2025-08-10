@@ -1,0 +1,453 @@
+{
+  "module": "order-management",
+  "description": "Responsible for order processing, shopping cart management, and checkout flows. This module manages the entire lifecycle of an order including cart operations, order creation, order status tracking, and order history. It implements various checkout workflows, handles shipping options, and calculates order totals including taxes and discounts. It depends on core, user-management, and product-catalog modules.",
+  "file_count": 35,
+  "module_path": "order-management",
+  "interfaces": [
+    "com.gradlemedium200.ordermanagement.service.OrderService",
+    "com.gradlemedium200.ordermanagement.service.ShoppingCartService",
+    "com.gradlemedium200.ordermanagement.service.CheckoutService",
+    "com.gradlemedium200.ordermanagement.service.OrderHistoryService",
+    "com.gradlemedium200.ordermanagement.service.ShippingService",
+    "com.gradlemedium200.ordermanagement.service.DiscountService",
+    "com.gradlemedium200.ordermanagement.repository.OrderRepository",
+    "com.gradlemedium200.ordermanagement.repository.ShoppingCartRepository",
+    "com.gradlemedium200.ordermanagement.repository.OrderItemRepository",
+    "com.gradlemedium200.ordermanagement.repository.ShippingInfoRepository",
+    "com.gradlemedium200.ordermanagement.repository.DiscountRepository"
+  ],
+  "dependencies": {
+    "core": "Provides common utility functions and base entities",
+    "user-management": "Provides user authentication and profile management",
+    "product-catalog": "Provides product information and inventory management"
+  },
+  "classes": [
+    {
+      "name": "Order",
+      "package": "com.gradlemedium200.ordermanagement.model",
+      "type": "model",
+      "description": "Entity representing a customer order with order details, status, and relation to other entities",
+      "dependencies": [],
+      "implements": [],
+      "extends": "com.gradlemedium200.core.model.BaseEntity"
+    },
+    {
+      "name": "OrderItem",
+      "package": "com.gradlemedium200.ordermanagement.model",
+      "type": "model",
+      "description": "Entity representing an individual item in an order with quantity and pricing details",
+      "dependencies": ["com.gradlemedium200.ordermanagement.model.Order", "com.gradlemedium200.productcatalog.model.Product"],
+      "implements": [],
+      "extends": "com.gradlemedium200.core.model.BaseEntity"
+    },
+    {
+      "name": "ShoppingCart",
+      "package": "com.gradlemedium200.ordermanagement.model",
+      "type": "model",
+      "description": "Entity representing a customer's shopping cart containing items to be purchased",
+      "dependencies": ["com.gradlemedium200.usermanagement.model.User"],
+      "implements": [],
+      "extends": "com.gradlemedium200.core.model.BaseEntity"
+    },
+    {
+      "name": "CartItem",
+      "package": "com.gradlemedium200.ordermanagement.model",
+      "type": "model",
+      "description": "Entity representing an individual item in a shopping cart with quantity",
+      "dependencies": ["com.gradlemedium200.ordermanagement.model.ShoppingCart", "com.gradlemedium200.productcatalog.model.Product"],
+      "implements": [],
+      "extends": "com.gradlemedium200.core.model.BaseEntity"
+    },
+    {
+      "name": "ShippingInfo",
+      "package": "com.gradlemedium200.ordermanagement.model",
+      "type": "model",
+      "description": "Entity containing shipping details for an order including address and shipping method",
+      "dependencies": ["com.gradlemedium200.ordermanagement.model.Order"],
+      "implements": [],
+      "extends": "com.gradlemedium200.core.model.BaseEntity"
+    },
+    {
+      "name": "Discount",
+      "package": "com.gradlemedium200.ordermanagement.model",
+      "type": "model",
+      "description": "Entity representing discounts that can be applied to orders",
+      "dependencies": [],
+      "implements": [],
+      "extends": "com.gradlemedium200.core.model.BaseEntity"
+    },
+    {
+      "name": "OrderStatus",
+      "package": "com.gradlemedium200.ordermanagement.model.enums",
+      "type": "enum",
+      "description": "Enumeration of possible order statuses in the order lifecycle",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "ShippingMethod",
+      "package": "com.gradlemedium200.ordermanagement.model.enums",
+      "type": "enum",
+      "description": "Enumeration of available shipping methods",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "DiscountType",
+      "package": "com.gradlemedium200.ordermanagement.model.enums",
+      "type": "enum",
+      "description": "Enumeration of possible discount types like percentage or fixed amount",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "OrderServiceImpl",
+      "package": "com.gradlemedium200.ordermanagement.service.impl",
+      "type": "service",
+      "description": "Implementation of the OrderService interface that handles order processing operations",
+      "dependencies": [
+        "com.gradlemedium200.ordermanagement.repository.OrderRepository",
+        "com.gradlemedium200.ordermanagement.repository.OrderItemRepository",
+        "com.gradlemedium200.ordermanagement.model.Order",
+        "com.gradlemedium200.ordermanagement.model.OrderItem"
+      ],
+      "implements": ["com.gradlemedium200.ordermanagement.service.OrderService"],
+      "extends": ""
+    },
+    {
+      "name": "ShoppingCartServiceImpl",
+      "package": "com.gradlemedium200.ordermanagement.service.impl",
+      "type": "service",
+      "description": "Implementation of the ShoppingCartService interface that manages shopping cart operations",
+      "dependencies": [
+        "com.gradlemedium200.ordermanagement.repository.ShoppingCartRepository",
+        "com.gradlemedium200.ordermanagement.model.ShoppingCart",
+        "com.gradlemedium200.ordermanagement.model.CartItem",
+        "com.gradlemedium200.productcatalog.service.ProductService"
+      ],
+      "implements": ["com.gradlemedium200.ordermanagement.service.ShoppingCartService"],
+      "extends": ""
+    },
+    {
+      "name": "CheckoutServiceImpl",
+      "package": "com.gradlemedium200.ordermanagement.service.impl",
+      "type": "service",
+      "description": "Implementation of the CheckoutService interface that handles the checkout process",
+      "dependencies": [
+        "com.gradlemedium200.ordermanagement.service.OrderService",
+        "com.gradlemedium200.ordermanagement.service.ShoppingCartService",
+        "com.gradlemedium200.ordermanagement.service.ShippingService",
+        "com.gradlemedium200.ordermanagement.service.DiscountService"
+      ],
+      "implements": ["com.gradlemedium200.ordermanagement.service.CheckoutService"],
+      "extends": ""
+    },
+    {
+      "name": "OrderHistoryServiceImpl",
+      "package": "com.gradlemedium200.ordermanagement.service.impl",
+      "type": "service",
+      "description": "Implementation of the OrderHistoryService interface that retrieves order history for users",
+      "dependencies": [
+        "com.gradlemedium200.ordermanagement.repository.OrderRepository",
+        "com.gradlemedium200.ordermanagement.model.Order"
+      ],
+      "implements": ["com.gradlemedium200.ordermanagement.service.OrderHistoryService"],
+      "extends": ""
+    },
+    {
+      "name": "ShippingServiceImpl",
+      "package": "com.gradlemedium200.ordermanagement.service.impl",
+      "type": "service",
+      "description": "Implementation of the ShippingService interface that manages shipping options and calculations",
+      "dependencies": [
+        "com.gradlemedium200.ordermanagement.repository.ShippingInfoRepository",
+        "com.gradlemedium200.ordermanagement.model.ShippingInfo",
+        "com.gradlemedium200.ordermanagement.model.enums.ShippingMethod"
+      ],
+      "implements": ["com.gradlemedium200.ordermanagement.service.ShippingService"],
+      "extends": ""
+    },
+    {
+      "name": "DiscountServiceImpl",
+      "package": "com.gradlemedium200.ordermanagement.service.impl",
+      "type": "service",
+      "description": "Implementation of the DiscountService interface that manages discount applications and calculations",
+      "dependencies": [
+        "com.gradlemedium200.ordermanagement.repository.DiscountRepository",
+        "com.gradlemedium200.ordermanagement.model.Discount",
+        "com.gradlemedium200.ordermanagement.model.enums.DiscountType"
+      ],
+      "implements": ["com.gradlemedium200.ordermanagement.service.DiscountService"],
+      "extends": ""
+    },
+    {
+      "name": "OrderController",
+      "package": "com.gradlemedium200.ordermanagement.controller",
+      "type": "controller",
+      "description": "REST controller that handles order-related API endpoints",
+      "dependencies": [
+        "com.gradlemedium200.ordermanagement.service.OrderService",
+        "com.gradlemedium200.ordermanagement.dto.OrderDTO"
+      ],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "ShoppingCartController",
+      "package": "com.gradlemedium200.ordermanagement.controller",
+      "type": "controller",
+      "description": "REST controller that handles shopping cart API endpoints",
+      "dependencies": [
+        "com.gradlemedium200.ordermanagement.service.ShoppingCartService",
+        "com.gradlemedium200.ordermanagement.dto.ShoppingCartDTO",
+        "com.gradlemedium200.ordermanagement.dto.CartItemDTO"
+      ],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "CheckoutController",
+      "package": "com.gradlemedium200.ordermanagement.controller",
+      "type": "controller",
+      "description": "REST controller that handles checkout process API endpoints",
+      "dependencies": [
+        "com.gradlemedium200.ordermanagement.service.CheckoutService",
+        "com.gradlemedium200.ordermanagement.dto.CheckoutRequestDTO",
+        "com.gradlemedium200.ordermanagement.dto.OrderDTO"
+      ],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "OrderHistoryController",
+      "package": "com.gradlemedium200.ordermanagement.controller",
+      "type": "controller",
+      "description": "REST controller that handles order history API endpoints",
+      "dependencies": [
+        "com.gradlemedium200.ordermanagement.service.OrderHistoryService",
+        "com.gradlemedium200.ordermanagement.dto.OrderDTO"
+      ],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "OrderDTO",
+      "package": "com.gradlemedium200.ordermanagement.dto",
+      "type": "dto",
+      "description": "Data Transfer Object representing an order with all its details for API responses and requests",
+      "dependencies": [
+        "com.gradlemedium200.ordermanagement.dto.OrderItemDTO",
+        "com.gradlemedium200.ordermanagement.dto.ShippingInfoDTO",
+        "com.gradlemedium200.ordermanagement.model.enums.OrderStatus"
+      ],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "OrderItemDTO",
+      "package": "com.gradlemedium200.ordermanagement.dto",
+      "type": "dto",
+      "description": "Data Transfer Object representing an order item for API responses and requests",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "ShoppingCartDTO",
+      "package": "com.gradlemedium200.ordermanagement.dto",
+      "type": "dto",
+      "description": "Data Transfer Object representing a shopping cart for API responses and requests",
+      "dependencies": ["com.gradlemedium200.ordermanagement.dto.CartItemDTO"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "CartItemDTO",
+      "package": "com.gradlemedium200.ordermanagement.dto",
+      "type": "dto",
+      "description": "Data Transfer Object representing a shopping cart item for API responses and requests",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "ShippingInfoDTO",
+      "package": "com.gradlemedium200.ordermanagement.dto",
+      "type": "dto",
+      "description": "Data Transfer Object representing shipping information for API responses and requests",
+      "dependencies": ["com.gradlemedium200.ordermanagement.model.enums.ShippingMethod"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "CheckoutRequestDTO",
+      "package": "com.gradlemedium200.ordermanagement.dto",
+      "type": "dto",
+      "description": "Data Transfer Object containing all information required for the checkout process",
+      "dependencies": [
+        "com.gradlemedium200.ordermanagement.dto.ShippingInfoDTO"
+      ],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "OrderMapper",
+      "package": "com.gradlemedium200.ordermanagement.mapper",
+      "type": "mapper",
+      "description": "Mapper class for converting between Order entities and DTOs",
+      "dependencies": [
+        "com.gradlemedium200.ordermanagement.model.Order",
+        "com.gradlemedium200.ordermanagement.dto.OrderDTO",
+        "com.gradlemedium200.ordermanagement.mapper.OrderItemMapper",
+        "com.gradlemedium200.ordermanagement.mapper.ShippingInfoMapper"
+      ],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "OrderItemMapper",
+      "package": "com.gradlemedium200.ordermanagement.mapper",
+      "type": "mapper",
+      "description": "Mapper class for converting between OrderItem entities and DTOs",
+      "dependencies": [
+        "com.gradlemedium200.ordermanagement.model.OrderItem",
+        "com.gradlemedium200.ordermanagement.dto.OrderItemDTO"
+      ],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "ShoppingCartMapper",
+      "package": "com.gradlemedium200.ordermanagement.mapper",
+      "type": "mapper",
+      "description": "Mapper class for converting between ShoppingCart entities and DTOs",
+      "dependencies": [
+        "com.gradlemedium200.ordermanagement.model.ShoppingCart",
+        "com.gradlemedium200.ordermanagement.dto.ShoppingCartDTO",
+        "com.gradlemedium200.ordermanagement.mapper.CartItemMapper"
+      ],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "CartItemMapper",
+      "package": "com.gradlemedium200.ordermanagement.mapper",
+      "type": "mapper",
+      "description": "Mapper class for converting between CartItem entities and DTOs",
+      "dependencies": [
+        "com.gradlemedium200.ordermanagement.model.CartItem",
+        "com.gradlemedium200.ordermanagement.dto.CartItemDTO"
+      ],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "ShippingInfoMapper",
+      "package": "com.gradlemedium200.ordermanagement.mapper",
+      "type": "mapper",
+      "description": "Mapper class for converting between ShippingInfo entities and DTOs",
+      "dependencies": [
+        "com.gradlemedium200.ordermanagement.model.ShippingInfo",
+        "com.gradlemedium200.ordermanagement.dto.ShippingInfoDTO"
+      ],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "OrderManagementException",
+      "package": "com.gradlemedium200.ordermanagement.exception",
+      "type": "exception",
+      "description": "Custom exception class for order management related errors",
+      "dependencies": [],
+      "implements": [],
+      "extends": "java.lang.RuntimeException"
+    },
+    {
+      "name": "OrderNotFoundException",
+      "package": "com.gradlemedium200.ordermanagement.exception",
+      "type": "exception",
+      "description": "Exception thrown when an order cannot be found",
+      "dependencies": [],
+      "implements": [],
+      "extends": "com.gradlemedium200.ordermanagement.exception.OrderManagementException"
+    },
+    {
+      "name": "EmptyCartException",
+      "package": "com.gradlemedium200.ordermanagement.exception",
+      "type": "exception",
+      "description": "Exception thrown when trying to checkout with an empty cart",
+      "dependencies": [],
+      "implements": [],
+      "extends": "com.gradlemedium200.ordermanagement.exception.OrderManagementException"
+    },
+    {
+      "name": "OrderManagementConfig",
+      "package": "com.gradlemedium200.ordermanagement.config",
+      "type": "config",
+      "description": "Configuration class for Order Management module",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    }
+  ],
+  "configFiles": [
+    {
+      "path": "order-management/build.gradle",
+      "description": "Gradle build file for the order-management module"
+    },
+    {
+      "path": "order-management/src/main/resources/application-order-management.properties",
+      "description": "Configuration properties for the order-management module"
+    }
+  ],
+  "generationOrder": [
+    "com.gradlemedium200.ordermanagement.model.enums.OrderStatus",
+    "com.gradlemedium200.ordermanagement.model.enums.ShippingMethod",
+    "com.gradlemedium200.ordermanagement.model.enums.DiscountType",
+    "com.gradlemedium200.ordermanagement.model.Order",
+    "com.gradlemedium200.ordermanagement.model.OrderItem",
+    "com.gradlemedium200.ordermanagement.model.ShoppingCart",
+    "com.gradlemedium200.ordermanagement.model.CartItem",
+    "com.gradlemedium200.ordermanagement.model.ShippingInfo",
+    "com.gradlemedium200.ordermanagement.model.Discount",
+    "com.gradlemedium200.ordermanagement.exception.OrderManagementException",
+    "com.gradlemedium200.ordermanagement.exception.OrderNotFoundException",
+    "com.gradlemedium200.ordermanagement.exception.EmptyCartException",
+    "com.gradlemedium200.ordermanagement.dto.OrderItemDTO",
+    "com.gradlemedium200.ordermanagement.dto.CartItemDTO",
+    "com.gradlemedium200.ordermanagement.dto.ShippingInfoDTO",
+    "com.gradlemedium200.ordermanagement.dto.OrderDTO",
+    "com.gradlemedium200.ordermanagement.dto.ShoppingCartDTO",
+    "com.gradlemedium200.ordermanagement.dto.CheckoutRequestDTO",
+    "com.gradlemedium200.ordermanagement.repository.OrderRepository",
+    "com.gradlemedium200.ordermanagement.repository.OrderItemRepository",
+    "com.gradlemedium200.ordermanagement.repository.ShoppingCartRepository",
+    "com.gradlemedium200.ordermanagement.repository.ShippingInfoRepository",
+    "com.gradlemedium200.ordermanagement.repository.DiscountRepository",
+    "com.gradlemedium200.ordermanagement.mapper.OrderItemMapper",
+    "com.gradlemedium200.ordermanagement.mapper.CartItemMapper",
+    "com.gradlemedium200.ordermanagement.mapper.ShippingInfoMapper",
+    "com.gradlemedium200.ordermanagement.mapper.OrderMapper",
+    "com.gradlemedium200.ordermanagement.mapper.ShoppingCartMapper",
+    "com.gradlemedium200.ordermanagement.service.OrderService",
+    "com.gradlemedium200.ordermanagement.service.ShoppingCartService",
+    "com.gradlemedium200.ordermanagement.service.OrderHistoryService",
+    "com.gradlemedium200.ordermanagement.service.ShippingService",
+    "com.gradlemedium200.ordermanagement.service.DiscountService",
+    "com.gradlemedium200.ordermanagement.service.CheckoutService",
+    "com.gradlemedium200.ordermanagement.service.impl.OrderServiceImpl",
+    "com.gradlemedium200.ordermanagement.service.impl.ShoppingCartServiceImpl",
+    "com.gradlemedium200.ordermanagement.service.impl.OrderHistoryServiceImpl",
+    "com.gradlemedium200.ordermanagement.service.impl.ShippingServiceImpl",
+    "com.gradlemedium200.ordermanagement.service.impl.DiscountServiceImpl",
+    "com.gradlemedium200.ordermanagement.service.impl.CheckoutServiceImpl",
+    "com.gradlemedium200.ordermanagement.config.OrderManagementConfig",
+    "com.gradlemedium200.ordermanagement.controller.OrderController",
+    "com.gradlemedium200.ordermanagement.controller.ShoppingCartController",
+    "com.gradlemedium200.ordermanagement.controller.CheckoutController",
+    "com.gradlemedium200.ordermanagement.controller.OrderHistoryController"
+  ]
+}

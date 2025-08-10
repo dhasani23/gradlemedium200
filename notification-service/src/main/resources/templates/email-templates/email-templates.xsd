@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://www.gradlemedium200.com/notification/templates"
+           xmlns:tns="http://www.gradlemedium200.com/notification/templates"
+           elementFormDefault="qualified">
+
+    <!-- Root element -->
+    <xs:element name="email-templates">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="default-config" type="tns:DefaultConfigType"/>
+                <xs:element name="template" type="tns:TemplateType" minOccurs="1" maxOccurs="unbounded"/>
+                <xs:element name="delivery-config" type="tns:DeliveryConfigType"/>
+                <xs:element name="placeholder-formats" type="tns:PlaceholderFormatsType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Default configuration type -->
+    <xs:complexType name="DefaultConfigType">
+        <xs:sequence>
+            <xs:element name="sender" type="xs:string"/>
+            <xs:element name="reply-to" type="xs:string"/>
+            <xs:element name="template-engine" type="xs:string"/>
+            <xs:element name="character-encoding" type="xs:string"/>
+            <xs:element name="include-footer" type="xs:boolean"/>
+            <xs:element name="company-name" type="xs:string"/>
+            <xs:element name="support-url" type="xs:string"/>
+            <xs:element name="logo-url" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Template type -->
+    <xs:complexType name="TemplateType">
+        <xs:sequence>
+            <xs:element name="id" type="xs:string"/>
+            <xs:element name="name" type="xs:string"/>
+            <xs:element name="description" type="xs:string"/>
+            <xs:element name="subject" type="xs:string"/>
+            <xs:element name="file" type="xs:string"/>
+            <xs:element name="content-type" type="xs:string"/>
+            <xs:element name="priority" type="xs:string"/>
+            <xs:element name="expiration-hours" type="xs:positiveInteger" minOccurs="0"/>
+            <xs:element name="send-immediately" type="xs:boolean" minOccurs="0"/>
+            <xs:element name="required-parameters" type="tns:ParametersType"/>
+            <xs:element name="optional-parameters" type="tns:ParametersType" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Parameters type -->
+    <xs:complexType name="ParametersType">
+        <xs:sequence>
+            <xs:element name="parameter" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Delivery configuration type -->
+    <xs:complexType name="DeliveryConfigType">
+        <xs:sequence>
+            <xs:element name="retry-attempts" type="xs:nonNegativeInteger"/>
+            <xs:element name="retry-delay-seconds" type="xs:positiveInteger"/>
+            <xs:element name="max-batch-size" type="xs:positiveInteger"/>
+            <xs:element name="throttle-limit" type="xs:positiveInteger"/>
+            <xs:element name="throttle-period-seconds" type="xs:positiveInteger"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Placeholder formats type -->
+    <xs:complexType name="PlaceholderFormatsType">
+        <xs:sequence>
+            <xs:element name="date-format" type="xs:string"/>
+            <xs:element name="time-format" type="xs:string"/>
+            <xs:element name="currency-format" type="xs:string"/>
+            <xs:element name="number-format" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+</xs:schema>
