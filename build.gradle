@@ -18,8 +18,8 @@ subprojects {
     group = 'com.gradlemedium200'
     version = '0.1.0-SNAPSHOT'
     
-    sourceCompatibility = JavaVersion.VERSION_1_8
-    targetCompatibility = JavaVersion.VERSION_1_8
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
     
     repositories {
         mavenCentral()
@@ -44,7 +44,7 @@ subprojects {
         }
         dependencies {
             // Define common dependency versions here
-            dependency 'org.projectlombok:lombok:1.18.22'
+            dependency 'org.projectlombok:lombok:1.18.30'
             dependency 'com.h2database:h2:1.4.200'
         }
     }
@@ -73,7 +73,7 @@ allprojects {
 //     println ""
 //     println "===================== Project Information ====================="
 //     println "Project Name: gradlemedium200"
-//     println "Java Version: ${JavaVersion.VERSION_1_8}"
+//     println "Java Version: ${JavaVersion.VERSION_17}"
 //     println "Modules: ${subprojects.name.join(', ')}"
 //     println "=============================================================="
 //     println ""

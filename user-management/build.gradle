@@ -17,8 +17,8 @@ description = 'Handles user registration, authentication, authorization, and pro
 
 group = 'com.gradlemedium200'
 version = '0.1.0-SNAPSHOT'
-sourceCompatibility = JavaVersion.VERSION_1_8
-targetCompatibility = JavaVersion.VERSION_1_8
+sourceCompatibility = JavaVersion.VERSION_17
+targetCompatibility = JavaVersion.VERSION_17
 
 repositories {
     mavenCentral()
