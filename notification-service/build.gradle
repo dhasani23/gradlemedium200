@@ -17,8 +17,8 @@ description = 'Manages notifications through various channels like email, SMS, a
 
 group = 'com.gradlemedium200'
 version = '0.1.0-SNAPSHOT'
-sourceCompatibility = JavaVersion.VERSION_1_8
-targetCompatibility = JavaVersion.VERSION_1_8
+sourceCompatibility = JavaVersion.VERSION_17
+targetCompatibility = JavaVersion.VERSION_17
 
 repositories {
     mavenCentral()
@@ -84,16 +84,23 @@ bootJar {
     archiveBaseName.set('notification-service')
     archiveVersion.set('0.1.0')
     
+    // Since we don't have a main class, set enabled to false to avoid bootJar errors
+    enabled = false
+    
     manifest {
         attributes(
             'Implementation-Title': project.name,
             'Implementation-Version': project.version,
             'Created-By': "${System.getProperty('java.version')} (${System.getProperty('java.vendor')})",
             'Built-With': "gradle ${gradle.gradleVersion}",
-            'Build-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ss.SSSZ"),
-            'Main-Class': 'com.gradlemedium200.notification.NotificationServiceApplication'
+            'Build-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ss.SSSZ")
         )
     }
+}
+
+// Enable regular jar creation instead
+jar {
+    enabled = true
 }
 
 tasks.withType(JavaCompile) {
